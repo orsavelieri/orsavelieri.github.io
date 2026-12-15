@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0D0D0E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orsa Velieri">
 <title>Orsa Velieri · Tu ci riesci?</title>
@@ -255,14 +255,148 @@ body.ingioco nav.tabs{display:none}
 .priv p{font-size:14px;line-height:1.55;margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){*:not(#timerBar){animation:none!important;transition:none!important}}
 #gioco{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ===== TEMA SCURO · nero e avorio (proposta 15/12) ===== */
+:root{--avorio:#0D0D0E;--avorio2:#141415;--carta:#17171A;--nero:#F3EDE0;--grigio:#A39D92;--grigio2:#77726A;--linea:#2B2A28;--spento:#3A3833;--cobalto:#6E8AF4;--cobalto-chiaro:#161D3D;--errore:#8F8A80;--filo:rgba(243,237,224,.14)}
+html{background:#0D0D0E}
+body{background:radial-gradient(120% 60% at 50% -10%,#1B1B1E 0,#0D0D0E 62%) fixed #0D0D0E}
+.app{position:relative;z-index:1}
+/* filigrana Corona: discreta, sempre dietro */
+.filigrana{position:fixed;z-index:0;pointer-events:none;right:-34vw;bottom:-6vh;width:118vw;max-width:620px;opacity:.035}
+.filigrana svg{display:block;width:100%;height:auto;fill:#F3EDE0}
+@media (min-width:520px){.filigrana{right:calc(50% - 420px)}}
+.card{background:linear-gradient(180deg,#1A1A1D,#151517);border-color:#2B2A28;box-shadow:0 1px 0 rgba(243,237,224,.04) inset,0 18px 40px -28px rgba(0,0,0,.9)}
+.pill{background:#17171A;border-color:#2E2D2A}
+header.top{padding-bottom:12px;border-bottom:1px solid var(--filo);margin-bottom:18px}
+nav.tabs{background:rgba(13,13,14,.94);border-color:#2B2A28}
+nav.tabs button{color:#8F8A80}
+nav.tabs button.on::before{background:var(--nero)}
+.btn.velato{color:#F3EDE0;border-color:#3A3833}
+.btn.chiaro{background:#17171A;border-color:#2E2D2A}
+.btn.nero{box-shadow:0 10px 24px -14px rgba(243,237,224,.35)}
+
+/* home: occhiello e titolo */
+.occhiello{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.24em;color:var(--grigio);font-weight:600;margin:2px 0 10px}
+.occhiello i{flex:1;height:1px;background:var(--filo)}
+.occhiello span:empty{display:none}
+h1.titolo{font-size:46px;line-height:.98;letter-spacing:-.02em;margin:0 0 10px}
+h1.titolo em{font-style:italic;font-weight:400}
+#home .sub{font-size:15px;margin-bottom:18px}
+
+/* sfida del giorno: nero profondo, cornice sottile */
+.daily,.banner,.promo,.toast{background:#1A1A1D;color:#F3EDE0;border:1px solid #2E2D2A}
+.daily{background:radial-gradient(130% 90% at 100% 100%,#24242A 0,#141416 60%);padding:20px 18px 18px;border-color:#34322E}
+.daily::after{content:"";position:absolute;inset:6px;border:1px solid rgba(243,237,224,.07);border-radius:13px;pointer-events:none}
+.daily .righe{width:230px;height:230px;right:-58px;bottom:-62px;opacity:.07}
+.daily h3{font-size:28px;letter-spacing:-.01em}
+.daily .btn,.banner .btn{background:#F3EDE0;color:#0D0D0E}
+.daily .btn.velato{background:transparent;color:#F3EDE0;border:1px solid #4A4740}
+
+/* scelta */
+.chip{background:#141415;border-color:#2E2D2A}
+.chip.on{background:var(--nero);color:#0D0D0E;border-color:var(--nero)}
+.chip.on small{color:#5E5A53}
+.lv{background:#111113;border-color:#2B2A28}
+.altre span{border-color:#3A3833}
+@keyframes acceso{0%{box-shadow:0 0 0 0 rgba(243,237,224,0)}30%{box-shadow:0 0 0 2px rgba(243,237,224,.7)}100%{box-shadow:0 0 0 0 rgba(243,237,224,0)}}
+
+/* come si gioca */
+.come{margin:22px 2px 0}
+.come .lab{display:flex;align-items:center;gap:10px}
+.come .lab::after{content:"";flex:1;height:1px;background:var(--filo)}
+.come ol{list-style:none;margin:6px 0 0;padding:0}
+.come li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid #222120;font-size:14px;line-height:1.45;color:var(--grigio)}
+.come li:last-child{border-bottom:none}
+.come .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--nero);width:30px;flex:none;text-align:center;line-height:1}
+.come b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--nero);margin-bottom:1px}
+.firma{display:flex;align-items:center;gap:14px;margin:18px 0 0;color:#F3EDE0}
+.firma i{flex:1;height:1px;background:var(--filo)}
+.firma svg{width:26px;height:26px;fill:currentColor;opacity:.55}
+.foot{margin-top:12px}
+
+/* domanda: più piena e ariosa, risposte vicine al pollice */
+#gioco.on{min-height:calc(100svh - 108px - env(safe-area-inset-bottom))}
+.qtesta{display:flex;justify-content:space-between;align-items:flex-start;margin-top:6px}
+.tag{margin-bottom:14px}
+.qnum{font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(243,237,224,.22);letter-spacing:-.02em;margin-top:-2px}
+.q{font-size:30px;line-height:1.18;margin:4px 0 24px;text-wrap:balance}
+.ans{margin-top:auto;gap:11px}
+.a{min-height:64px;padding:16px;font-size:16.5px;border-color:#2E2D2A;background:linear-gradient(180deg,#1A1A1D,#151517);line-height:1.3}
+.a em{width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid #3A3833;font-family:var(--serif);font-size:14px;font-weight:600;color:var(--grigio)}
+.a.ok{border-color:var(--cobalto);background:var(--cobalto-chiaro)}
+.a.ok em{background:var(--cobalto);border-color:var(--cobalto);color:#0D0D0E}
+.a.ko{border-color:#4A4740;color:var(--errore)}
+.a.ko em{background:#3A3833;border-color:#3A3833;color:#F3EDE0}
+.slot{height:124px;margin-top:14px}
+.aiuto{border-color:rgba(110,138,244,.6)}
+.avanti{background:#F3EDE0;color:#0D0D0E;border-color:#F3EDE0}
+.attesa{border:1px solid rgba(110,138,244,.35)}
+.pts{text-shadow:0 6px 30px rgba(110,138,244,.35)}
+.dot{background:#2E2D2A}
+.timer{background:#26252A}
+@media (max-height:700px){.qnum{font-size:44px}.q{font-size:25px;margin-bottom:16px}.a{min-height:52px;padding:12px 14px}.ans{gap:8px}.slot{height:112px;margin-top:10px}}
+
+/* risultato */
+#medal{position:relative}
+#medal::before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(243,237,224,.09) 0,rgba(243,237,224,0) 62%);pointer-events:none}
+#medal .medal{position:relative}
+.vs.lose{background:#1E1E20}
+.vs.win{border:1px solid rgba(110,138,244,.35)}
+.sq{background:#3A3833}
+
+/* amici e carriera */
+.pos{background:#232326;color:#F3EDE0}
+.pos.p1,.pos.p2{color:#0D0D0E}
+.pos.p3{color:#0D0D0E}
+.gradi .no{opacity:.35}
+.gradi .qui{background:var(--cobalto-chiaro);box-shadow:inset 0 0 0 1px rgba(110,138,244,.35)}
+.bd{background:#141415;border-color:#2E2D2A}
+.bd.on{background:#F3EDE0;color:#0D0D0E;border-color:#F3EDE0}
+.esempio .eti{background:#17171A}
+.bar{background:#26252A}
+.priv b{color:#F3EDE0}
+
+/* finestrella */
+.velo{background:rgba(0,0,0,.62)}
+.foglio{background:#141416;border-top:1px solid #34322E}
+.foglio textarea{background:#0F0F11;border-color:#2E2D2A}
+
+/* ===== correzioni direttore creativo (v2) ===== */
+/* 1. segno della scheda attiva: puntino sotto l'etichetta, dentro la barra */
+nav.tabs button.on::before{top:auto;bottom:6px;left:50%;right:auto;width:4px;height:4px;border-radius:50%;transform:translateX(-50%)}
+/* 2. numeri grandi in avorio, cobalto solo sugli oggetti */
+.hud .num,.big,.pts{color:var(--nero)}
+.pts{text-shadow:0 6px 30px rgba(243,237,224,.25)}
+/* 4. "Inizia" solo contorno: il primario resta la sfida del giorno */
+.scelta .btn.nero{background:transparent;color:#F3EDE0;border:1px solid #F3EDE0;box-shadow:none}
+/* 5. domanda: risposte e aiuto ancorati in basso, un solo vuoto sopra */
+body.ingioco .app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#gioco.on{flex:1;min-height:0}
+.slot{height:auto;min-height:50px;overflow:visible}
+@media (max-height:700px){.slot{height:auto;min-height:46px}}
+/* 6. chiedi aiuto: filo avorio, cobalto solo sull'icona */
+.aiuto{border:1px solid rgba(243,237,224,.2);color:#F3EDE0;display:flex;align-items:center;justify-content:center;gap:8px}
+.aiuto small{color:var(--grigio)}
+.aiuto::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E8AF4' stroke-width='1.8'%3E%3Ccircle cx='9' cy='12' r='5.5'/%3E%3Ccircle cx='15' cy='12' r='5.5'/%3E%3C/svg%3E") center/contain no-repeat}
+/* 7. titolo nel serif */
+#aiutaAmico .banner b{font-family:var(--serif);font-size:21px}
+
+/* ===== ritocchi v3 ===== */
+/* 1. attesa aiuto: testo avorio 80%, numero cobalto */
+.attesa{color:rgba(243,237,224,.8)}
+.attesa .num{color:var(--cobalto)}
+/* 2. icona dell'aiuto: il pulsante è "block" via JS, quindi l'icona dev'essere inline-block */
+.aiuto::before{display:inline-block;vertical-align:-4px;margin-right:8px}
+/* 3. etichetta + numero + domanda centrati nello spazio sopra le risposte */
+.qtesta{margin-top:auto}
 </style>
 </head>
 <body>
+<div class="filigrana" aria-hidden="true"><svg viewBox="-500 -500 1000 1000"><use href="#coronaPath"/></svg></div>
 <div class="app">
 
 <header class="top">
   <div class="marchio">
-    <svg class="lockup" viewBox="14 -78 1240 182" role="img" aria-label="Orsa Velieri"><g transform="translate(98.66 5.78) scale(0.33)"><path transform="scale(1.0)" d="M -229.8 -176.38 L -41.63 277.89 Q -40.48 280.67 -43.25 281.81 L -67.31 291.78 Q -68.2 292.15 -69.14 291.93 A 300 300 0 0 1 -245.3 -172.71 Q -244.8 -173.41 -244 -173.74 L -233.72 -178.01 Q -230.94 -179.15 -229.8 -176.38 Z M 229.8 -176.38 L 41.63 277.89 Q 40.48 280.67 43.25 281.81 L 67.31 291.78 Q 68.2 292.15 69.14 291.93 A 300 300 0 0 0 245.3 -172.71 Q 244.8 -173.41 244 -173.74 L 233.72 -178.01 Q 230.94 -179.15 229.8 -176.38 Z M -161.51 -179.15 L 161.51 -179.15 Q 166 -179.15 164.28 -175.01 L 2.77 214.91 Q 0 221.61 -2.77 214.91 L -164.28 -175.01 Q -166 -179.15 -161.51 -179.15 Z" fill="#0C0C0D"/></g><g transform="translate(292.33 0)"><g transform="translate(0 0)"><path d="M 102.4 50 A 51.2 51.2 0 1 1 0 50 A 51.2 51.2 0 1 1 102.4 50 Z M 86.5 50 A 35.3 37.4 0 1 0 15.9 50 A 35.3 37.4 0 1 0 86.5 50 Z" fill="#0C0C0D"/></g><g transform="translate(135.73 0)"><path d="M 0 0 L 30 0 A 27 27 0 0 1 30 54 L 15 54 L 15 100 L 0 100 Z M 15 13.5 L 30 13.5 A 11.4 13.5 0 0 1 30 40.5 L 15 40.5 Z" fill="#0C0C0D" fill-rule="evenodd"/><path d="M 8.25 40.5 L 25.23 40.5 L 54.84 100 L 37.86 100 Z" fill="#0C0C0D"/></g><g transform="translate(220.51 0)"><path d="M 49.51 9.05 A 26.85 20.79 0 1 0 36.86 48.18 A 29.06 22.61 0 1 1 23.22 90.75" fill="none" stroke="#0C0C0D" stroke-width="15.6" stroke-linecap="butt"/></g><g transform="translate(318.68 0)"><path d="M 0 100 L 41.42 0 L 55.67 0 L 97.09 100 Z M 33.78 60 L 48.55 24.35 L 63.31 60 Z M 28.5 72.75 L 68.6 72.75 L 79.88 100 L 17.21 100 Z" fill="#0C0C0D" fill-rule="evenodd"/></g><g transform="translate(476.89 0)"><path d="M 0 0 L 17.53 0 L 44.17 64.3 L 70.8 0 L 88.34 0 L 46.42 101.2 L 41.92 101.2 Z" fill="#0C0C0D"/></g><g transform="translate(587.45 0)"><path d="M 0 0 L 50 0 L 50 13.5 L 15 13.5 L 15 42.25 L 45 42.25 L 45 55.75 L 15 55.75 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#0C0C0D"/></g><g transform="translate(665.22 0)"><path d="M 0 0 L 15 0 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#0C0C0D"/></g><g transform="translate(737.45 0)"><path d="M 0 0 L 15 0 L 15 100 L 0 100 Z" fill="#0C0C0D"/></g><g transform="translate(784.67 0)"><path d="M 0 0 L 50 0 L 50 13.5 L 15 13.5 L 15 42.25 L 45 42.25 L 45 55.75 L 15 55.75 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#0C0C0D"/></g><g transform="translate(862.45 0)"><path d="M 0 0 L 30 0 A 27 27 0 0 1 30 54 L 15 54 L 15 100 L 0 100 Z M 15 13.5 L 30 13.5 A 11.4 13.5 0 0 1 30 40.5 L 15 40.5 Z" fill="#0C0C0D" fill-rule="evenodd"/><path d="M 8.25 40.5 L 25.23 40.5 L 54.84 100 L 37.86 100 Z" fill="#0C0C0D"/></g><g transform="translate(942.78 0)"><path d="M 0 0 L 15 0 L 15 100 L 0 100 Z" fill="#0C0C0D"/></g></g></svg>
+    <svg class="lockup" viewBox="14 -78 1240 182" role="img" aria-label="Orsa Velieri"><g transform="translate(98.66 5.78) scale(0.33)"><path transform="scale(1.0)" d="M -229.8 -176.38 L -41.63 277.89 Q -40.48 280.67 -43.25 281.81 L -67.31 291.78 Q -68.2 292.15 -69.14 291.93 A 300 300 0 0 1 -245.3 -172.71 Q -244.8 -173.41 -244 -173.74 L -233.72 -178.01 Q -230.94 -179.15 -229.8 -176.38 Z M 229.8 -176.38 L 41.63 277.89 Q 40.48 280.67 43.25 281.81 L 67.31 291.78 Q 68.2 292.15 69.14 291.93 A 300 300 0 0 0 245.3 -172.71 Q 244.8 -173.41 244 -173.74 L 233.72 -178.01 Q 230.94 -179.15 229.8 -176.38 Z M -161.51 -179.15 L 161.51 -179.15 Q 166 -179.15 164.28 -175.01 L 2.77 214.91 Q 0 221.61 -2.77 214.91 L -164.28 -175.01 Q -166 -179.15 -161.51 -179.15 Z" fill="#F3EDE0"/></g><g transform="translate(292.33 0)"><g transform="translate(0 0)"><path d="M 102.4 50 A 51.2 51.2 0 1 1 0 50 A 51.2 51.2 0 1 1 102.4 50 Z M 86.5 50 A 35.3 37.4 0 1 0 15.9 50 A 35.3 37.4 0 1 0 86.5 50 Z" fill="#F3EDE0"/></g><g transform="translate(135.73 0)"><path d="M 0 0 L 30 0 A 27 27 0 0 1 30 54 L 15 54 L 15 100 L 0 100 Z M 15 13.5 L 30 13.5 A 11.4 13.5 0 0 1 30 40.5 L 15 40.5 Z" fill="#F3EDE0" fill-rule="evenodd"/><path d="M 8.25 40.5 L 25.23 40.5 L 54.84 100 L 37.86 100 Z" fill="#F3EDE0"/></g><g transform="translate(220.51 0)"><path d="M 49.51 9.05 A 26.85 20.79 0 1 0 36.86 48.18 A 29.06 22.61 0 1 1 23.22 90.75" fill="none" stroke="#F3EDE0" stroke-width="15.6" stroke-linecap="butt"/></g><g transform="translate(318.68 0)"><path d="M 0 100 L 41.42 0 L 55.67 0 L 97.09 100 Z M 33.78 60 L 48.55 24.35 L 63.31 60 Z M 28.5 72.75 L 68.6 72.75 L 79.88 100 L 17.21 100 Z" fill="#F3EDE0" fill-rule="evenodd"/></g><g transform="translate(476.89 0)"><path d="M 0 0 L 17.53 0 L 44.17 64.3 L 70.8 0 L 88.34 0 L 46.42 101.2 L 41.92 101.2 Z" fill="#F3EDE0"/></g><g transform="translate(587.45 0)"><path d="M 0 0 L 50 0 L 50 13.5 L 15 13.5 L 15 42.25 L 45 42.25 L 45 55.75 L 15 55.75 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(665.22 0)"><path d="M 0 0 L 15 0 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(737.45 0)"><path d="M 0 0 L 15 0 L 15 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(784.67 0)"><path d="M 0 0 L 50 0 L 50 13.5 L 15 13.5 L 15 42.25 L 45 42.25 L 45 55.75 L 15 55.75 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(862.45 0)"><path d="M 0 0 L 30 0 A 27 27 0 0 1 30 54 L 15 54 L 15 100 L 0 100 Z M 15 13.5 L 30 13.5 A 11.4 13.5 0 0 1 30 40.5 L 15 40.5 Z" fill="#F3EDE0" fill-rule="evenodd"/><path d="M 8.25 40.5 L 25.23 40.5 L 54.84 100 L 37.86 100 Z" fill="#F3EDE0"/></g><g transform="translate(942.78 0)"><path d="M 0 0 L 15 0 L 15 100 L 0 100 Z" fill="#F3EDE0"/></g></g></svg>
     <small>TU CI RIESCI?</small>
   </div>
   <span class="pill"><span id="pillAv"></span><span id="pillTitolo">Mozzo</span></span>
@@ -271,7 +405,8 @@ body.ingioco nav.tabs{display:none}
 <!-- HOME -->
 <section class="screen on" id="home">
   <div class="banner" id="sfidaBanner" style="display:none"></div>
-  <h1>Tu ci riesci?</h1>
+  <div class="occhiello"><span id="oggiTxt"></span><i></i></div>
+  <h1 class="titolo">Tu ci <em>riesci?</em></h1>
   <p class="sub">4 domande, 20 secondi l’una. Poi, se vuoi, sfidi un amico.</p>
 
   <div class="card daily" id="dailyCard">
@@ -289,6 +424,15 @@ body.ingioco nav.tabs{display:none}
     <div class="lv" id="lvls"></div>
     <button class="btn nero" id="btnPlay">Inizia</button>
   </div>
+  <div class="come">
+    <div class="lab">COME SI GIOCA</div>
+    <ol>
+      <li><span class="n">I</span><div><b>Scegli</b>La sfida del giorno, oppure una materia e un livello.</div></li>
+      <li><span class="n">II</span><div><b>Rispondi</b>4 domande, 20 secondi l’una. Più sei veloce, più punti fai.</div></li>
+      <li><span class="n">III</span><div><b>Sfida, se vuoi</b>Mandi il punteggio a un amico: stesse domande, stesso tempo.</div></li>
+    </ol>
+  </div>
+  <div class="firma" aria-hidden="true"><i></i><svg viewBox="-500 -500 1000 1000"><use href="#coronaPath"/></svg><i></i></div>
   <div class="foot">Niente iscrizione, niente dati personali. <a href="#" id="lnkPriv">Come funziona e privacy</a></div>
 </section>
 
@@ -296,7 +440,7 @@ body.ingioco nav.tabs{display:none}
 <section class="screen" id="gioco">
   <div class="hud"><div class="dots" id="dots"></div><span><b class="num" id="hudPts">0</b>punti</span></div>
   <div class="tempo"><div class="timer"><i id="timerBar"></i></div><span class="num sec" id="tNum" aria-label="secondi rimasti">20</span></div>
-  <span class="tag" id="qTag">STORIA · FACILE</span>
+  <div class="qtesta"><span class="tag" id="qTag">STORIA · FACILE</span><span class="qnum num" id="qNum" aria-hidden="true">01</span></div>
   <p class="q" id="qText"></p>
   <div class="ans" id="ans"></div>
   <div class="slot">
@@ -680,7 +824,7 @@ function medagliaSvg(m,suf){
   return `<svg class="medal" viewBox="0 0 132 132" role="img" aria-label="Medaglia ${m==="nulla"?"mancata":m}">
   <defs><radialGradient id="${id}g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${s}"/></radialGradient>
   <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s}"/><stop offset="1" stop-color="${l}"/></linearGradient></defs>
-  <ellipse cx="66" cy="124" rx="34" ry="4" fill="#111" opacity=".08"/>
+  <ellipse cx="66" cy="124" rx="34" ry="4" fill="#000" opacity=".55"/>
   <circle cx="66" cy="64" r="56" fill="url(#${id}g)"/>
   <circle cx="66" cy="64" r="46" fill="none" stroke="url(#${id}b)" stroke-width="2.2"/>
   <circle cx="66" cy="64" r="43.5" fill="none" stroke="${l}" stroke-width=".8" opacity=".7"/>
@@ -720,6 +864,7 @@ function segna(){
 }
 function disegnaDaily(){
   const t=oggi(),fatto=S.daily[t];
+  try{$("#oggiTxt").textContent=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}).toUpperCase()}catch(e){}
   $("#dailyK").textContent="SFIDA N. "+numSfida(t);
   $("#dailyBody").innerHTML=fatto
     ?`<div class="fatta"><span class="num">${fmt(fatto.p)}</span><div><b style="font-size:15px">Fatta: ${fatto.n} su 4</b><small>Domani c’è la Sfida n. ${numSfida(t)+1}.</small></div></div>`
@@ -739,7 +884,7 @@ function domanda(){
   $("#btnAiuto").disabled=!!G.aiutoUsato;$("#btnAiuto").style.display="block";
   $("#dots").innerHTML=G.lista.map((_,k)=>`<span class="dot ${k<G.i?(G.esiti[k]?"ok":"ko"):(k===G.i?"now":"")}"></span>`).join("");
   $("#hudPts").textContent=fmt(G.pts);
-  $("#qTag").textContent=etichetta(d);
+  $("#qTag").textContent=etichetta(d);$("#qNum").textContent=String(G.i+1).padStart(2,"0");
   $("#qText").textContent=d.q;$("#why").textContent="";
   $("#ans").innerHTML=d.opz.map((o,k)=>`<button class="a" data-k="${k}"><em>${"ABCD"[k]}</em><span>${o}</span></button>`).join("");
   document.querySelectorAll("#ans .a").forEach(b=>b.onclick=()=>rispondi(+b.dataset.k));
@@ -923,10 +1068,10 @@ leggiSfida(false);
 window.addEventListener("hashchange",()=>leggiSfida(true));
 
 /* ---------- classifica amici ---------- */
-const DISEGNO_VUOTO=`<svg width="148" height="64" viewBox="0 0 148 64" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+const DISEGNO_VUOTO=`<svg width="148" height="64" viewBox="0 0 148 64" aria-hidden="true" fill="none" stroke="#F3EDE0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M8 52 Q22 47 36 52 T64 52 T92 52 T120 52 T140 52" stroke="#A39D92"/>
-<path d="M28 46 h30 l-5 6 h-20 z"/><path d="M43 46 V10"/><path d="M43 12 L60 42 H43" fill="#F3EDE0"/><path d="M43 16 L30 42 H43"/>
-<path d="M90 46 h30 l-5 6 h-20 z"/><path d="M105 46 V10"/><path d="M105 12 L88 42 H105" fill="#F3EDE0"/><path d="M105 16 L118 42 H105"/>
+<path d="M28 46 h30 l-5 6 h-20 z"/><path d="M43 46 V10"/><path d="M43 12 L60 42 H43" fill="#3A3833"/><path d="M43 16 L30 42 H43"/>
+<path d="M90 46 h30 l-5 6 h-20 z"/><path d="M105 46 V10"/><path d="M105 12 L88 42 H105" fill="#3A3833"/><path d="M105 16 L118 42 H105"/>
 <path d="M70 26 l4 -4 l4 4 l-4 4 z" stroke="#A39D92"/></svg>`;
 function disegnaAmici(){
   const r=S.amici.slice().sort((a,b)=>((b.vinte||0)-(b.perse||0))-((a.vinte||0)-(a.perse||0)));
