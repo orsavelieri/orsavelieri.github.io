@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0D0D0E">
 <meta name="facebook-domain-verification" content="bv6ch1ywsd75j36yxlhsmgyx2ajmjn" />
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Orsa Velieri">
+<meta name="apple-mobile-web-app-title" content="Tu ci riesci?">
 <title>Orsa Velieri · Tu ci riesci?</title>
 <meta name="description" content="4 domande, 30 secondi l’una, un minuto per l’enigma, dal facile all’impossibile. Niente iscrizione. Un gioco di Orsa Velieri.">
 <meta property="og:type" content="website">
@@ -25,6 +25,7 @@
 <meta name="twitter:image" content="https://orsavelieri.it/og2.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 @font-face{font-family:"Inter OV";src:url("fonts/Inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"OV Serif";src:url("fonts/OV-Serif-R.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
@@ -106,6 +107,17 @@ h2{font-family:var(--serif);font-size:24px;margin:0 0 6px;font-weight:600}
 .scelta .btn{width:calc(100% - 32px);margin:0 16px}
 .scelta.acceso{animation:acceso 1.2s ease}
 @keyframes acceso{0%{box-shadow:0 0 0 0 rgba(17,17,17,.0)}30%{box-shadow:0 0 0 3px rgba(17,17,17,.85)}100%{box-shadow:0 0 0 0 rgba(17,17,17,0)}}
+/* invito schermata Home (solo al risultato, solo sul telefono) */
+.home-inv{margin-top:16px;padding:16px 16px 12px}
+.home-inv h2{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 4px;line-height:1.25}
+.home-inv p{font-size:14px;color:var(--grigio);margin:0 0 12px;line-height:1.45}
+.home-inv ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:p}
+.home-inv li{counter-increment:p;display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:1.4;padding:7px 0;border-top:1px solid var(--linea)}
+.home-inv li:first-child{border-top:none}
+.home-inv li::before{content:counter(p);flex:none;width:22px;height:22px;border-radius:50%;background:var(--nero);color:var(--avorio);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.home-inv .ico{display:inline-flex;vertical-align:-4px;width:20px;height:20px;color:var(--cobalto);margin-right:-3px}
+.home-inv .btn{padding:13px;font-size:15.5px}
+.home-inv .no{display:block;margin:6px auto 0;background:none;border:none;color:var(--grigio);font-size:14px;padding:10px 16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .foot{font-size:12px;color:var(--grigio);text-align:center;margin-top:14px;line-height:1.5}
 .foot a{color:var(--grigio)}
 
@@ -521,6 +533,7 @@ header.top{flex-wrap:wrap;gap:8px}
   <div style="margin-top:16px"><button class="btn nero" id="btnShare">Sfida un amico</button></div>
   <p class="nota" id="rAgainNota" style="display:none"></p>
   <button class="btn chiaro" id="btnAgain" style="margin-top:10px">Gioca ancora</button>
+  <div id="rHome"></div>
   <div class="card" style="margin-top:16px">
     <div class="lab">LE TUE 4 RISPOSTE</div>
     <ol class="riep" id="rRiep"></ol>
@@ -594,7 +607,7 @@ header.top{flex-wrap:wrap;gap:8px}
     <ul class="pagine piccole"><li><a href="https://www.instagram.com/orsavelieri/" target="_blank" rel="noopener noreferrer"><span class="pf">Instagram</span><span class="nm2">@orsavelieri</span><svg class="fr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.facebook.com/orsavelieri" target="_blank" rel="noopener noreferrer"><span class="pf">Facebook</span><span class="nm2">Orsa Velieri</span><svg class="fr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.youtube.com/@orsavelieri" target="_blank" rel="noopener noreferrer"><span class="pf">YouTube</span><span class="nm2">@orsavelieri</span><svg class="fr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
     <p><b>Cosa non raccogliamo.</b> Non c’è iscrizione. Per giocare non ti chiediamo nome, email, età o altri dati su di te. Non ci sono pubblicità, cookie, statistiche o strumenti di altre aziende.</p>
     <p><b>Non perdere i tuoi punti.</b> Aggiungi il gioco alla schermata Home del telefono: alcuni browser cancellano i dati dei siti dopo qualche giorno senza visite.</p>
-    <p><b>Cosa resta sul tuo telefono.</b> Punti, medaglie, giorni giocati, grado, i soprannomi che scrivi per i tuoi amici e, se mandi una sfida, un codice casuale (per esempio "<span class="codice">k3f9x2ab</span>") che serve a riconoscere le tue sfide. Tutto questo è salvato solo nel tuo browser e non arriva a noi. Serve solo a far funzionare il gioco, per questo non ti chiediamo il consenso (art. 122 Codice privacy). Per gli amici usa un soprannome, non nome e cognome. Puoi cancellare tutto con il pulsante qui sotto, oppure cancellando i dati del sito dal browser.</p>
+    <p><b>Cosa resta sul tuo telefono.</b> Punti, medaglie, giorni giocati, grado, i soprannomi che scrivi per i tuoi amici e, se mandi una sfida, un codice casuale (per esempio "<span class="codice">k3f9x2ab</span>") che serve a riconoscere le tue sfide e, se tocchi “Non ora” sull’invito a mettere il gioco nella schermata Home, la data di quel giorno, così per 7 giorni non te lo riproponiamo. Tutto questo è salvato solo nel tuo browser e non arriva a noi. Serve solo a far funzionare il gioco, per questo non ti chiediamo il consenso (art. 122 Codice privacy). Per gli amici usa un soprannome, non nome e cognome. Puoi cancellare tutto con il pulsante qui sotto, oppure cancellando i dati del sito dal browser.</p>
     <p><b>Il link di sfida.</b> Quando tocchi "Sfida un amico" prepari un link con materia, livello, giorno, punteggio, tempo, grado e il tuo codice casuale. Lo mandi tu, con l’app che vuoi, e lo vede chi lo riceve: in un gruppo, tutto il gruppo. Questi dati stanno dopo il simbolo # e non arrivano al nostro server.</p>
     <p><b>Chiedi aiuto a un amico.</b> Il messaggio di aiuto contiene solo la domanda, le 4 risposte e un link con materia, livello, giorno e numero della domanda. Nessun dato su di te. Anche questo lo mandi tu.</p>
     <p><b>Il sito.</b> Il sito è ospitato da GitHub, Inc. (Stati Uniti), che dichiara di aderire al Data Privacy Framework UE-USA, con le garanzie indicate nella sua informativa privacy. Come per ogni sito, quando lo apri il server registra alcuni dati tecnici: indirizzo IP, data e ora, pagina aperta, tipo di browser. Servono a far funzionare il sito e a proteggerlo dagli abusi, per il legittimo interesse ad avere un sito sicuro (art. 6.1.f GDPR). Li conserva GitHub per il tempo indicato nella sua informativa privacy. Noi non li usiamo per altro.</p>
@@ -1057,7 +1070,48 @@ function fine(){
   $("#rAgainNota").style.display=daily?"block":"none";
   $("#rAgainNota").innerHTML=daily?`La Sfida n. ${numSfida(G.giorno)} è fatta. Domani c’è la Sfida n. ${numSfida(G.giorno)+1}.<br>Intanto scegli una materia e un livello.`:"";
   $("#btnAgain").textContent=daily?"Scegli materia e livello":"Gioca ancora";
+  invitoHome();
   vai("risultato");
+}
+
+/* ---------- invito a mettere il gioco sulla schermata Home ----------
+   Solo sul telefono, solo nella schermata del risultato, mai se è già installato.
+   "Non ora" lo nasconde per 7 giorni (data salvata solo qui, in velieri_v1). Nessun dato esce dal telefono. */
+let invitoInst=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();invitoInst=e;if($("#rHome").innerHTML)invitoHome()});
+window.addEventListener("appinstalled",()=>{invitoInst=null;$("#rHome").innerHTML=""});
+function tipoTelefono(){
+  const ua=navigator.userAgent||"";
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  if(ios){
+    // Safari vero: niente Chrome/Firefox/Edge/Opera/Google e niente browser interni delle app (Instagram, Facebook, WhatsApp, TikTok...)
+    const altro=/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|musical_ly|TikTok|Bytedance|Line\/|Snapchat|Telegram|LinkedInApp|Twitter|Pinterest/i.test(ua)||!/Safari\//.test(ua);
+    return altro?"ios-altro":"ios";
+  }
+  if(/Android/.test(ua))return "android";
+  return "";
+}
+function giaInstallata(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+const ICO_CONDIVIDI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14.5V3M8.5 6.3 12 2.8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function invitoHome(){
+  const box=$("#rHome"),tipo=tipoTelefono();
+  if(!tipo||giaInstallata()||(S.homeNo&&Date.now()-S.homeNo<7*864e5)){box.innerHTML="";return}
+  let corpo="";
+  if(tipo==="ios")corpo=`<p>Così lo ritrovi tra le app, con i tuoi punti. In Safari:</p>
+    <ol><li><span>Tocca <b>Condividi</b> ${ICO_CONDIVIDI}<span class="sr"> (il quadrato con la freccia in su)</span>. Se non lo vedi, tocca <b>···</b><span class="sr"> (i tre puntini)</span> e poi <b>Condividi</b>.</span></li>
+    <li><span>Scorri in giù e tocca <b>Aggiungi alla schermata Home</b></span></li><li><span>Tocca <b>Aggiungi</b></span></li></ol>`;
+  else if(tipo==="ios-altro")corpo=`<p>Su iPhone si fa da Safari. Copia il link e aprilo in Safari. Tocca <b>Condividi</b> ${ICO_CONDIVIDI}<span class="sr"> (il quadrato con la freccia in su)</span>. Se non lo vedi, tocca <b>···</b><span class="sr"> (i tre puntini)</span> e poi <b>Condividi</b>. Poi scorri in giù e tocca <b>Aggiungi alla schermata Home</b>.</p>
+    <button class="btn nero" id="homeCopia" type="button">Copia il link</button>`;
+  else if(invitoInst)corpo=`<p>Così lo ritrovi tra le app, con i tuoi punti. Un tocco e ci sei.</p>
+    <button class="btn nero" id="homeInst" type="button">Installa</button>`;
+  else corpo=`<p>Così lo ritrovi tra le app, con i tuoi punti. Apri il menu del browser <b>⋮</b><span class="sr"> (i tre puntini)</span> e tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`;
+  box.innerHTML=`<div class="card home-inv" role="region" aria-labelledby="homeTit"><h2 id="homeTit">Metti il gioco sulla Home</h2>${corpo}<button class="no" id="homeNo" type="button">Non ora</button></div>`;
+  const chiudi=()=>{box.innerHTML="";$("#btnAgain").focus()};
+  $("#homeNo").onclick=()=>{S.homeNo=Date.now();salva();chiudi()};
+  const bi=$("#homeInst");if(bi)bi.onclick=async()=>{const ev=invitoInst;if(!ev)return;invitoInst=null;
+    try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==="accepted"){chiudi();return}}catch(e){}
+    invitoHome();if($("#homeNo"))$("#homeNo").focus()};
+  const bc=$("#homeCopia");if(bc)bc.onclick=async()=>{toast(await copia(location.origin+location.pathname)?"Link copiato. Ora aprilo in Safari.":"Copia il link dalla barra in alto.")};
 }
 
 /* ---------- finestrella dell'app (al posto di prompt e confirm) ---------- */
