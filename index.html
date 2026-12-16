@@ -392,6 +392,16 @@ body.ingioco .app{min-height:100vh;min-height:100svh;display:flex;flex-direction
 
 /* ===== pagine ufficiali ===== */
 .ufficiali{margin:24px 2px 0}
+/* in arrivo */
+.arrivo{margin:22px 2px 0}
+.arrivo .lab{display:flex;align-items:center;gap:10px}
+.arrivo .lab::after{content:"";flex:1;height:1px;background:var(--filo)}
+.arrivo .corpo{display:flex;gap:16px;align-items:baseline;padding:14px 0 14px}
+.arrivo .pt{width:30px;flex:none;display:flex;justify-content:center}
+.arrivo .pt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cobalto);transform:translateY(-3px)}
+.arrivo b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--nero);margin-bottom:1px}
+.arrivo p{margin:0;font-size:14px;line-height:1.45;color:var(--grigio)}
+.arrivo p i{font-family:var(--serif);font-size:15.5px;color:var(--nero)}
 .ufficiali .lab{display:flex;align-items:center;gap:10px}
 .ufficiali .lab::after{content:"";flex:1;height:1px;background:var(--filo)}
 .pagine{list-style:none;margin:6px 0 0;padding:0}
@@ -449,6 +459,11 @@ body.ingioco .app{min-height:100vh;min-height:100svh;display:flex;flex-direction
       <li><span class="n">II</span><div><b>Rispondi</b>4 domande, 20 secondi l’una. Più sei veloce, più punti fai.</div></li>
       <li><span class="n">III</span><div><b>Sfida, se vuoi</b>Mandi il punteggio a un amico: stesse domande, stesso tempo.</div></li>
     </ol>
+  </div>
+  <div class="arrivo">
+    <div class="lab">IN PROGRAMMA</div>
+    <div class="corpo"><span class="pt" aria-hidden="true"></span><div><b>Gli equipaggi</b>
+    <p>Stiamo preparando un modo per giocare in squadra con i tuoi amici. <i>È solo l’inizio.</i></p></div></div>
   </div>
   <div class="ufficiali">
     <div class="lab">LE PAGINE UFFICIALI</div>
