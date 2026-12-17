@@ -548,7 +548,7 @@ header.top{flex-wrap:wrap;gap:8px}
   <p class="q" id="qText"></p>
   <div class="ans" id="ans"></div>
   <div class="slot">
-    <button class="aiuto" id="btnAiuto">Chiedi aiuto a un amico <small>(1 a partita)</small></button>
+    <button class="aiuto" id="btnAiuto">Chiedi aiuto a un amico <small>(1 a partita, metà punti)</small></button>
     <div class="why" id="why"></div>
   </div>
 </section>
@@ -564,7 +564,7 @@ header.top{flex-wrap:wrap;gap:8px}
   </div>
   <div id="rPromo"></div>
   <div id="rVs"></div>
-  <div style="margin-top:16px"><button class="btn nero" id="btnShare">Sfida un amico</button></div>
+  <div style="margin-top:16px"><button class="btn nero" id="btnShare">Sfida un amico su WhatsApp</button></div>
   <p class="nota" id="rAgainNota" style="display:none"></p>
   <button class="btn chiaro" id="btnAgain" style="margin-top:10px">Gioca ancora</button>
   <div id="rHome"></div>
@@ -580,7 +580,7 @@ header.top{flex-wrap:wrap;gap:8px}
   <h2>Classifica tra amici</h2>
   <p class="sub">Ogni amico che ti sfida finisce qui. Il soprannome lo scrivi tu e resta solo sul tuo telefono.</p>
   <div class="card"><ul class="lb" id="lb"></ul></div>
-  <button class="btn nero" id="btnShare2">Invita un amico a sfidarti</button>
+  <button class="btn nero" id="btnShare2">Invita un amico su WhatsApp</button>
 </section>
 
 <!-- CARRIERA -->
@@ -1229,11 +1229,13 @@ async function copia(testo){
   return false;
 }
 function manda(tit,testo,url,sub,prima){
-  const tutto=testo+" "+url;
-  const ok=()=>{if(prima&&!prima()){chiudiFinestra();return false}return true};
-  const copiaOra=async()=>{if(!ok())return;if(await copia(tutto)){chiudiFinestra();toast("Copiato: incollalo nella chat che vuoi")}else{$("#mSub").textContent="Tieni premuto sul testo per copiarlo."}};
-  finestra({tit,sub:sub||"Scegli tu a chi mandarlo: con Invia apri le app del telefono, con Copia lo incolli dove vuoi.",testo:tutto,ok:"Copia",azione:copiaOra,
-    invia:async()=>{if(navigator.share){if(!ok())return;try{await navigator.share({text:testo,url});chiudiFinestra()}catch(e){}}else copiaOra()}});
+  /* 17-12: un solo tocco, si apre direttamente WhatsApp con il messaggio già scritto */
+  if(prima&&!prima())return;
+  const tutto=testo+"\n"+url;
+  copia(tutto).catch(()=>{});
+  const wa="https://wa.me/?text="+encodeURIComponent(tutto);
+  let w=null;try{w=window.open(wa,"_blank","noopener")}catch(e){}
+  if(!w)location.href=wa;
 }
 
 /* ---------- sfida un amico ---------- */
