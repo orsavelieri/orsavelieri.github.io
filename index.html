@@ -283,7 +283,7 @@ body.ingioco nav.tabs{display:none}
 @media (prefers-reduced-motion:reduce){*:not(#timerBar){animation:none!important;transition:none!important}}
 #gioco{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* ===== TEMA SCURO · nero e avorio (proposta 15/12) ===== */
-:root{--avorio:#0D0D0E;--avorio2:#141415;--carta:#17171A;--nero:#F3EDE0;--grigio:#A39D92;--grigio2:#77726A;--linea:#2B2A28;--spento:#3A3833;--cobalto:#6E8AF4;--cobalto-chiaro:#161D3D;--errore:#8F8A80;--filo:rgba(243,237,224,.14)}
+:root{--avorio:#0D0D0E;--avorio2:#141415;--carta:#17171A;--nero:#F3EDE0;--grigio:#A39D92;--grigio2:#77726A;--linea:#2B2A28;--spento:#3A3833;--cobalto:#1F3FBF;--cobalto-chiaro:#161D3D;--errore:#8F8A80;--filo:rgba(243,237,224,.14)}
 html{background:#0D0D0E}
 body{background:radial-gradient(120% 60% at 50% -10%,#1B1B1E 0,#0D0D0E 62%) fixed #0D0D0E}
 .app{position:relative;z-index:1}
@@ -354,10 +354,10 @@ h1.titolo em{font-style:italic;font-weight:400}
 .a.ko{border-color:#4A4740;color:var(--errore)}
 .a.ko em{background:#3A3833;border-color:#3A3833;color:#F3EDE0}
 .slot{height:124px;margin-top:14px}
-.aiuto{border-color:rgba(110,138,244,.6)}
+.aiuto{border-color:rgba(31,63,191,.8)}
 .avanti{background:#F3EDE0;color:#0D0D0E;border-color:#F3EDE0}
-.attesa{border:1px solid rgba(110,138,244,.35)}
-.pts{text-shadow:0 6px 30px rgba(110,138,244,.35)}
+.attesa{border:1px solid rgba(31,63,191,.6)}
+.pts{text-shadow:0 6px 30px rgba(31,63,191,.6)}
 .dot{background:#2E2D2A}
 .timer{background:#26252A}
 /* lettura (dir. creativo 16/12): pausa voluta, non un errore. Risposte quasi spente, barra in attesa;
@@ -376,7 +376,7 @@ h1.titolo em{font-style:italic;font-weight:400}
 #medal::before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(243,237,224,.09) 0,rgba(243,237,224,0) 62%);pointer-events:none}
 #medal .medal{position:relative}
 .vs.lose{background:#1E1E20}
-.vs.win{border:1px solid rgba(110,138,244,.35)}
+.vs.win{border:1px solid rgba(31,63,191,.6)}
 .sq{background:#3A3833}
 
 /* amici e carriera */
@@ -384,7 +384,7 @@ h1.titolo em{font-style:italic;font-weight:400}
 .pos.p1,.pos.p2{color:#0D0D0E}
 .pos.p3{color:#0D0D0E}
 .gradi .no{opacity:.35}
-.gradi .qui{background:var(--cobalto-chiaro);box-shadow:inset 0 0 0 1px rgba(110,138,244,.35)}
+.gradi .qui{background:var(--cobalto-chiaro);box-shadow:inset 0 0 0 1px rgba(31,63,191,.6)}
 .bd{background:#141415;border-color:#2E2D2A}
 .bd.on{background:#F3EDE0;color:#0D0D0E;border-color:#F3EDE0}
 .esempio .eti{background:#17171A}
@@ -412,7 +412,7 @@ body.ingioco .app{min-height:100vh;min-height:100svh;display:flex;flex-direction
 /* 6. chiedi aiuto: filo avorio, cobalto solo sull'icona */
 .aiuto{border:1px solid rgba(243,237,224,.2);color:#F3EDE0;display:flex;align-items:center;justify-content:center;gap:8px}
 .aiuto small{color:var(--grigio)}
-.aiuto::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E8AF4' stroke-width='1.8'%3E%3Ccircle cx='9' cy='12' r='5.5'/%3E%3Ccircle cx='15' cy='12' r='5.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.aiuto::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F3FBF' stroke-width='1.8'%3E%3Ccircle cx='9' cy='12' r='5.5'/%3E%3Ccircle cx='15' cy='12' r='5.5'/%3E%3C/svg%3E") center/contain no-repeat}
 /* 7. titolo nel serif */
 #aiutaAmico .banner b{font-family:var(--serif);font-size:21px}
 
@@ -460,14 +460,14 @@ header.top{flex-wrap:wrap;gap:8px}
 /* esito 17-12 sera: X rossa, spunta verde, spiegazione in alto e leggibile */
 #esito{display:block!important;margin:0 0 12px;padding:14px 14px 12px;border-radius:14px;border:2px solid #1E8E3E;background:rgba(30,142,62,.08)}
 #esito:empty{display:none!important}
-#esito.no{border-color:#D93025;background:rgba(217,48,37,.08)}
+#esito.no{border-color:#2B2A28;background:#17171A}
 #esito .riga{display:flex;align-items:center;gap:12px}
-#esito .seg{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;line-height:1;color:#fff!important}
+#esito .seg{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;line-height:1;color:#F3EDE0!important}
 #esito.si .seg{background:#1E8E3E!important}
 #esito.no .seg{background:#D93025!important}
 #esito .tx{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1}
 #esito.si .tx{color:#1E8E3E!important}
-#esito.no .tx{color:#D93025!important}
+#esito.no .tx{color:#F3EDE0!important}
 #esito .era{display:block;font-family:inherit;font-size:17px;font-weight:700;color:var(--nero);margin-top:4px}
 #esito .spieg{font-size:17px;line-height:1.45;color:var(--nero);margin:10px 0 0}
 #esito .spieg small{display:block;font-size:14px;margin-bottom:4px;color:var(--nero)}
@@ -477,15 +477,101 @@ header.top{flex-wrap:wrap;gap:8px}
 .ans.fatto .a:not(.ok):not(.ko){display:none}
 .ans.fatto{margin-top:0!important}
 .a.ok{border-color:#1E8E3E!important;background:rgba(30,142,62,.10)!important;color:var(--nero)!important}
-.a.ok em{background:#1E8E3E!important;border-color:#1E8E3E!important;color:#fff!important}
-.a.ko{border-color:#D93025!important;color:var(--nero)!important}
-.a.ko em{background:#D93025!important;border-color:#D93025!important;color:#fff!important}
+.a.ok em{background:#1E8E3E!important;border-color:#1E8E3E!important;color:#F3EDE0!important}
+.a.ko{border-color:#4A4740!important;color:var(--nero)!important}
+.a.ko em{background:#D93025!important;border-color:#D93025!important;color:#F3EDE0!important}
 #gioco .slot:has(#why:empty){min-height:0}
 
 /* musica di sottofondo: tasto sempre visibile */
 .top .destra{display:flex;align-items:center;gap:8px}
 .musica{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea,#2B2A28);background:transparent;color:inherit;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .musica[aria-pressed="false"]{opacity:.75}
+/* ---------- IL GIRO D'ITALIA A VELA (18/12): nero/avorio, cobalto solo su barca, barra e punti della rotta ---------- */
+.viaggio{padding:14px 16px}
+.viaggio .vg-top{display:flex;justify-content:space-between;align-items:baseline}
+.viaggio .vg-top .lab{margin:0}
+.viaggio .vg-top small{font-size:12px;color:var(--grigio)}
+.vg-mappa{position:relative;margin:6px 0 0}
+.vg-mappa .rotta{width:60%;margin-left:-6px}
+.vg-prox{position:absolute;right:0;top:4px;text-align:right;width:42%}
+.vg-prox .k{font-size:12px;color:var(--grigio)}
+.vg-prox .nome{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.05;margin:3px 0 10px;color:#F3EDE0}
+.vg-prox .num{font-size:30px;line-height:1;color:#F3EDE0}
+.vg-prox .u{font-size:13px;color:#CFC8B8;margin-top:2px}
+.vg-prox .c{font-size:12.5px;color:var(--grigio);margin-top:2px}
+.rotta svg{display:block;width:100%;height:auto;overflow:visible}
+.rotta text{font-family:var(--sans);font-size:31px;letter-spacing:2px;fill:#A39D92;font-weight:600;paint-order:stroke;stroke:#18181B;stroke-width:8px;stroke-linejoin:round}
+.rotta text.forte{fill:#F3EDE0}
+@keyframes vgpulsa{0%{r:16;opacity:.9}100%{r:34;opacity:0}}
+.rotta .pulse{animation:vgpulsa 1.8s ease-out infinite}
+.vg-tr{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.08em;font-weight:600;color:#CFC8B8;margin:8px 0 6px;text-transform:uppercase}
+.vg-tr span:last-child{color:var(--grigio);letter-spacing:.02em;text-transform:none;font-weight:500}
+.vg-barra{position:relative;height:6px;border-radius:3px;background:#26252A;overflow:hidden;margin:0 0 4px}
+.vg-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#1F3FBF}
+.vg-premio{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#CFC8B8;line-height:1.35;border-top:1px solid var(--linea);padding-top:11px}
+.vg-premio b{color:#F3EDE0;font-weight:600}
+.vg-premio .vg-mini{flex:none}
+.vg-prox .vg-premio{display:flex;flex-direction:column;align-items:flex-end;gap:5px;border:none;padding:0;margin-top:12px;font-size:12px;line-height:1.3;color:#CFC8B8}
+/* risultato */
+.vg-ris{margin:18px 0 4px;padding:14px 16px}
+.vg-ris .riga{display:flex;justify-content:space-between;align-items:baseline}
+.vg-ris .riga .lab{margin:0}
+.vg-ris .piu{font-size:12.5px;color:#CFC8B8}
+.vg-tratto{position:relative;margin:16px 4px 6px;height:44px}
+.vg-tratto .l{position:absolute;left:0;right:0;top:20px;height:2px;background:repeating-linear-gradient(90deg,#4A4740 0 3px,transparent 3px 7px)}
+.vg-tratto .f{position:absolute;left:0;top:19px;height:4px;border-radius:2px;background:#1F3FBF;transition:width 1.2s ease}
+.vg-tratto .p{position:absolute;top:15px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.vg-tratto .p.ok{background:#F3EDE0}
+.vg-tratto .p.dopo{background:#0C0C0D;border:3px solid #1F3FBF}
+.vg-tratto .t{position:absolute;top:32px;font-size:10px;letter-spacing:.08em;font-weight:600;color:var(--grigio);white-space:nowrap;text-transform:uppercase}
+.vg-tratto .vg-ta{left:0}.vg-tratto .vg-tb{right:0;color:#F3EDE0}
+.vg-tratto .bb{position:absolute;top:0;margin-left:-9px;transition:left 1.2s ease}
+.vg-mancano{font-size:14.5px;line-height:1.4;margin-top:8px;color:#F3EDE0}
+.vg-mancano b{font-family:var(--serif);font-size:16px;font-weight:600}
+.btn small.vg-verso{font-weight:500;color:var(--grigio);margin-left:6px}
+/* approdo */
+body.approdo nav.tabs{display:none}
+#approdo{min-height:calc(100vh - 90px);min-height:calc(100svh - 90px)}
+#approdo.on{display:flex;flex-direction:column}
+#approdo .occ{text-align:center;margin-top:4px}
+#approdo .ill{margin:10px -18px 0;height:220px}
+#approdo .ill svg{width:100%;height:100%;display:block}
+@keyframes vgarriva{from{transform:translate(-70px,6px)}to{transform:none}}
+#approdo .barcag{animation:vgarriva 1.6s cubic-bezier(.2,.7,.3,1) both}
+#approdo h2{font-family:var(--serif);font-size:34px;line-height:1.1;text-align:center;margin:6px 0 0;font-weight:600;color:#F3EDE0}
+#approdo h2 em{font-weight:400}
+.vg-grado{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:14px 16px}
+.vg-grado b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;color:#F3EDE0}
+.vg-grado span.k{font-size:13px;color:var(--grigio)}
+.vg-grado .stamp{margin-left:auto;width:92px;height:92px;flex:none;margin-top:-10px;margin-bottom:-10px;transform:rotate(-8deg)}
+@keyframes vgtimbra{0%{transform:scale(1.7) rotate(-16deg);opacity:0}70%{transform:scale(.96) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+#approdo .stamp{animation:vgtimbra .5s .9s ease-out both}
+.vg-sapevi{font-size:14px;line-height:1.45;color:var(--grigio);margin:14px 2px 0}
+.vg-sapevi i{font-family:var(--serif);font-size:15.5px;color:#F3EDE0}
+.vg-diario{margin-top:16px}
+.vg-diario .r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.vg-diario .r .lab{margin:0}
+.vg-diario .r span:last-child{font-size:12.5px;color:#CFC8B8}
+.vg-slot{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.vg-slot i{aspect-ratio:1;border-radius:50%;border:1px dashed #4A4740}
+.vg-slot i.ok{border:1.5px solid #F3EDE0;background:radial-gradient(circle,#F3EDE0 0 28%,transparent 30%)}
+.vg-slot i.nuovo{border:2px solid #1F3FBF;background:radial-gradient(circle,#1F3FBF 0 38%,transparent 40%)}
+#approdo .giu{margin-top:auto;padding:18px 0 22px}
+#btnContinua{background:#F3EDE0;color:#0D0D0E}
+/* un solo blu (18/12): cobalto #1F3FBF solo sugli oggetti, i testi restano avorio */
+.tag{color:#F3EDE0}
+.vs.win,.vs.win b{color:#F3EDE0}
+.attesa .num{color:#F3EDE0}
+.a.ok em{color:#F3EDE0}
+#approdo .dopo{text-align:center;font-size:14.5px;color:#E3DCCD;margin:0 0 14px}
+/* scheda Viaggio: giornale di bordo */
+.vg-log{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:4px}
+.vg-log>div{display:flex;align-items:center;gap:9px;min-width:0}
+.vg-log .ts{flex:none;width:38px;height:38px}
+.vg-log b{display:block;font-size:13.5px;font-weight:600;color:#F3EDE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-log small{display:block;font-size:11.5px;color:var(--grigio);margin-top:1px}
+.vg-log .no b{color:#77726A}
+.vg-fine{font-size:13px;color:var(--grigio);margin:12px 0 0;line-height:1.45}
 </style>
 </head>
 <body>
@@ -506,6 +592,8 @@ header.top{flex-wrap:wrap;gap:8px}
   <div class="occhiello"><span id="oggiTxt"></span><i></i></div>
   <h1 class="titolo">Tu ci <em>riesci?</em></h1>
   <p class="sub">4 domande, circa 3 minuti. Poi, se vuoi, sfidi un amico.</p>
+
+  <div class="card viaggio" id="viaggioCard"></div>
 
   <div class="card daily" id="dailyCard">
     <svg class="righe" viewBox="-500 -500 1000 1000" aria-hidden="true"><use href="#coronaPath" fill="#F3EDE0"/></svg>
@@ -569,6 +657,7 @@ header.top{flex-wrap:wrap;gap:8px}
   </div>
   <div id="rPromo"></div>
   <div id="rVs"></div>
+  <div id="rViaggio"></div>
   <div style="margin-top:16px"><button class="btn nero" id="btnShare">Sfida un amico su WhatsApp</button></div>
   <p class="nota" id="rAgainNota" style="display:none"></p>
   <button class="btn chiaro" id="btnAgain" style="margin-top:10px">Gioca ancora</button>
@@ -580,6 +669,9 @@ header.top{flex-wrap:wrap;gap:8px}
   <div class="foot" id="rNext"></div>
 </section>
 
+<!-- APPRODO IN UN PORTO (giro d'Italia a vela) -->
+<section class="screen" id="approdo" aria-live="polite"></section>
+
 <!-- AMICI -->
 <section class="screen" id="amici">
   <h2>Classifica tra amici</h2>
@@ -590,7 +682,8 @@ header.top{flex-wrap:wrap;gap:8px}
 
 <!-- CARRIERA -->
 <section class="screen" id="carriera">
-  <h2 class="sr">La tua carriera</h2>
+  <h2 class="sr">Il tuo viaggio</h2>
+  <div class="card" id="giornale"></div>
   <div class="card">
     <div class="rank">
       <div id="cAv"></div>
@@ -645,7 +738,7 @@ header.top{flex-wrap:wrap;gap:8px}
     <p><b>Le pagine ufficiali.</b> Orsa Velieri è anche su questi profili. I collegamenti si aprono fuori dal sito, con le regole privacy di ciascuna piattaforma.</p>
     <ul class="pagine piccole"><li><a href="https://www.instagram.com/orsavelieri/" target="_blank" rel="noopener noreferrer"><span class="pf">Instagram</span><span class="nm2">@orsavelieri</span><svg class="fr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.facebook.com/orsavelieri" target="_blank" rel="noopener noreferrer"><span class="pf">Facebook</span><span class="nm2">Orsa Velieri</span><svg class="fr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.youtube.com/@orsavelieri" target="_blank" rel="noopener noreferrer"><span class="pf">YouTube</span><span class="nm2">@orsavelieri</span><svg class="fr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
     <p><b>Cosa non raccogliamo.</b> Non c’è iscrizione. Per giocare non ti chiediamo nome, email, età o altri dati su di te. Non ci sono pubblicità né cookie.</p>
-    <p><b>Statistiche del gioco.</b> Per capire quante persone giocano e quali domande sono troppo facili o troppo difficili contiamo in modo anonimo come si usa il gioco, con Umami: Umami Software, Inc. (Stati Uniti) è per noi responsabile del trattamento, con server in Germania e negli Stati Uniti. I trasferimenti fuori dall’Unione Europea sono protetti dalle clausole contrattuali standard della Commissione europea; l’elenco dei loro fornitori è su umami.is/subprocessors. Non usiamo cookie e non salviamo sul telefono nessun codice per le statistiche. Registriamo: quando apri il gioco, inizio e fine delle partite, materia e livello, risposte giuste o sbagliate, tempo e punti, il tuo grado di gioco (per esempio “Mozzo”), da dove sei arrivato (WhatsApp, Instagram…) e se tocchi “Sfida un amico”. Niente nome, niente email, nessun profilo, nessuna pubblicità. Li vede solo il titolare. I dati delle partite si cancellano ogni 30 giorni. Base: il nostro legittimo interesse a migliorare il gioco (art. 6.1.f GDPR). Se non vuoi essere contato, tocca qui sotto <b>“Non contare le mie partite”</b>.</p>
+    <p><b>Statistiche del gioco.</b> Per capire quante persone giocano e quali domande sono troppo facili o troppo difficili contiamo in modo anonimo come si usa il gioco, con Umami: Umami Software, Inc. (Stati Uniti) è per noi responsabile del trattamento, con server in Germania e negli Stati Uniti. I trasferimenti fuori dall’Unione Europea sono protetti dalle clausole contrattuali standard della Commissione europea; l’elenco dei loro fornitori è su umami.is/subprocessors. Non usiamo cookie e non salviamo sul telefono nessun codice per le statistiche. Registriamo: quando apri il gioco, inizio e fine delle partite, materia e livello, risposte giuste o sbagliate, tempo e punti, il tuo grado di gioco (per esempio “Mozzo”), il porto raggiunto nel viaggio a vela, da dove sei arrivato (WhatsApp, Instagram…) e se tocchi “Sfida un amico”. Niente nome, niente email, nessun profilo, nessuna pubblicità. Li vede solo il titolare. I dati delle partite si cancellano ogni 30 giorni. Base: il nostro legittimo interesse a migliorare il gioco (art. 6.1.f GDPR). Se non vuoi essere contato, tocca qui sotto <b>“Non contare le mie partite”</b>.</p>
     <p><b>Non perdere i tuoi punti.</b> Aggiungi il gioco alla schermata Home del telefono: alcuni browser cancellano i dati dei siti dopo qualche giorno senza visite.</p>
     <p><b>Cosa resta sul tuo telefono.</b> Punti, medaglie, giorni giocati, grado, i soprannomi che scrivi per i tuoi amici e, se mandi una sfida, un codice casuale (per esempio "<span class="codice">k3f9x2ab</span>") che serve a riconoscere le tue sfide e, se tocchi “Non ora” sull’invito a mettere il gioco nella schermata Home, la data di quel giorno, così per 7 giorni non te lo riproponiamo. Tutto questo è salvato solo nel tuo browser e non arriva a noi. Serve solo a far funzionare il gioco, per questo non ti chiediamo il consenso (art. 122 Codice privacy). Per gli amici usa un soprannome, non nome e cognome. Puoi cancellare tutto con il pulsante qui sotto, oppure cancellando i dati del sito dal browser.</p>
     <p><b>Il link di sfida.</b> Quando tocchi "Sfida un amico" prepari un link con materia, livello, giorno, punteggio, tempo, grado e il tuo codice casuale. Lo mandi tu, con l’app che vuoi, e lo vede chi lo riceve: in un gruppo, tutto il gruppo. Questi dati stanno dopo il simbolo # e non arrivano al nostro server.</p>
@@ -666,7 +759,7 @@ header.top{flex-wrap:wrap;gap:8px}
   <div class="in">
     <button data-t="home" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Gioca</button>
     <button data-t="amici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>Amici</button>
-    <button data-t="carriera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5l7-4 7 4M5 13.5l7-4 7 4M5 18.5l7-4 7 4"/></svg>Carriera</button>
+    <button data-t="carriera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 Q8 13 12 16 T21 14"/><path d="M12 4v9M12 4l5 8h-5"/></svg>Viaggio</button>
   </div>
 </nav>
 
@@ -1035,13 +1128,13 @@ function medagliaSvg(m,suf){
 
 function vai(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
-  const TAB={home:"home",risultato:"home",aiutaAmico:"home",gioco:"home",amici:"amici",carriera:"carriera"};
+  const TAB={home:"home",risultato:"home",aiutaAmico:"home",gioco:"home",approdo:"home",amici:"amici",carriera:"carriera"};
   if(TAB[id])tabAttiva=TAB[id];
   document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.t===tabAttiva;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  document.body.classList.toggle("ingioco",id==="gioco");window.scrollTo(0,0);
+  document.body.classList.toggle("ingioco",id==="gioco");document.body.classList.toggle("approdo",id==="approdo");window.scrollTo(0,0);
   if(id==="amici")disegnaAmici(); if(id==="carriera")disegnaCarriera();
   const banner=$("#sfidaBanner");
-  const DOVE={home:banner.style.display!=="none"?"#sfidaBanner b":"#home h1",risultato:"#mLab",amici:"#amici h2",carriera:"#carriera h2",aiutaAmico:"#aiutaAmico .banner b",privacy:"#privacy h2"};
+  const DOVE={approdo:"#approdo h2",home:banner.style.display!=="none"?"#sfidaBanner b":"#home h1",risultato:"#mLab",amici:"#amici h2",carriera:"#carriera h2",aiutaAmico:"#aiutaAmico .banner b",privacy:"#privacy h2"};
   const f=DOVE[id]&&document.querySelector(DOVE[id]);
   if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true})}
   aggiornaPill();}
@@ -1074,6 +1167,7 @@ function disegnaDaily(){
     ?`<div class="fatta"><span class="num">${fmt(fatto.p)}</span><div><b style="font-size:15px">Fatta: ${fatto.n} su 4</b><small>Domani c’è la Sfida n. ${numSfida(t)+1}.</small></div></div>`
     :`<h3>Dal facile all’enigma</h3><p>Tre domande sempre più difficili, poi un enigma. Uguale per tutti oggi.</p>`;
   const b=$("#btnDaily");b.textContent=fatto?"Rigioca per allenamento":"Gioca la sfida di oggi";b.className="btn "+(fatto?"velato":"avorio");
+  disegnaViaggio();
 }
 
 /* ---------- partita ---------- */
@@ -1164,10 +1258,11 @@ function fine(){
   const t=oggi();
   if(S.last!==t){S.giorni=(S.giorni||0)+1}
   S.last=t;S.games++;S.fatte=S.fatte||{};const fk=t+"|"+G.cat+"|"+G.lvl+"|"+String(G.giorno).slice(0,10);
-  G.vale=!S.fatte[fk];if(G.vale){S.fatte[fk]=1;S.pts+=G.pts;if(m!=="nulla")S[m]++}
+  G.vale=!S.fatte[fk];G.ptsPrima=S.pts;if(G.vale){S.fatte[fk]=1;S.pts+=G.pts;if(m!=="nulla")S[m]++}
   Object.keys(S.fatte).forEach(x=>{if(!x.startsWith(t))delete S.fatte[x]});
   const bk=G.cat+"|"+G.lvl;if(!S.best[bk]||G.pts>S.best[bk])S.best[bk]=G.pts;
   if(G.enig)S.enigma=true;
+  const nuoviPorti=viaggioDopoPartita(G.ptsPrima,S.pts);
   if(G.cat==="daily"&&String(G.giorno).slice(0,10)===t&&!S.daily[t])S.daily[t]={p:G.pts,n};
   if(sfida&&sfida.cat===G.cat&&sfida.lvl===G.lvl&&sfida.d===String(G.giorno).slice(0,10)&&(!sfida.q||sfida.q===G.lista.map(x=>x.id).join("."))){
     const a=S.amici.find(x=>x.id===sfida.id);if(a){a.mio=G.pts;if(G.pts>sfida.s)a.vinte=(a.vinte||0)+1;else if(G.pts<sfida.s)a.perse=(a.perse||0)+1}
@@ -1191,15 +1286,17 @@ function fine(){
   }
   $("#rVs").innerHTML=vs;
   const gn=grado(S.pts);
-  $("#rPromo").innerHTML=gn>G.g0?`<div class="promo">${avatar(gn,64)}<div><b>Promosso: ${GRADI[gn][0]}!</b><small>Nuova divisa. ${gn<5?"Il prossimo grado è "+GRADI[gn+1][0]+".":"Sei arrivato in cima."}</small></div></div>`:"";
+  $("#rPromo").innerHTML=gn>G.g0&&!nuoviPorti.length?`<div class="promo">${avatar(gn,64)}<div><b>Promosso: ${GRADI[gn][0]}!</b><small>Nuova divisa. ${gn<5?"Il prossimo grado è "+GRADI[gn+1][0]+".":"Sei arrivato in cima."}</small></div></div>`:"";
   const g=grado(S.pts),nx=GRADI[g+1];
   $("#rNext").textContent=(G.vale?"":"Partita di allenamento: i punti carriera contano solo la prima volta al giorno. ")+(nx?`Grado: ${GRADI[g][0]}. Ti mancano ${fmt(nx[1]-S.pts)} punti per diventare ${nx[0]}.`:"Sei Ammiraglio, il grado più alto.");
   const daily=G.cat==="daily";
   $("#rAgainNota").style.display=daily?"block":"none";
   $("#rAgainNota").innerHTML=daily?`La Sfida n. ${numSfida(G.giorno)} è fatta. Domani c’è la Sfida n. ${numSfida(G.giorno)+1}.<br>Intanto scegli una materia e un livello.`:"";
   $("#btnAgain").textContent=daily?"Scegli materia e livello":"Gioca ancora";
+  $("#rViaggio").innerHTML=bloccoViaggioRisultato(G.ptsPrima);
+  if(!daily&&portoDi(S.pts)<NP-1)$("#btnAgain").innerHTML=`Gioca ancora<small class="vg-verso">· ${PORTI[portoDi(S.pts)+1][6]}</small>`;
   invitoHome();
-  vai("risultato");
+  if(nuoviPorti.length)mostraApprodo(nuoviPorti);else vai("risultato");
 }
 
 /* ---------- invito a mettere il gioco sulla schermata Home ----------
@@ -1375,8 +1472,183 @@ function disegnaAmici(){
   document.querySelectorAll("#lb input").forEach(inp=>inp.onchange=()=>{const a=S.amici.find(x=>x.id===inp.dataset.id);if(a){a.nome=inp.value.slice(0,18);salva()}});
 }
 
+/* ---------- IL GIRO D'ITALIA A VELA (18/12) ----------
+   La posizione si calcola SOLO dai punti già salvati sul telefono (S.pts): nessun dato nuovo, nessun server.
+   I timbri restano sul telefono in S.timbri (porto → data). Traguardi in PUNTI, non miglia vere.
+   I porti con un grado sono gli stessi numeri di GRADI: Elba 500, Ponza 1500, Messina 4000, Otranto 8000, Venezia 15000.
+   Gli altri porti crescono piano piano (250 → 2.500 punti tra un porto e l'altro). Dopo Venezia: giro completato, nessun secondo giro. */
+const PORTI=[ // nome, punti, lon, lat, nome corto, "al…", "verso…", "sei arrivato…"
+ ["Genova",0,8.93,44.36,"Genova","a Genova","verso Genova","a Genova"],
+ ["Portofino",250,9.22,44.25,"Portofino","a Portofino","verso Portofino","a Portofino"],
+ ["Isola d’Elba",500,10.27,42.78,"Elba","all’Elba","verso l’Elba","all’Isola d’Elba"],
+ ["Isola del Giglio",1000,10.80,42.28,"Giglio","al Giglio","verso il Giglio","all’Isola del Giglio"],
+ ["Ponza",1500,12.96,40.90,"Ponza","a Ponza","verso Ponza","a Ponza"],
+ ["Capri",2200,14.12,40.48,"Capri","a Capri","verso Capri","a Capri"],
+ ["Stromboli",3000,15.21,38.80,"Stromboli","a Stromboli","verso Stromboli","a Stromboli"],
+ ["Messina",4000,15.62,38.19,"Messina","a Messina","verso Messina","a Messina"],
+ ["Siracusa",5000,15.34,37.05,"Siracusa","a Siracusa","verso Siracusa","a Siracusa"],
+ ["Gallipoli",6500,17.93,40.05,"Gallipoli","a Gallipoli","verso Gallipoli","a Gallipoli"],
+ ["Otranto",8000,18.56,40.15,"Otranto","a Otranto","verso Otranto","a Otranto"],
+ ["Isole Tremiti",10000,15.50,42.13,"Tremiti","alle Tremiti","verso le Tremiti","alle Isole Tremiti"],
+ ["Ancona",12500,13.60,43.66,"Ancona","ad Ancona","verso Ancona","ad Ancona"],
+ ["Venezia",15000,12.40,45.40,"Venezia","a Venezia","verso Venezia","a Venezia"]];
+/* "Lo sapevi?": UNA riga per porto. DA VERIFICARE: nessuna è ancora passata dal verificatore-fatti e dal legale.
+   Si mostra solo se PORTI_OK[porto]===true. Finché sono tutti false la schermata di approdo non mostra curiosità. */
+const PORTI_FATTI={ // DA VERIFICARE
+ "Genova":"Secondo la maggior parte degli storici, Cristoforo Colombo nacque a Genova.",
+ "Portofino":"Nella baia di San Fruttuoso, vicino a Portofino, dal 1954 c’è una statua del Cristo sott’acqua.",
+ "Isola d’Elba":"Nel 1814 Napoleone fu mandato in esilio proprio qui, all’Elba.",
+ "Isola del Giglio":"Il Giglio fa parte del Parco nazionale dell’Arcipelago Toscano.",
+ "Ponza":"Ponza è la più grande delle isole Ponziane, nel mare del Lazio.",
+ "Capri":"Nella Grotta Azzurra di Capri la luce entra da sott’acqua e colora il mare di blu.",
+ "Stromboli":"Lo Stromboli è uno dei vulcani più attivi d’Europa: erutta quasi di continuo.",
+ "Messina":"Nel punto più stretto, lo Stretto di Messina è largo circa 3 chilometri.",
+ "Siracusa":"Archimede, il grande matematico dell’antichità, nacque a Siracusa.",
+ "Gallipoli":"Il centro storico di Gallipoli sta su un’isola, unita alla terraferma da un ponte.",
+ "Otranto":"Vicino a Otranto c’è Punta Palascìa, il punto più a est dell’Italia continentale.",
+ "Isole Tremiti":"Le Isole Tremiti sono in Puglia, nel mare Adriatico, a nord del Gargano.",
+ "Ancona":"Da Ancona, in certi periodi dell’anno, si vede il sole sorgere e tramontare sul mare.",
+ "Venezia":"Venezia è costruita su più di cento piccole isole, unite da circa 400 ponti."};
+const PORTI_OK={}; PORTI.forEach(p=>PORTI_OK[p[0]]=false); // si accendono uno per uno dopo verificatore-fatti + legale
+const TAPPE={3:[[11.9,41.55]],6:[[15.70,38.34]],8:[[16.45,37.72],[17.55,39.10]],9:[[18.38,39.68]],10:[[17.45,41.15],[16.45,42.06]]};
+const ITALIA=[[7.55,43.78],[7.78,43.81],[8.03,43.88],[8.2,44.0],[8.48,44.3],[8.93,44.41],[9.21,44.3],[9.4,44.27],[9.7,44.12],[9.85,44.06],[10.24,43.87],[10.3,43.55],[10.5,43.3],[10.5,42.93],[10.75,42.92],[10.88,42.76],[11.13,42.55],[11.08,42.4],[11.25,42.42],[11.6,42.33],[11.79,42.09],[12.05,41.95],[12.23,41.77],[12.62,41.44],[13.05,41.23],[13.25,41.29],[13.57,41.21],[13.9,41.1],[14.1,40.82],[14.25,40.84],[14.45,40.75],[14.37,40.62],[14.33,40.57],[14.48,40.63],[14.77,40.68],[14.98,40.42],[14.9,40.25],[15.28,40.03],[15.63,40.07],[15.78,39.87],[16.03,39.36],[16.07,39.13],[16.2,38.9],[16.16,38.73],[15.83,38.62],[15.85,38.36],[15.72,38.25],[15.64,38.22],[15.65,38.11],[15.78,37.92],[16.06,37.92],[16.26,38.24],[16.55,38.68],[16.62,38.82],[17.09,38.9],[17.2,39.03],[17.13,39.08],[17.15,39.38],[16.6,39.65],[16.53,39.87],[16.7,40.2],[16.82,40.37],[17.2,40.45],[17.89,40.25],[17.99,40.06],[18.1,39.9],[18.36,39.79],[18.49,40.15],[18.3,40.38],[17.95,40.64],[17.3,40.95],[16.87,41.13],[16.6,41.2],[16.28,41.32],[16.15,41.38],[15.92,41.63],[16.05,41.71],[16.2,41.78],[16.18,41.88],[16.02,41.95],[15.88,41.93],[15.4,41.92],[15.0,42.0],[14.71,42.12],[14.4,42.35],[14.21,42.46],[13.96,42.75],[13.88,42.95],[13.73,43.3],[13.62,43.55],[13.5,43.62],[13.22,43.72],[12.91,43.91],[12.57,44.06],[12.4,44.2],[12.28,44.42],[12.53,44.97],[12.28,45.22],[12.33,45.44],[12.65,45.5],[12.88,45.6],[13.38,45.68],[13.53,45.8],[13.77,45.65],[13.9,45.65],[13.6,46.2],[13.7,46.52],[12.7,46.65],[12.2,47.08],[11.2,46.98],[10.45,46.85],[10.1,46.6],[9.3,46.5],[8.9,45.95],[8.4,46.45],[7.85,45.92],[7.0,45.85],[6.8,45.5],[7.1,45.2],[6.62,45.1],[7.0,44.25]];
+const SICILIA=[[15.65,38.27],[15.24,38.22],[14.6,38.07],[14.02,38.04],[13.36,38.12],[12.73,38.18],[12.5,38.02],[12.44,37.8],[12.59,37.65],[13.08,37.5],[13.58,37.27],[14.25,37.06],[14.85,36.72],[15.13,36.69],[15.29,37.07],[15.09,37.5],[15.29,37.85],[15.55,38.19]];
+const SARDEGNA=[[9.15,41.24],[9.5,40.92],[9.83,40.53],[9.7,39.93],[9.52,39.1],[9.11,39.21],[8.64,38.87],[8.4,39.05],[8.45,39.75],[8.5,39.9],[8.38,40.35],[8.16,40.56],[8.22,40.94],[8.71,40.91]];
+const CORSICA=[[9.4,43.0],[9.45,42.7],[9.55,42.1],[9.4,41.85],[9.16,41.39],[8.9,41.67],[8.73,41.92],[8.6,42.25],[8.76,42.57],[9.3,42.68]];
+const ELBA=[[10.1,42.77],[10.25,42.82],[10.43,42.83],[10.44,42.74],[10.3,42.73],[10.15,42.73]];
+const XY=([lo,la])=>[(lo-6.5)*74.3,(47.15-la)*100];
+const NP=PORTI.length,FINE_GIRO=PORTI[NP-1][1];
+function portoDi(p){let i=0;PORTI.forEach((x,k)=>{if(p>=x[1])i=k});return i}
+function gradoDelPorto(k){return k>0?GRADI.findIndex(g=>g[1]===PORTI[k][1]):-1}
+function frazione(p){const i=portoDi(p);return i===NP-1?1:Math.max(0,Math.min(1,(p-PORTI[i][1])/(PORTI[i+1][1]-PORTI[i][1])))}
+function dataTimbro(t){return t?t.slice(8,10)+"."+t.slice(5,7)+"."+t.slice(2,4):""}
+function partiteCirca(m){const media=S.games?Math.max(150,S.pts/S.games):400,n=Math.max(1,Math.ceil(m/media));return n===1?"circa una partita":"circa "+n+" partite"}
+function maiuscola(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function liscia(pts,chiusa){ // curva morbida (catmull-rom) dalle coste vere
+  const P=pts.map(XY),n=P.length,g=k=>P[chiusa?(k+n)%n:Math.max(0,Math.min(n-1,k))];let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  for(let k=0;k<(chiusa?n:n-1);k++){const a=g(k-1),b=g(k),c=g(k+1),e=g(k+2),t=1/6;
+    d+=` C${(b[0]+(c[0]-a[0])*t).toFixed(1)},${(b[1]+(c[1]-a[1])*t).toFixed(1)} ${(c[0]-(e[0]-b[0])*t).toFixed(1)},${(c[1]-(e[1]-b[1])*t).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`}
+  return d+(chiusa?"Z":"")}
+let COSTE=null;
+function barcaSvg(){return `<g transform="translate(-7 -16)"><path d="M6 1 L6 12 L13 12 Z" fill="#1F3FBF" stroke="#F3EDE0" stroke-width=".6" stroke-linejoin="round"/><path d="M5 3 L5 12 L1 12 Z" fill="#F3EDE0"/><path d="M0 13 L14 13 L11.5 16 L2.5 16 Z" fill="#F3EDE0"/></g>`}
+function disegnaRotta(el,pts){
+  const i=portoDi(pts),prox=Math.min(i+1,NP-1),fr=frazione(pts);
+  const nodi=[];PORTI.forEach((x,k)=>{nodi.push({p:[x[2],x[3]],t:k});(TAPPE[k]||[]).forEach(w=>nodi.push({p:w,t:k}))});
+  const N=nodi.map(o=>XY(o.p)),g=k=>N[Math.max(0,Math.min(N.length-1,k))];
+  const tratti=[];for(let k=0;k<N.length-1;k++){const a=g(k-1),b=g(k),c=g(k+1),e=g(k+2),t=1/6;
+    tratti.push({t:nodi[k].t,d:`M${b[0]},${b[1]} C${b[0]+(c[0]-a[0])*t},${b[1]+(c[1]-a[1])*t} ${c[0]-(e[0]-b[0])*t},${c[1]-(e[1]-b[1])*t} ${c[0]},${c[1]}`})}
+  const terra=`fill="#1D1C20" stroke="#4A4740" stroke-width="2.4" stroke-linejoin="round"`;
+  if(!COSTE)COSTE=`<path d="${liscia(ITALIA,true)}" ${terra}/><path d="${liscia(SICILIA,true)}" ${terra}/><path d="${liscia(SARDEGNA,true)}" ${terra}/><path d="${liscia(CORSICA,true)}" ${terra} opacity=".6"/><path d="${liscia(ELBA,true)}" ${terra}/>`;
+  let s=`<svg viewBox="0 0 899 1050" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartina d’Italia con la rotta da Genova a Venezia">`+COSTE;
+  let fut="",fatto="",corr=[];
+  tratti.forEach(o=>{if(o.t<i||i===NP-1)fatto+=`<path d="${o.d}" fill="none" stroke="#1F3FBF" stroke-width="9" stroke-linecap="round"/>`;
+    else{fut+=`<path d="${o.d}" fill="none" stroke="#6E6A62" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round"/>`;if(o.t===i)corr.push(o.d)}});
+  s+=fut+fatto+`<g class="vg-corr"></g>`;
+  PORTI.forEach((x,k)=>{const[c,y]=XY([x[2],x[3]]),gr=gradoDelPorto(k)>0;
+    if(k<=i)s+=`<circle cx="${c}" cy="${y}" r="${gr?13:10}" fill="#F3EDE0" stroke="#0C0C0D" stroke-width="3"/>`;
+    else if(k===prox)s+=`<circle class="pulse" cx="${c}" cy="${y}" r="16" fill="none" stroke="#1F3FBF" stroke-width="4"/><circle cx="${c}" cy="${y}" r="13" fill="#0C0C0D" stroke="#1F3FBF" stroke-width="7"/>`;
+    else s+=`<circle cx="${c}" cy="${y}" r="${gr?10:8}" fill="#0C0C0D" stroke="#77726A" stroke-width="3.5"/>`});
+  /* etichette: GENOVA sempre; PORTOFINO mai (si sovrapporrebbe a GENOVA); porto attuale e prossimo; VENEZIA come meta */
+  const et=(k,cls,dx,dy,anc)=>{const[c,y]=XY([PORTI[k][2],PORTI[k][3]]);return `<text class="${cls}" x="${c+dx}" y="${y+dy}" text-anchor="${anc||"start"}">${PORTI[k][0].toUpperCase()}</text>`};
+  const vicini=(a,b)=>{const[p,q]=XY([PORTI[a][2],PORTI[a][3]]),[r,t]=XY([PORTI[b][2],PORTI[b][3]]);return Math.hypot(p-r,q-t)<80};
+  let lab=et(0,"forte",-24,12,"end");
+  if(i>1)lab+=et(i,"forte",-24,(i!==prox&&vicini(i,prox))?54:10,"end");
+  if(prox!==i&&prox>1)lab+=et(prox,"forte",-26,12,"end");
+  if(prox!==NP-1&&i!==NP-1)lab+=et(NP-1,"",-22,-24,"middle");
+  s+=lab+`<g class="vg-barca"></g></svg>`;el.innerHTML=s;
+  const ns="http://www.w3.org/2000/svg",svg=el.querySelector("svg");let pos=null,out="";
+  try{
+    if(i===NP-1){pos=XY([PORTI[i][2],PORTI[i][3]]);pos={x:pos[0],y:pos[1]}}
+    else{const tmp=corr.map(d=>{const p=document.createElementNS(ns,"path");p.setAttribute("d",d);svg.appendChild(p);return p});
+      const lens=tmp.map(p=>p.getTotalLength()),tot=lens.reduce((a,b)=>a+b,0);let resto=tot*fr;
+      tmp.forEach((p,k)=>{const L=lens[k],u=Math.max(0,Math.min(L,resto));if(u>0)out+=`<path d="${corr[k]}" fill="none" stroke="#1F3FBF" stroke-width="9" stroke-linecap="round" stroke-dasharray="${u} ${L}"/>`;
+        if(!pos&&resto<=L){const q=p.getPointAtLength(u);pos={x:q.x,y:q.y}}resto-=L;p.remove()})}
+  }catch(e){const q=XY([PORTI[i][2],PORTI[i][3]]);pos={x:q[0],y:q[1]}}
+  el.querySelector(".vg-corr").outerHTML=out||"<g></g>";
+  if(pos)el.querySelector(".vg-barca").outerHTML=`<g transform="translate(${pos.x+4} ${pos.y-6}) scale(3.6)">${barcaSvg()}</g>`;
+}
+function timbroSvg(k,cls){const n=PORTI[k][4].toUpperCase(),fs=n.length<=4?19:n.length===5?17:n.length<=7?15:n.length===8?13:11.5;
+  return `<svg class="${cls||"stamp"}" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#F3EDE0"><circle cx="48" cy="48" r="45" stroke-width="2"/><circle cx="48" cy="48" r="38" stroke-width="1" stroke-dasharray="2 3"/></g>
+    <text x="48" y="45" text-anchor="middle" font-family="OV Serif,Georgia,serif" font-size="${fs}" font-weight="600" fill="#F3EDE0">${n}</text>
+    <text x="48" y="65" text-anchor="middle" font-family="Inter OV,sans-serif" font-size="15" font-weight="600" fill="#E3DCCD">${dataTimbro(S.timbri[PORTI[k][0]])}</text></svg>`}
+/* timbri già meritati con i punti di prima (giocatori che c'erano già): si danno senza schermata */
+S.timbri=S.timbri||{};
+(()=>{let cambiato=false;PORTI.forEach((p,k)=>{if((k?S.pts>=p[1]:S.games>0)&&!S.timbri[p[0]]){S.timbri[p[0]]=oggi();cambiato=true}});if(cambiato)salva()})();
+/* dopo ogni partita: timbri dei porti superati; restituisce gli indici dei porti nuovi */
+function viaggioDopoPartita(prima,dopo){
+  const t=oggi(),nuovi=[];if(!S.timbri[PORTI[0][0]])S.timbri[PORTI[0][0]]=t;
+  PORTI.forEach((p,k)=>{if(k&&prima<p[1]&&dopo>=p[1]){nuovi.push(k);if(!S.timbri[p[0]])S.timbri[p[0]]=t}});
+  return nuovi}
+function disegnaViaggio(){
+  const el=$("#viaggioCard");if(!el)return;
+  const p=S.pts||0,i=portoDi(p),fine=i===NP-1,prox=fine?i:i+1,m=PORTI[prox][1]-p,gp=gradoDelPorto(prox);
+  const destra=fine?`<div class="k">Viaggio completato</div><div class="nome">Venezia</div><div class="num">${fmt(p)}</div><div class="u">punti in tutto</div>`
+    :`<div class="k">Prossimo porto</div><div class="nome">${PORTI[prox][0]}</div><div class="num">${fmt(m)}</div><div class="u">punti da fare</div><div class="c">${partiteCirca(m)}</div>`;
+  const premio=fine?`<span class="vg-mini">${avatar(5,30)}</span><div>Sei <b>Ammiraglio</b>: la barca resta a Venezia. Hai tutti i 14 timbri.</div>`
+    :gp>0?`<span class="vg-mini">${avatar(gp,30)}</span><div>${maiuscola(PORTI[prox][5])} diventi <b>${GRADI[gp][0]}</b> e ricevi un timbro.</div>`
+    :`<span class="vg-mini">${timbroSvg(prox,"ts").replace('class="ts"','class="ts" width="30" height="30"')}</span><div>${maiuscola(PORTI[prox][5])} ricevi un timbro.</div>`;
+  el.innerHTML=`<div class="vg-top"><div class="lab">IL VIAGGIO A VELA</div><small>Porto ${i+1} di ${NP}</small></div>
+    <div class="vg-mappa"><div class="rotta"></div><div class="vg-prox">${destra}<div class="vg-premio">${premio}</div></div></div>
+    <div class="vg-tr"><span>${fine?PORTI[0][4]+" → "+PORTI[NP-1][4]:PORTI[i][4]+" → "+PORTI[prox][4]}</span><span>${fine?"14 su 14":Math.round(frazione(p)*100)+"%"}</span></div>
+    <div class="vg-barra" role="progressbar" aria-label="Verso ${PORTI[prox][4]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(frazione(p)*100)}"><i style="width:${(frazione(p)*100).toFixed(1)}%"></i></div>
+`;
+  disegnaRotta(el.querySelector(".rotta"),p);
+}
+function bloccoViaggioRisultato(prima){
+  const p=S.pts||0,i=portoDi(p),fine=i===NP-1,prox=fine?i:i+1,a=fine?NP-2:i,f=fine?1:frazione(p),pc=(f*100).toFixed(1),m=PORTI[prox][1]-p,avanzata=p-prima;
+  const barca=`<svg width="18" height="19" viewBox="-1 0 16 17" aria-hidden="true"><path d="M6 1 L6 12 L13 12 Z" fill="#1F3FBF" stroke="#F3EDE0" stroke-width=".6"/><path d="M5 3 L5 12 L1 12 Z" fill="#F3EDE0"/><path d="M0 13 L14 13 L11.5 16 L2.5 16 Z" fill="#F3EDE0"/></svg>`;
+  let testo;
+  if(fine)testo=avanzata>0&&prima<FINE_GIRO?`Sei arrivato a <b>Venezia</b>: viaggio completato. In tutto <b>${fmt(p)} punti</b>.`:`Viaggio completato: la barca resta a <b>Venezia</b>. In tutto <b>${fmt(p)} punti</b>.`;
+  else{const resto=`${maiuscola(PORTI[prox][5])} mancano <b>${fmt(m)} punti</b>: ${partiteCirca(m)}.`;
+    testo=!G.vale?`Partita di allenamento: la barca resta ferma. ${resto}`:avanzata>0?`La barca è avanzata di <b>${fmt(avanzata)}</b>. ${resto}`:`Questa volta la barca resta ferma. ${resto}`}
+  return `<div class="card vg-ris"><div class="riga"><div class="lab">IL TUO VIAGGIO</div><div class="piu">${PORTI[a][4]} → ${PORTI[fine?NP-1:prox][4]}</div></div>
+    <div class="vg-tratto" role="progressbar" aria-label="Verso ${PORTI[prox][4]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f*100)}"><div class="l"></div><div class="f" style="width:${pc}%"></div>
+      <span class="p ok" style="left:0"></span><span class="t vg-ta">${PORTI[a][4]}</span>
+      <span class="p ${fine?"ok":"dopo"}" style="left:100%"></span><span class="t vg-tb">${PORTI[fine?NP-1:prox][4]}</span>
+      <span class="bb" style="left:${pc}%">${barca}</span></div>
+    <div class="vg-mancano">${testo}</div></div>`;
+}
+function mostraApprodo(nuovi){
+  const k=nuovi[nuovi.length-1],P=PORTI[k],gp=gradoDelPorto(k),fine=k===NP-1,n=Object.keys(S.timbri).length;
+  nuovi.forEach(j=>stat("porto",{porto:PORTI[j][0]}));
+  const fatto=PORTI_OK[P[0]]===true&&PORTI_FATTI[P[0]]?`<p class="vg-sapevi">Lo sapevi? <i>${PORTI_FATTI[P[0]]}</i></p>`:"";
+  const slot=PORTI.map((x,j)=>`<i class="${nuovi.includes(j)?"nuovo":S.timbri[x[0]]?"ok":""}"></i>`).join("");
+  const p=S.pts,prox=fine?k:portoDi(p)+1;
+  const dopo=fine?`Viaggio completato: ${fmt(p)} punti in tutto.`:`Prossimo porto: ${PORTI[prox][4]}, mancano ${fmt(PORTI[prox][1]-p)} punti`;
+  $("#approdo").innerHTML=`<div class="occ"><div class="lab">APPRODO · PORTO ${k+1} DI ${NP}</div></div>
+  <div class="ill"><svg viewBox="0 0 375 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="#F3EDE0" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-5 130 Q30 100 62 108 Q90 76 128 84 Q150 50 186 64 Q214 40 246 62 Q272 56 292 78 Q320 72 340 98 Q360 106 380 104" stroke-width="1.4" opacity=".9"/>
+      <path d="M30 130 Q70 118 104 122 M150 112 Q190 100 230 108 M250 120 Q290 108 330 118" stroke-width="1" opacity=".35"/>
+      <path d="M296 78 L300 38 L310 38 L314 78" stroke-width="1.4"/><path d="M298 38 L312 38 M299 32 L311 32 L311 38 M299 32 L305 26 L311 32" stroke-width="1.3"/>
+      <path d="M301 52 L309 52 M300 65 L310 65" stroke-width="1" opacity=".6"/><path d="M313 32 L372 18 M313 35 L372 46" stroke-width=".8" opacity=".35" stroke-dasharray="2 4"/>
+      <path d="M0 148 Q20 144 40 148 T80 148 T120 148 T160 148 T200 148 T240 148 T280 148 T320 148 T360 148 T400 148" stroke-width="1" opacity=".5"/>
+      <path d="M10 170 Q30 166 50 170 T90 170 T130 170 T170 170 T210 170 T250 170 T290 170 T330 170 T370 170" stroke-width="1" opacity=".3"/>
+      <path d="M0 192 Q20 188 40 192 T80 192 T120 192 T160 192 T200 192 T240 192 T280 192 T320 192 T360 192 T400 192" stroke-width="1" opacity=".18"/></g>
+    <g fill="#F3EDE0" opacity=".55"><circle cx="58" cy="20" r="1.6"/><circle cx="82" cy="14" r="1.4"/><circle cx="104" cy="18" r="1.5"/><circle cx="122" cy="26" r="1.4"/><circle cx="126" cy="44" r="1.5"/><circle cx="150" cy="46" r="1.6"/><circle cx="154" cy="28" r="1.4"/></g>
+    <path d="M58 20 L82 14 L104 18 L122 26 L126 44 L150 46 L154 28 L122 26" fill="none" stroke="#F3EDE0" stroke-width=".6" opacity=".3"/>
+    <g class="barcag"><g transform="translate(170 98) scale(3.4)"><path d="M6 1 L6 12 L13 12 Z" fill="#1F3FBF" stroke="#F3EDE0" stroke-width=".3"/><path d="M5 3 L5 12 L1 12 Z" fill="#F3EDE0"/><path d="M0 13 L14 13 L11.5 16 L2.5 16 Z" fill="#F3EDE0"/></g>
+    <path d="M160 158 Q180 155 200 158 T228 158" fill="none" stroke="#F3EDE0" stroke-width="1" opacity=".5"/></g></svg></div>
+  <h2>${fine?"Viaggio completato":"Sei arrivato"}<br><em>${fine?"sei arrivato a Venezia":P[7]}</em></h2>
+  <div class="card vg-grado">${gp>0?avatar(gp,48)+`<div><span class="k">Nuovo grado</span><b>${GRADI[gp][0]}</b></div>`:`<div><span class="k">Nuovo timbro</span><b>${P[0]}</b></div>`}${timbroSvg(k)}</div>
+  ${fatto}
+  <div class="vg-diario"><div class="r"><span class="lab">GIORNALE DI BORDO</span><span>${n} ${n===1?"timbro":"timbri"} su ${NP}</span></div><div class="vg-slot" aria-hidden="true">${slot}</div></div>
+  <div class="giu"><div class="dopo">${dopo}</div><button class="btn avorio" id="btnContinua">Continua</button></div>`;
+  $("#btnContinua").onclick=()=>vai("risultato");
+  vai("approdo");
+}
+function disegnaGiornale(){
+  const el=$("#giornale");if(!el)return;const n=PORTI.filter(x=>S.timbri[x[0]]).length,i=portoDi(S.pts||0),fine=i===NP-1;
+  el.innerHTML=`<div class="vg-diario" style="margin-top:0"><div class="r"><span class="lab">GIORNALE DI BORDO</span><span>${n} ${n===1?"timbro":"timbri"} su ${NP}</span></div></div>
+   <div class="vg-log">${PORTI.map((x,k)=>{const ok=!!S.timbri[x[0]],gp=gradoDelPorto(k),qui=!fine&&k===i+1;
+     const ic=ok?timbroSvg(k,"ts"):`<svg class="ts" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="${qui?"#1F3FBF":"#4A4740"}" stroke-width="${qui?5:2}" stroke-dasharray="${qui?"":"5 6"}"/></svg>`;
+     return `<div class="${ok?"":"no"}">${ic}<div style="min-width:0"><b>${x[0]}</b><small>${ok?dataTimbro(S.timbri[x[0]]):fmt(x[1])+" punti"}${gp>0?" · "+GRADI[gp][0]:""}</small><span class="sr">${ok?", timbro ricevuto":qui?", prossimo porto":", da raggiungere"}</span></div></div>`}).join("")}</div>
+   <p class="vg-fine">${fine?"Viaggio completato: la barca resta a Venezia.":"Ogni porto è un timbro. I gradi cadono su Elba, Ponza, Messina, Otranto e Venezia."}</p>`;
+}
+
 /* ---------- carriera ---------- */
 function disegnaCarriera(){
+  disegnaGiornale();
   const g=grado(S.pts),nx=GRADI[g+1];
   $("#cTit").textContent=GRADI[g][0];$("#cAv").innerHTML=avatar(g,64);
   $("#gradi").innerHTML=GRADI.map((x,k)=>`<div class="${k>g?"no":""} ${k===g?"qui":""}"><span aria-hidden="true">${avatar(k,58)}</span><b>${x[0]}</b>${fmt(x[1])} punti<span class="sr">${k<g?", raggiunto":k===g?", il tuo grado":", da raggiungere"}</span></div>`).join("");
@@ -1434,7 +1706,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-18-musica";
+const VERSIONE="2026-12-18-viaggio";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
