@@ -481,6 +481,11 @@ header.top{flex-wrap:wrap;gap:8px}
 .a.ko{border-color:#D93025!important;color:var(--nero)!important}
 .a.ko em{background:#D93025!important;border-color:#D93025!important;color:#fff!important}
 #gioco .slot:has(#why:empty){min-height:0}
+
+/* musica di sottofondo: tasto sempre visibile */
+.top .destra{display:flex;align-items:center;gap:8px}
+.musica{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea,#2B2A28);background:transparent;color:inherit;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.musica[aria-pressed="false"]{opacity:.75}
 </style>
 </head>
 <body>
@@ -492,7 +497,7 @@ header.top{flex-wrap:wrap;gap:8px}
     <svg class="lockup" viewBox="14 -78 1240 182" role="img" aria-label="Orsa Velieri"><g transform="translate(98.66 5.78) scale(0.33)"><path transform="scale(1.0)" d="M -229.8 -176.38 L -41.63 277.89 Q -40.48 280.67 -43.25 281.81 L -67.31 291.78 Q -68.2 292.15 -69.14 291.93 A 300 300 0 0 1 -245.3 -172.71 Q -244.8 -173.41 -244 -173.74 L -233.72 -178.01 Q -230.94 -179.15 -229.8 -176.38 Z M 229.8 -176.38 L 41.63 277.89 Q 40.48 280.67 43.25 281.81 L 67.31 291.78 Q 68.2 292.15 69.14 291.93 A 300 300 0 0 0 245.3 -172.71 Q 244.8 -173.41 244 -173.74 L 233.72 -178.01 Q 230.94 -179.15 229.8 -176.38 Z M -161.51 -179.15 L 161.51 -179.15 Q 166 -179.15 164.28 -175.01 L 2.77 214.91 Q 0 221.61 -2.77 214.91 L -164.28 -175.01 Q -166 -179.15 -161.51 -179.15 Z" fill="#F3EDE0"/></g><g transform="translate(292.33 0)"><g transform="translate(0 0)"><path d="M 102.4 50 A 51.2 51.2 0 1 1 0 50 A 51.2 51.2 0 1 1 102.4 50 Z M 86.5 50 A 35.3 37.4 0 1 0 15.9 50 A 35.3 37.4 0 1 0 86.5 50 Z" fill="#F3EDE0"/></g><g transform="translate(135.73 0)"><path d="M 0 0 L 30 0 A 27 27 0 0 1 30 54 L 15 54 L 15 100 L 0 100 Z M 15 13.5 L 30 13.5 A 11.4 13.5 0 0 1 30 40.5 L 15 40.5 Z" fill="#F3EDE0" fill-rule="evenodd"/><path d="M 8.25 40.5 L 25.23 40.5 L 54.84 100 L 37.86 100 Z" fill="#F3EDE0"/></g><g transform="translate(220.51 0)"><path d="M 49.51 9.05 A 26.85 20.79 0 1 0 36.86 48.18 A 29.06 22.61 0 1 1 23.22 90.75" fill="none" stroke="#F3EDE0" stroke-width="15.6" stroke-linecap="butt"/></g><g transform="translate(318.68 0)"><path d="M 0 100 L 41.42 0 L 55.67 0 L 97.09 100 Z M 33.78 60 L 48.55 24.35 L 63.31 60 Z M 28.5 72.75 L 68.6 72.75 L 79.88 100 L 17.21 100 Z" fill="#F3EDE0" fill-rule="evenodd"/></g><g transform="translate(476.89 0)"><path d="M 0 0 L 17.53 0 L 44.17 64.3 L 70.8 0 L 88.34 0 L 46.42 101.2 L 41.92 101.2 Z" fill="#F3EDE0"/></g><g transform="translate(587.45 0)"><path d="M 0 0 L 50 0 L 50 13.5 L 15 13.5 L 15 42.25 L 45 42.25 L 45 55.75 L 15 55.75 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(665.22 0)"><path d="M 0 0 L 15 0 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(737.45 0)"><path d="M 0 0 L 15 0 L 15 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(784.67 0)"><path d="M 0 0 L 50 0 L 50 13.5 L 15 13.5 L 15 42.25 L 45 42.25 L 45 55.75 L 15 55.75 L 15 86.5 L 50 86.5 L 50 100 L 0 100 Z" fill="#F3EDE0"/></g><g transform="translate(862.45 0)"><path d="M 0 0 L 30 0 A 27 27 0 0 1 30 54 L 15 54 L 15 100 L 0 100 Z M 15 13.5 L 30 13.5 A 11.4 13.5 0 0 1 30 40.5 L 15 40.5 Z" fill="#F3EDE0" fill-rule="evenodd"/><path d="M 8.25 40.5 L 25.23 40.5 L 54.84 100 L 37.86 100 Z" fill="#F3EDE0"/></g><g transform="translate(942.78 0)"><path d="M 0 0 L 15 0 L 15 100 L 0 100 Z" fill="#F3EDE0"/></g></g></svg>
     <small>TU CI RIESCI?</small>
   </div>
-  <span class="pill"><span id="pillAv" aria-hidden="true"></span><span id="pillTitolo">Mozzo</span></span>
+  <div class="destra"><button class="musica" id="btnMusica" type="button" aria-pressed="true" aria-label="Musica accesa: tocca per spegnerla">🔊</button><span class="pill"><span id="pillAv" aria-hidden="true"></span><span id="pillTitolo">Mozzo</span></span></div>
 </header>
 
 <!-- HOME -->
@@ -1400,8 +1405,36 @@ $("#btnCancella").onclick=()=>finestra({tit:"Cancellare i tuoi dati?",sub:"Punti
   azione:()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
 function testoNoStat(){const b=$("#btnNoStat");if(b)b.textContent=S.noStat?"Le tue partite non vengono contate. Tocca per riattivare":"Non contare le mie partite"}
 $("#btnNoStat").onclick=()=>{S.noStat=!S.noStat;salva();try{S.noStat?localStorage.setItem("umami.disabled","1"):localStorage.removeItem("umami.disabled")}catch(e){}if(!S.noStat)statCarica();testoNoStat();toast(S.noStat?"Fatto: le tue partite non vengono più contate.":"Riattivato: le partite si contano in forma anonima.")};testoNoStat();
+/* ---------- musica di sottofondo: composta dal gioco stesso (nessun file, nessuna licenza di altri) ----------
+   Bassa, lenta, parte solo dopo il primo tocco; il tasto 🔊/🔇 la spegne e il telefono se lo ricorda.
+   Su iPhone con iOS 17+ rispetta il tasto silenzioso (audioSession "ambient"). Si ferma quando l'app va in sottofondo. */
+const MUSICA_ATTIVA=false;/* si accende quando Massimo ha ascoltato e approvato "DA SENTIRE - musica del gioco.mp3" */
+const MUS={ctx:null,gain:null,timer:null,on:false,step:0};
+const ACCORDI=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,66]];/* La-, Fa maj7, Do maj7, Sol */
+function hz(n){return 440*Math.pow(2,(n-69)/12)}
+function musVoluta(){return S.musica!==false}
+function musNota(f,t0,dur,vol,tipo){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+1.2);g.gain.setValueAtTime(vol,t0+dur-1.6);g.gain.linearRampToValueAtTime(0,t0+dur);
+  o.connect(g);g.connect(MUS.filtro);o.start(t0);o.stop(t0+dur+.05)}
+function musGiro(){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime+.05,acc=ACCORDI[MUS.step%ACCORDI.length],dur=8;
+  acc.forEach((n,i)=>musNota(hz(n),t+i*.08,dur,i===0?.05:.035,"sine"));
+  musNota(hz(acc[0]-12),t,dur,.05,"triangle");
+  [0,2,4,5].forEach((k,i)=>{if(Math.random()<.55)musNota(hz(acc[i%acc.length]+12),t+1+k*1.3,2.6,.018,"sine")});
+  MUS.step++;MUS.timer=setTimeout(musGiro,(dur-.4)*1000)}
+function musAvvia(){if(!MUSICA_ATTIVA||!musVoluta()||MUS.on)return;
+  try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}
+  try{if(!MUS.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;MUS.ctx=new AC();MUS.gain=MUS.ctx.createGain();MUS.gain.gain.value=.55;
+      MUS.filtro=MUS.ctx.createBiquadFilter();MUS.filtro.type="lowpass";MUS.filtro.frequency.value=1400;MUS.filtro.connect(MUS.gain);MUS.gain.connect(MUS.ctx.destination)}
+    MUS.ctx.resume&&MUS.ctx.resume();MUS.on=true;musGiro()}catch(e){}}
+function musFerma(){MUS.on=false;clearTimeout(MUS.timer);try{MUS.ctx&&MUS.ctx.suspend&&MUS.ctx.suspend()}catch(e){}}
+function musTasto(){const b=$("#btnMusica");if(!b)return;const v=musVoluta();b.textContent=v?"🔊":"🔇";b.setAttribute("aria-pressed",v?"true":"false");b.setAttribute("aria-label",v?"Musica accesa: tocca per spegnerla":"Musica spenta: tocca per accenderla")}
+$("#btnMusica").onclick=e=>{e.stopPropagation();S.musica=!musVoluta();salva();musTasto();if(S.musica===false)musFerma();else{MUS.on=false;try{MUS.ctx&&MUS.ctx.resume()}catch(err){}musAvvia()}};
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==="btnMusica")return;musAvvia()},{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")musFerma();});
+if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
+musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-17-sera3";
+const VERSIONE="2026-12-18-musica";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
