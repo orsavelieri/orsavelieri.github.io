@@ -1494,11 +1494,11 @@ const PORTI=[ // nome, punti, lon, lat, nome corto, "al…", "verso…", "sei ar
  ["Venezia",15000,12.40,45.40,"Venezia","a Venezia","verso Venezia","a Venezia"]];
 /* "Lo sapevi?": UNA riga per porto. DA VERIFICARE: nessuna è ancora passata dal verificatore-fatti e dal legale.
    Si mostra solo se PORTI_OK[porto]===true. Finché sono tutti false la schermata di approdo non mostra curiosità. */
-const PORTI_FATTI={ // DA VERIFICARE
+const PORTI_FATTI={ // verificati (verificatore-fatti) e approvati dal legale il 18/12
  "Genova":"Secondo la maggior parte degli storici, Cristoforo Colombo nacque a Genova.",
  "Portofino":"Nella baia di San Fruttuoso, vicino a Portofino, dal 1954 c’è una statua del Cristo sott’acqua.",
  "Isola d’Elba":"Nel 1814 Napoleone fu mandato in esilio proprio qui, all’Elba.",
- "Isola del Giglio":"Il Giglio fa parte del Parco nazionale dell’Arcipelago Toscano.",
+ "Isola del Giglio":"Il Giglio è una delle sette isole del Parco nazionale dell’Arcipelago Toscano.",
  "Ponza":"Ponza è la più grande delle isole Ponziane, nel mare del Lazio.",
  "Capri":"Nella Grotta Azzurra di Capri la luce entra da sott’acqua e colora il mare di blu.",
  "Stromboli":"Lo Stromboli è uno dei vulcani più attivi d’Europa: erutta quasi di continuo.",
@@ -1509,7 +1509,7 @@ const PORTI_FATTI={ // DA VERIFICARE
  "Isole Tremiti":"Le Isole Tremiti sono in Puglia, nel mare Adriatico, a nord del Gargano.",
  "Ancona":"Da Ancona, in certi periodi dell’anno, si vede il sole sorgere e tramontare sul mare.",
  "Venezia":"Venezia è costruita su più di cento piccole isole, unite da circa 400 ponti."};
-const PORTI_OK={}; PORTI.forEach(p=>PORTI_OK[p[0]]=false); // si accendono uno per uno dopo verificatore-fatti + legale
+const PORTI_OK={}; PORTI.forEach(p=>PORTI_OK[p[0]]=true); // si accendono uno per uno dopo verificatore-fatti + legale
 const TAPPE={3:[[11.9,41.55]],6:[[15.70,38.34]],8:[[16.45,37.72],[17.55,39.10]],9:[[18.38,39.68]],10:[[17.45,41.15],[16.45,42.06]]};
 const ITALIA=[[7.55,43.78],[7.78,43.81],[8.03,43.88],[8.2,44.0],[8.48,44.3],[8.93,44.41],[9.21,44.3],[9.4,44.27],[9.7,44.12],[9.85,44.06],[10.24,43.87],[10.3,43.55],[10.5,43.3],[10.5,42.93],[10.75,42.92],[10.88,42.76],[11.13,42.55],[11.08,42.4],[11.25,42.42],[11.6,42.33],[11.79,42.09],[12.05,41.95],[12.23,41.77],[12.62,41.44],[13.05,41.23],[13.25,41.29],[13.57,41.21],[13.9,41.1],[14.1,40.82],[14.25,40.84],[14.45,40.75],[14.37,40.62],[14.33,40.57],[14.48,40.63],[14.77,40.68],[14.98,40.42],[14.9,40.25],[15.28,40.03],[15.63,40.07],[15.78,39.87],[16.03,39.36],[16.07,39.13],[16.2,38.9],[16.16,38.73],[15.83,38.62],[15.85,38.36],[15.72,38.25],[15.64,38.22],[15.65,38.11],[15.78,37.92],[16.06,37.92],[16.26,38.24],[16.55,38.68],[16.62,38.82],[17.09,38.9],[17.2,39.03],[17.13,39.08],[17.15,39.38],[16.6,39.65],[16.53,39.87],[16.7,40.2],[16.82,40.37],[17.2,40.45],[17.89,40.25],[17.99,40.06],[18.1,39.9],[18.36,39.79],[18.49,40.15],[18.3,40.38],[17.95,40.64],[17.3,40.95],[16.87,41.13],[16.6,41.2],[16.28,41.32],[16.15,41.38],[15.92,41.63],[16.05,41.71],[16.2,41.78],[16.18,41.88],[16.02,41.95],[15.88,41.93],[15.4,41.92],[15.0,42.0],[14.71,42.12],[14.4,42.35],[14.21,42.46],[13.96,42.75],[13.88,42.95],[13.73,43.3],[13.62,43.55],[13.5,43.62],[13.22,43.72],[12.91,43.91],[12.57,44.06],[12.4,44.2],[12.28,44.42],[12.53,44.97],[12.28,45.22],[12.33,45.44],[12.65,45.5],[12.88,45.6],[13.38,45.68],[13.53,45.8],[13.77,45.65],[13.9,45.65],[13.6,46.2],[13.7,46.52],[12.7,46.65],[12.2,47.08],[11.2,46.98],[10.45,46.85],[10.1,46.6],[9.3,46.5],[8.9,45.95],[8.4,46.45],[7.85,45.92],[7.0,45.85],[6.8,45.5],[7.1,45.2],[6.62,45.1],[7.0,44.25]];
 const SICILIA=[[15.65,38.27],[15.24,38.22],[14.6,38.07],[14.02,38.04],[13.36,38.12],[12.73,38.18],[12.5,38.02],[12.44,37.8],[12.59,37.65],[13.08,37.5],[13.58,37.27],[14.25,37.06],[14.85,36.72],[15.13,36.69],[15.29,37.07],[15.09,37.5],[15.29,37.85],[15.55,38.19]];
@@ -1706,7 +1706,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-18-viaggio";
+const VERSIONE="2026-12-18-porti";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
