@@ -456,6 +456,31 @@ body.ingioco .app{min-height:100vh;min-height:100svh;display:flex;flex-direction
 .altre{padding:13px 0;margin:-13px 0}
 @media (prefers-reduced-motion:reduce){.timer.poco i{animation:none!important}}
 header.top{flex-wrap:wrap;gap:8px}
+
+/* esito 17-12 sera: X rossa, spunta verde, spiegazione in alto e leggibile */
+#esito{display:block!important;margin:0 0 12px;padding:14px 14px 12px;border-radius:14px;border:2px solid #1E8E3E;background:rgba(30,142,62,.08)}
+#esito:empty{display:none!important}
+#esito.no{border-color:#D93025;background:rgba(217,48,37,.08)}
+#esito .riga{display:flex;align-items:center;gap:12px}
+#esito .seg{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;line-height:1;color:#fff!important}
+#esito.si .seg{background:#1E8E3E!important}
+#esito.no .seg{background:#D93025!important}
+#esito .tx{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1}
+#esito.si .tx{color:#1E8E3E!important}
+#esito.no .tx{color:#D93025!important}
+#esito .era{display:block;font-family:inherit;font-size:17px;font-weight:700;color:var(--nero);margin-top:4px}
+#esito .spieg{font-size:17px;line-height:1.45;color:var(--nero);margin:10px 0 0}
+#esito .spieg small{display:block;font-size:14px;margin-bottom:4px;color:var(--nero)}
+#esito .piede{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#esito .piede .segnala{font-size:13px;color:var(--grigio);text-decoration:underline;padding:8px 0}
+#esito .piede .avanti{font-size:17px;padding:12px 22px}
+.ans.fatto .a:not(.ok):not(.ko){display:none}
+.ans.fatto{margin-top:0!important}
+.a.ok{border-color:#1E8E3E!important;background:rgba(30,142,62,.10)!important;color:var(--nero)!important}
+.a.ok em{background:#1E8E3E!important;border-color:#1E8E3E!important;color:#fff!important}
+.a.ko{border-color:#D93025!important;color:var(--nero)!important}
+.a.ko em{background:#D93025!important;border-color:#D93025!important;color:#fff!important}
+#gioco .slot:has(#why:empty){min-height:0}
 </style>
 </head>
 <body>
@@ -1028,7 +1053,7 @@ function domanda(){
   $("#dots").innerHTML=G.lista.map((_,k)=>`<span class="dot ${k<G.i?(G.esiti[k]?"ok":"ko"):(k===G.i?"now":"")}"></span>`).join("");
   $("#hudPts").textContent=fmt(G.pts);
   $("#qTag").textContent=etichetta(d);$("#qNum").textContent=String(G.i+1).padStart(2,"0");
-  $("#why").textContent="";{const es=$("#esito");if(es){es.innerHTML="";es.className=""}}
+  $("#why").textContent="";$("#ans").classList.remove("fatto");{const es=$("#esito");if(es){es.innerHTML="";es.className=""}}
   const qt=$("#qText");qt.textContent="";
   const info=document.createElement("span");info.className="sr";
   info.textContent=`Domanda ${G.i+1} di ${G.lista.length}${eEnigma(d)?", enigma":""}, ${tempoDi(d)} secondi. `;
@@ -1072,16 +1097,17 @@ function rispondi(k){
   let guadagno=0;
   if(giusta){const p=G.aiutoQ===G.i?Math.round(BASE[d.c==="enigmi"?"difficile":d.l]*0.5):Math.round(BASE[d.c==="enigmi"?"difficile":d.l]*1.5*(0.7+0.3*(1-sec/T)));G.pts+=p;guadagno=p;const fx=$("#ptsFx");fx.textContent="+"+p;fx.classList.remove("go");void fx.offsetWidth;fx.classList.add("go");vibra(18)}
   let es=$("#esito");if(!es){es=document.createElement("div");es.id="esito";es.setAttribute("aria-hidden","true");$("#ans").before(es)}
-  es.className=giusta?"si":"no";es.innerHTML=`<span class="seg">${giusta?"✓":"✕"}</span><span class="tx">${giusta?"Giusto!":k<0?"Tempo scaduto":"Sbagliato"}</span>`;
+  es.className=giusta?"si":"no";$("#ans").classList.add("fatto");$("#btnAiuto").style.display="none";
+  es.innerHTML=`<div class="riga"><span class="seg">${giusta?"✓":"✕"}</span><span class="tx">${giusta?"Giusto!":k<0?"Tempo scaduto":"Sbagliato"}${giusta?"":`<span class="era">Era: ${d.ok}</span>`}</span></div><p class="spieg">${G.aiutoQ===G.i?"<small>Con l’aiuto di un amico: metà punti.</small>":""}${d.why||(giusta?"Risposta: "+d.ok+".":"")}</p><div class="piede"><a class="segnala" href="mailto:assistenza@orsavelieri.it?subject=${encodeURIComponent("Segnalo un errore – "+d.q)}">Segnala un errore</a><button class="avanti" id="btnAvanti">Avanti</button></div>`;
   document.querySelectorAll("#ans .a").forEach((b,j)=>{const e=b.querySelector("em");if(!e)return;if(d.opz[j]===d.ok)e.textContent="✓";else if(j===k)e.textContent="✕"});
-  $("#why").innerHTML=`<div class="whyhead"><b>${giusta?"Giusto!":(k<0?"Tempo scaduto. ":"")+"Era: "+d.ok}</b><button class="avanti" id="btnAvanti">Avanti</button></div>${G.aiutoQ===G.i?"<small>Con l’aiuto di un amico: metà punti.</small>":""}${d.why||(giusta?"Risposta: "+d.ok+".":"")}<a class="segnala" href="mailto:assistenza@orsavelieri.it?subject=${encodeURIComponent("Segnalo un errore – "+d.q)}">Segnala un errore</a>`;
+  $("#why").textContent="";
   annuncia(giusta?`Giusto, più ${guadagno} punti`:k<0?"Tempo scaduto. Era: "+d.ok:"Sbagliato, era: "+d.ok);
   $("#btnAvanti").onclick=avanti;
   $("#hudPts").textContent=fmt(G.pts);
-  clearTimeout(avId);avId=setTimeout(()=>{if(!$("#why").contains(document.activeElement))avanti()},eEnigma(d)?12000:(d.why&&d.why.length>90?6000:3500));try{$("#btnAvanti").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
+  clearTimeout(avId);avId=setTimeout(()=>{if(!$("#esito").contains(document.activeElement))avanti()},eEnigma(d)?12000:(d.why&&d.why.length>90?6000:3500));try{$("#qText").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}
 }
 let avId=null;
-$("#why").addEventListener("focusin",()=>clearTimeout(avId));
+$("#why").addEventListener("focusin",()=>clearTimeout(avId));document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("#esito"))clearTimeout(avId)});
 function avanti(){
   clearTimeout(avId);if(!G||G.avanzato===G.i||G.esiti.length<=G.i)return;G.avanzato=G.i;
   const bA=$("#btnAvanti");if(bA){bA.disabled=true;bA.onclick=null}
