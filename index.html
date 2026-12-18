@@ -1123,8 +1123,8 @@ const FONTE=(()=>{try{
 }catch(e){return "diretto"}})();
 /* Umami: niente cookie, niente codice salvato da noi; "Non contare le mie partite" = umami.disabled */
 function statSpento(){try{return S.noStat||localStorage.getItem("umami.disabled")==="1"}catch(e){return !!S.noStat}}
-function statCarica(){if(!STAT_ON||statSpento()||document.getElementById("umami"))return;
-  const sc=document.createElement("script");sc.id="umami";sc.defer=true;sc.src="https://cloud.umami.is/script.js";
+function statCarica(){if(!STAT_ON||statSpento()||document.getElementById("umami-js"))return;
+  const sc=document.createElement("script");sc.id="umami-js";sc.defer=true;sc.src="https://cloud.umami.is/script.js";
   sc.setAttribute("data-website-id",UMAMI_ID);sc.setAttribute("data-domains","orsavelieri.it");sc.setAttribute("data-exclude-hash","true");
   document.head.appendChild(sc)}
 const statCoda=[];
@@ -2059,7 +2059,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v2";
+const VERSIONE="2026-12-19-v2b";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
