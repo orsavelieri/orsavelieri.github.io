@@ -475,6 +475,7 @@ header.top{flex-wrap:wrap;gap:8px}
 #esito .piede .segnala{font-size:13px;color:var(--grigio);text-decoration:underline;padding:8px 0}
 #esito .piede .avanti{font-size:17px;padding:12px 22px}
 .ans.fatto .a:not(.ok):not(.ko){display:none}
+#esito{isolation:isolate}#esito>.riga,#esito>.spieg,#esito>.piede{position:relative;z-index:1}#esito .tx,#esito .spieg{text-shadow:0 0 3px var(--carta),0 0 7px var(--carta),0 0 12px var(--carta)}/* coriandoli sotto i testi, testi con alone del fondo */
 .ans.fatto{margin-top:0!important}
 .a.ok{border-color:#1E8E3E!important;background:rgba(30,142,62,.10)!important;color:var(--nero)!important}
 .a.ok em{background:#1E8E3E!important;border-color:#1E8E3E!important;color:#F3EDE0!important}
@@ -1238,7 +1239,7 @@ function rispondi(k){
   $("#why").textContent="";
   annuncia(giusta?`Giusto, più ${guadagno} punti`:k<0?"Tempo scaduto. Era: "+d.ok:"Sbagliato, era: "+d.ok);
   $("#btnAvanti").onclick=avanti;
-  suonoRisposta(giusta);if(giusta)coriandoli(es.querySelector(".seg")||es);
+  suonoRisposta(giusta);if(giusta)coriandoli(es);
   $("#hudPts").textContent=fmt(G.pts);
   clearTimeout(avId);avId=setTimeout(()=>{if(!$("#esito").contains(document.activeElement))avanti()},eEnigma(d)?12000:(d.why&&d.why.length>90?6000:3500));try{$("#qText").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}
 }
@@ -1749,15 +1750,23 @@ function suonoRisposta(giusta){if(!MUSICA_ATTIVA||!musVoluta())return;
   try{if(!musCtx())return;if(MUS.ctx.state!=="running")MUS.ctx.resume();const t=MUS.ctx.currentTime+.02;
     if(giusta){fxNota(1174.66,t,.16,.55,"sine");fxNota(1174.66*2,t,.1,.08,"sine");fxNota(1567.98,t+.09,.22,.6,"sine");fxNota(1567.98*2,t+.09,.14,.09,"sine")}
     else{fxNota(392,t,.2,.6,"triangle");fxNota(293.66,t+.17,.24,.6,"triangle")}}catch(e){}}
-/* coriandoli per la risposta giusta: meno di 1 s, solo cobalto, oro e avorio; niente con "riduci movimento" */
-function coriandoli(el){try{if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches||!document.body.animate)return;
-  const col=["#1F3FBF","#1F3FBF","#C9A227","#F3EDE0"],x0=0,y0=0;if(getComputedStyle(el).position==="static")el.style.position="relative";
-  const box=document.createElement("div");box.setAttribute("aria-hidden","true");box.style.cssText="position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:60";
-  for(let i=0;i<18;i++){const p=document.createElement("i"),c=col[i%col.length],w=4+Math.random()*4;
-    p.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${w}px;height:${w*1.6}px;border-radius:1px;background:${c};${c==="#F3EDE0"?"box-shadow:0 0 0 .5px rgba(31,63,191,.55);":""}`;
-    box.appendChild(p);const a=Math.random()*Math.PI*2,d=40+Math.random()*60,dx=Math.cos(a)*d,dy=Math.sin(a)*d*.8-20;
-    p.animate([{transform:"translate(-50%,-50%) rotate(0) scale(1)",opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+30}px)) rotate(${Math.random()*540-270}deg) scale(.7)`,opacity:0}],{duration:650+Math.random()*200,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"})}
-  el.appendChild(box);setTimeout(()=>box.remove(),950)}catch(e){}}
+/* coriandoli per la risposta giusta (v2 18/12): 36 pezzi 6-9 px, salgono dalla spunta (mai sopra il bordo del riquadro) e ricadono su tutta la sua larghezza, ~1 s.
+   Solo cobalto, oro, avorio. Spenti SOLO se il telefono ha "riduci movimento" attivo. Niente calc() nelle trasformazioni (Safari), niente canvas. */
+function coriandoli(box){try{if(!box||!box.animate)return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(getComputedStyle(box).position==="static")box.style.position="relative";
+  const via=()=>{const B=box.getBoundingClientRect();if(!B.width)return;const sg=box.querySelector(".seg"),S=sg?sg.getBoundingClientRect():null;
+    const bl=box.clientLeft||0,bt=box.clientTop||0,ox=(S?S.left+S.width/2-B.left:B.width/2)-bl,oy=(S?S.top+S.height/2-B.top:B.height/2)-bt,col=["#1F3FBF","#1F3FBF","#C9A227","#C9A227","#F3EDE0"];
+    const lay=document.createElement("div");lay.setAttribute("aria-hidden","true");lay.style.cssText="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0";
+    for(let i=0;i<36;i++){const p=document.createElement("i"),c=col[i%col.length],w=6+Math.random()*3,h=Math.random()<.5?w:w*1.5;
+      p.style.cssText="position:absolute;display:block;left:"+(ox-w/2)+"px;top:"+(oy-h/2)+"px;width:"+w+"px;height:"+h+"px;border-radius:"+(Math.random()<.3?"50%":"1.5px")+";background:"+c+";"+(c==="#F3EDE0"?"box-shadow:0 0 0 1px rgba(31,63,191,.5);":"")+"will-change:transform,opacity";
+      lay.appendChild(p);
+      const xEnd=(Math.random()*B.width-ox)*1.05,up=Math.max(8,oy-10)*(.3+Math.random()*.7),yEnd=20+Math.random()*Math.max(40,B.height-oy-30),
+        A=(up+.35*yEnd)/.2275,Bq=yEnd-A,rot=(Math.random()<.5?-1:1)*(180+Math.random()*360),k=[];
+      [0,.12,.25,.35,.5,.65,.8,1].forEach(t=>{const x=xEnd*(1-(1-t)*(1-t)),y=A*t*t+Bq*t;k.push({offset:t,transform:"translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotate("+(rot*t).toFixed(0)+"deg)",opacity:t<.7?1:1-(t-.7)/.3})});
+      p.animate(k,{duration:850+Math.random()*300,delay:Math.random()*60,easing:"linear",fill:"forwards"})}
+    box.appendChild(lay);setTimeout(()=>{if(lay.parentNode)lay.remove()},1300)};
+  setTimeout(via,30)}catch(e){}}
 function musTasto(){const b=$("#btnMusica");if(!b)return;const v=musVoluta();b.textContent=v?"🔊":"🔇";b.setAttribute("aria-pressed",v?"true":"false");b.setAttribute("aria-label",v?"Musica e suoni accesi: tocca per spegnerli":"Musica e suoni spenti: tocca per accenderli")}
 $("#btnMusica").onclick=e=>{e.stopPropagation();S.musica=!musVoluta();salva();musTasto();if(S.musica===false)musFerma();else{MUS.on=false;try{MUS.ctx&&MUS.ctx.resume()}catch(err){}musAvvia()}};
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==="btnMusica")return;musAvvia()},{passive:true}));
@@ -1765,7 +1774,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-18-musicaA";
+const VERSIONE="2026-12-18-coriandoli";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
