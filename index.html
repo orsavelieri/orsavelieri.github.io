@@ -1383,7 +1383,7 @@ function rispondi(k){
   let es=$("#esito");if(!es){es=document.createElement("div");es.id="esito";es.setAttribute("aria-hidden","true");$("#ans").before(es)}
   es.className=giusta?"si":"no";$("#ans").classList.add("fatto");$("#btnAiuto").style.visibility="hidden";
   es.removeAttribute("aria-hidden");
-  const auto=giusta&&!eEnigma(d)&&G.aiutoQ!==G.i&&!menoMovimento(),spieg=(G.aiutoQ===G.i?"<small>Con l’aiuto di un amico: metà punti.</small>":"")+(d.why||(giusta?"Risposta: "+d.ok+".":""));
+  const auto=giusta&&!eEnigma(d)&&G.aiutoQ!==G.i&&!menoMovimento(),spieg=(G.aiutoQ===G.i?"<small>Con l’aiuto di un amico: meno punti.</small>":"")+(d.why||(giusta?"Risposta: "+d.ok+".":""));
   const serie=aggiornaSerie(true);
   es.innerHTML=`<div class="riga" aria-hidden="true"><span class="seg">${giusta?SPUNTA:ICS}</span><span class="tx">${giusta?"Giusto!":k<0?"Tempo scaduto":"Sbagliato"}${giusta?(serie>=2?`<span class="era">${serie} giuste di fila</span>`:""):`<span class="era">Era: ${d.ok}</span>`}</span>${giusta?`<span class="piu num">+${fmt(guadagno)}<small>punti</small></span>`:""}</div><p class="spieg"${auto?" hidden":""}>${spieg}</p><div class="piede">${auto?'<button type="button" class="perche" id="btnPerche">Perché?</button>':""}<a class="segnala" href="mailto:assistenza@orsavelieri.it?subject=${encodeURIComponent("Segnalo un errore – "+d.q)}">Segnala un errore</a></div><button class="avanti${auto?" auto":""}" id="btnAvanti">${G.i+1>=G.lista.length?"Vedi il risultato":"Avanti"}</button>`;
   const scelta=k>=0?document.querySelectorAll("#ans .a")[k]:null;if(scelta)scelta.classList.add("scelta");
@@ -1669,7 +1669,7 @@ function attivaAiuto(qi){
   G.aiutoUsato=true;G.aiutoQ=G.i;$("#btnAiuto").style.display="none";
   $(".tempo").classList.add("aiutando");bar.style.transform="scaleX(1)";void bar.offsetWidth;bar.style.transition=`transform ${AIUTO}s linear`;bar.style.transform="scaleX(0)";
   const fineA=Date.now()+AIUTO*1000;
-  $("#why").innerHTML=`<div class="attesa"><span class="num" id="aiutoNum">1:00</span><span>Il tuo amico ha 60 secondi. Poi scegli tu. Con l’aiuto la domanda vale metà punti; allo scadere vale come tempo scaduto.</span></div>`;
+  $("#why").innerHTML=`<div class="attesa"><span class="num" id="aiutoNum">1:00</span><span>Il tuo amico ha 60 secondi. Poi scegli tu. Con l’aiuto la domanda vale meno punti; allo scadere vale come tempo scaduto.</span></div>`;
   clearInterval(aiutoId);aiutoId=setInterval(()=>{
     const r=Math.max(0,(fineA-Date.now())/1000),e=$("#aiutoNum");if(e)e.textContent=mmss(Math.ceil(r));
     if(r<=0){clearInterval(aiutoId);chiudiFinestra();if(G&&G.i===qi)rispondi(-1)}
@@ -1962,7 +1962,7 @@ $("#btnBack").onclick=()=>{vai("home");disegnaScelte()};
 $("#btnCancella").onclick=()=>finestra({tit:"Cancellare i tuoi dati?",sub:"Punti, medaglie, giorni giocati e amici spariscono da questo telefono. Non si può tornare indietro.",ok:"Cancella",no:"Annulla",
   azione:()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
 function testoNoStat(){const b=$("#btnNoStat");if(b)b.textContent=S.noStat?"Le tue partite non vengono contate. Tocca per riattivare":"Non contare le mie partite"}
-$("#btnNoStat").onclick=()=>{S.noStat=!S.noStat;salva();try{S.noStat?localStorage.setItem("umami.disabled","1"):localStorage.removeItem("umami.disabled")}catch(e){}if(!S.noStat)statCarica();testoNoStat();toast(S.noStat?"Fatto: le tue partite non vengono più contate.":"Riattivato: le partite si contano in forma anonima.")};testoNoStat();
+$("#btnNoStat").onclick=()=>{S.noStat=!S.noStat;salva();try{S.noStat?localStorage.setItem("umami.disabled","1"):localStorage.removeItem("umami.disabled")}catch(e){}if(!S.noStat)statCarica();testoNoStat();toast(S.noStat?"Fatto: le tue partite non vengono più contate.":"Riattivato: le partite si contano di nuovo, senza sapere chi sei.")};testoNoStat();
 /* ---------- musica di sottofondo + suoni della risposta: composti dal gioco stesso (nessun file, nessuna licenza di altri) ----------
    Musica: proposta A "pop luminoso" (approvata da Massimo il 18/12) a volume BASSO (circa 16% del livello della proposta).
    Parte solo dopo il primo tocco; il tasto 🔊/🔇 spegne TUTTO (musica ed effetti) e il telefono se lo ricorda.
@@ -2059,7 +2059,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v2e";
+const VERSIONE="2026-12-19-v2f";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
