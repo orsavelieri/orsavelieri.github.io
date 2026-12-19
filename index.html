@@ -85,6 +85,10 @@ h2{font-family:var(--serif);font-size:24px;margin:0 0 6px;font-weight:600}
 .daily .fatta{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
 .daily .fatta .num{font-size:34px;line-height:1}
 .daily .fatta small{display:block;color:#BDB6A8;font-size:13px;margin-top:4px}
+.daily .serieg{margin:-6px 0 14px;font-size:13px;color:#BDB6A8}
+.daily .serieg b{font-family:var(--serif);font-weight:600;color:#F3EDE0;font-size:14px;font-variant-numeric:lining-nums tabular-nums}
+.riep .t .era-r{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--grigio);margin-top:2px}
+.riep .t .era-r b{font-weight:600;color:var(--nero)}
 .daily .righe{position:absolute;right:-44px;bottom:-40px;width:170px;height:170px;opacity:.06;pointer-events:none}
 .daily>*:not(.righe){position:relative}
 
@@ -1306,15 +1310,23 @@ function segna(){
   document.querySelectorAll("#scelta .chip[data-c]").forEach(b=>{const on=b.dataset.c===selCat;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   document.querySelectorAll("#lvls .chip").forEach(b=>{const on=b.dataset.l===selLvl;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 }
+/* AUDIT 19-12: serie gentile. Conta i giorni con la Sfida del giorno fatta (anche recuperata dalle passate),
+   un giorno di riposo non la interrompe, mai messaggi di perdita. Calcolata dai dati che ci sono già: niente di nuovo salvato. */
+function serieGentile(){
+  const gg=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+  const d=new Date();let n=0,buchi=0;if(!S.daily[gg(d)])d.setDate(d.getDate()-1);
+  for(let k=0;k<400;k++){if(S.daily[gg(d)]){n++;buchi=0}else{buchi++;if(buchi>1)break}d.setDate(d.getDate()-1)}
+  return n;
+}
 function disegnaDaily(){
   const t=oggi(),fatto=S.daily[t];
   try{$("#oggiTxt").textContent=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}).toUpperCase()}catch(e){}
   $("#dailyK").textContent="SFIDA N. "+numSfida(t);
   $("#dailyBody").innerHTML=fatto
-    ?`<div class="fatta"><span class="num">${fmt(fatto.p)}</span><div><b style="font-size:15px">Fatta: ${fatto.n} su 4</b><small>Domani c’è la Sfida n. ${numSfida(t)+1}.</small></div></div>`
-    :`<h3>Dal facile all’enigma</h3><p>Tre domande sempre più difficili, poi un enigma. Uguale per tutti oggi.</p>`;
+    ?`<div class="fatta"><span class="num">${fmt(fatto.p)}</span><div><b style="font-size:15px">Fatta: ${fatto.n} su 4</b><small>${serieGentile()>=2?`Serie: ${serieGentile()} giorni. Domani la allunghi.`:`Domani c’è la Sfida n. ${numSfida(t)+1}.`}</small></div></div>`
+    :`<h3>Dal facile all’enigma</h3><p>Tre domande sempre più difficili, poi un enigma. Uguale per tutti oggi.</p>${serieGentile()>=1?`<p class="serieg">Serie: <b>${serieGentile()}</b> ${serieGentile()===1?"giorno":"giorni"}. Oggi la allunghi.</p>`:""}`;
   {const cd=$("#dailyCd");if(cd)cd.innerHTML=fatto?`Nuova tra <b class="contoRov">${tempoAllaProssima()}</b>`:"Nuova sfida ogni giorno"}
-  const b=$("#btnDaily");b.textContent=fatto?"Rigioca per allenamento":"Gioca la sfida di oggi";b.className="btn "+(fatto?"velato":"avorio");
+  const b=$("#btnDaily");b.textContent=fatto?"Rigioca per allenamento":"Gioca la sfida di oggi";b.className="btn "+(fatto||(sfida&&$("#sfidaBanner").style.display==="block")?"velato":"avorio");
   disegnaViaggio();
 }
 
@@ -1440,7 +1452,7 @@ function fine(){
   $("#rSub").textContent=`${n} su 4 · ${mmss(G.tempo)} · ${nomeVero(G.lista,G.cat,G.lvl,G.giorno)}`;
   $("#rRiep").innerHTML=G.lista.map((d,i)=>{const x=G.tempi[i]||{s:0};
     const tt=x.scad?"scaduto":x.aiuto?"aiuto":x.s.toFixed(1).replace(".",",")+" s";
-    return `<li><span class="n">${i+1}</span><span class="sq ${G.esiti[i]?"ok":""}"></span><span class="sr">${G.esiti[i]?"giusta":"sbagliata"}, </span><span class="t">${d.q.replace(/[<>&]/g,"")}</span><span class="s">${tt}</span></li>`}).join("");
+    return `<li><span class="n">${i+1}</span><span class="sq ${G.esiti[i]?"ok":""}"></span><span class="sr">${G.esiti[i]?"giusta":"sbagliata"}, </span><span class="t">${d.q.replace(/[<>&]/g,"")}${G.esiti[i]?"":`<span class="era-r">Era: <b>${String(d.ok).replace(/[<>&]/g,"")}</b></span>`}</span><span class="s">${tt}</span></li>`}).join("");
   let vs="";
   if(sfida&&sfida.cat===G.cat&&sfida.lvl===G.lvl&&sfida.d===String(G.giorno).slice(0,10)&&(!sfida.q||sfida.q===G.lista.map(x=>x.id).join("."))){
     vs=G.pts>sfida.s?`<div class="vs win"><b>Hai vinto!</b> ${fmt(G.pts)} contro ${fmt(sfida.s)}. Rilancia: ora tocca all’amico.</div>`
@@ -1458,7 +1470,7 @@ function fine(){
      cambiare materia o livello è il link sotto. Dopo la Sfida del giorno vale l'ultima scelta (di base Mista · Facile). */
   if(!daily){selCat=G.cat;selLvl=G.lvl}
   prossimaLista=scegliNuove(selCat,selLvl);const ancora=!!prossimaLista;
-  const nota=(daily?`La Sfida n. ${numSfida(G.giorno)} è fatta. Domani c’è la Sfida n. ${numSfida(G.giorno)+1}.`:"")+(ancora?"":`${daily?"<br>":""}Hai risposto a tutte le domande che abbiamo: complimenti! Qui non ti ripetiamo niente. Domande nuove in arrivo.`);
+  const sg=serieGentile(),oggiFatta=!!S.daily[oggi()];const nota=(daily&&sg>=1?(sg>=2?`Serie: ${sg} giorni. `:`Primo giorno della tua serie. `)+(oggiFatta?"Domani la allunghi. Un giorno di riposo non la&nbsp;rompe.":`Oggi la allunghi con la Sfida n. ${numSfida(oggi())}.`):daily?`Domani c’è la Sfida n. ${numSfida(oggi())+1}.`:"")+(ancora?"":`${daily?"<br>":""}Hai risposto a tutte le domande che abbiamo: complimenti! Qui non ti ripetiamo niente. Domande nuove in arrivo.`);
   $("#rAgainNota").style.display=nota?"block":"none";$("#rAgainNota").setAttribute("role","status");
   $("#rAgainNota").innerHTML=nota;
   const b=$("#btnAgain");b.disabled=false;b.style.display=ancora?"":"none";
@@ -1641,7 +1653,7 @@ function manda(tit,testo,url,sub,prima){
 }
 
 /* ---------- sfida un amico ---------- */
-function frase(n){return n===4?"Tutte giuste. Tu ci riesci?":n===3?"Una l’ho sbagliata. Tu fai meglio?":n===2?"Metà giuste. Secondo me tu ne fai di più.":"Stavolta mi ha battuto. Vediamo te."}
+function frase(n){return n===4?"Tutte giuste. Tu ci riesci?":n===3?"Una l’ho sbagliata. Chi fa meglio di me?":n===2?"Metà giuste. Chi fa meglio di me?":"Stavolta mi ha battuto. Chi fa meglio di me?"}
 function condividi(dopoPartita){
   const base=location.href.split("?")[0].split("#")[0];
   let testo,url;
@@ -1710,6 +1722,7 @@ function leggiSfida(daEvento){
   const nome=c==="daily"?"la Sfida n. "+numSfida(d):nomePartita(c,l,d);
   const b=$("#sfidaBanner");b.style.display="block";
   b.innerHTML=`<div class="bannerav">${avatar(gs,52)}<div><b class="serif">Un ${GRADI[gs][0]} ti sfida: ${fmt(s)}&nbsp;punti</b><p style="margin:2px 0 0">${nome}. Stesse domande, stesso tempo. Ce la fai?</p></div></div><button class="btn" id="btnAccetta">Accetta la sfida</button>`;
+  try{disegnaDaily()}catch(e){}
   $("#btnAccetta").onclick=()=>{statSfida=true;stat("sfida_accettata",{c,l});inizia(c,l,d,qq||undefined)};
   history.replaceState(null,"",location.pathname);
   if(daEvento){vai("home");disegnaScelte()}
@@ -2063,7 +2076,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v2g";
+const VERSIONE="2026-12-19-v2h";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
