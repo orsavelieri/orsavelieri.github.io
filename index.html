@@ -1993,7 +1993,7 @@ function provaAvviso(){
   $("#avvOk").onclick=chiudi;$("#avvOk").focus();
 }
 /* ---------- sfida un amico ---------- */
-function frase(n){return n===4?"Tutte giuste. Tu ci riesci?":n===3?"Una l’ho sbagliata. Chi fa meglio di me?":n===2?"Metà giuste. Chi fa meglio di me?":"Stavolta mi ha battuto. Chi fa meglio di me?"}
+function frase(n){return n===4?"Tutte giuste. Riesci a battermi?":n===3?"Una l’ho sbagliata. Chi fa meglio di me?":n===2?"Metà giuste. Chi fa meglio di me?":"Stavolta mi ha battuto. Chi fa meglio di me?"}
 function condividi(dopoPartita){
   const base=location.href.split("?")[0].split("#")[0];
   let testo,url;
@@ -2005,7 +2005,7 @@ function condividi(dopoPartita){
     const rr=[{k:codRiga(id,tk),p:G.pts,g:grado(S.pts),n:S.nick||""}].concat(altri).map(r=>[r.k,r.p,r.g,nickPulito(r.n)].join("~")).join(",");
     url=`${base}#c=${G.cat}&l=${G.lvl}&d=${String(G.giorno).slice(0,10)}&q=${G.lista.map(x=>x.id).join(".")}&s=${G.pts}&t=${Math.round(G.tempo)}&g=${grado(S.pts)}&id=${id}${S.nick?"&n="+encodeURIComponent(S.nick):""}&r=${encodeURIComponent(rr)}&f=wa`;
     testo=`Orsa Velieri · ${nomePartita(G.cat,G.lvl,G.giorno)} · ${GRADI[grado(S.pts)][0]}\n${G.esiti.map(x=>x?"🟦":"⬜").join("")}\n${fmt(G.pts)} punti in ${mmss(G.tempo)}\n${frase(n)}\n${G.cat==="daily"?"Stesse domande, 30 secondi l’una, un minuto per l’enigma, niente iscrizione:":/^enigm/.test(G.cat)?"Stesse domande, un minuto l’una, niente iscrizione:":"Stesse domande, 30 secondi l’una, niente iscrizione:"}`;
-  }else{url=base+"?f=wa";testo="Sfidora, il quiz di Orsa Velieri · 4 domande, 30 secondi l’una, un minuto per l’enigma. Tu ci riesci?\nNiente iscrizione:";}
+  }else{url=base+"?f=wa";testo="Sfidora, il quiz di Orsa Velieri · 4 domande, 30 secondi l’una, un minuto per l’enigma. Riesci a battermi?\nNiente iscrizione:";}
   manda("Sfida un amico",testo,url);
 }
 $("#btnShare").onclick=()=>condividi(true);
@@ -2426,7 +2426,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v3d";
+const VERSIONE="2026-12-19-v3e";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
