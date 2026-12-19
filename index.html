@@ -8,7 +8,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sfidora">
 <title>Sfidora · il quiz di Orsa Velieri</title>
-<meta name="description" content="4 domande, 30 secondi l’una, un minuto per l’enigma, dal facile all’impossibile. Niente iscrizione. Un gioco di Orsa Velieri.">
+<meta name="description" content="Sfidora, il quiz gratis di Orsa Velieri: 4 domande, 30 secondi l’una, un minuto per l’enigma, dal facile all’impossibile. Niente iscrizione.">
+<link rel="canonical" href="https://orsavelieri.it/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://orsavelieri.it/#website","name":"Sfidora","alternateName":"Sfidora quiz","url":"https://orsavelieri.it/","inLanguage":"it","publisher":{"@type":"Organization","name":"Orsa Velieri"}},
+{"@type":["WebApplication","VideoGame"],"name":"Sfidora","alternateName":"Sfidora quiz","url":"https://orsavelieri.it/","inLanguage":"it","isAccessibleForFree":true,"applicationCategory":"GameApplication","genre":"Quiz","operatingSystem":"Tutti (browser)","author":{"@type":"Organization","name":"Orsa Velieri"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+]}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orsa Velieri">
 <meta property="og:locale" content="it_IT">
@@ -962,6 +969,7 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
     <p class="fiducia">Il sito non chiede iscrizione, password, dati personali né pagamenti.</p>
   </div>
   <div class="firma" aria-hidden="true"><i></i><svg viewBox="-500 -500 1000 1000"><use href="#coronaPath"/></svg><i></i></div>
+  <p class="foot seo">Sfidora – quiz gratis online di Orsa Velieri</p>
   <div class="foot"><a href="#" id="lnkPriv">Come funziona e privacy</a> · <a href="mailto:assistenza@orsavelieri.it?subject=Sfidora%20%E2%80%93%20Assistenza">Assistenza</a></div>
 </section>
 
@@ -2426,7 +2434,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v3e";
+const VERSIONE="2026-12-19-v3f";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
