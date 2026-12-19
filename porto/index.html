@@ -2351,7 +2351,7 @@ function posCartelli(){
     n.onclick = e => { e.stopPropagation(); apriSfida(lavoroCorrente(), true); };
     metti(n, PUNTO_NAVE_ENIGMA);
   }
-  requestAnimationFrame(tieniDentro);
+  requestAnimationFrame(cartelloDentro);
 }
 /* la scena si avvicina al pezzo, sopra il foglio */
 function zoomSu(punto){
@@ -2368,10 +2368,10 @@ function zoomSu(punto){
   sc.classList.add("zoom");
   sc.style.transformOrigin = "0 0";
   sc.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${s})`;
-  setTimeout(tieniDentro, RM ? 30 : 700);
+  setTimeout(cartelloDentro, RM ? 30 : 700);
 }
 /* il cartello resta sempre tutto dentro lo schermo, anche con la scena ingrandita */
-function tieniDentro(){
+function cartelloDentro(){
   const sc = $("#scena"), box = $("#scenaBox");
   $$(".cartello").forEach(c => {
     c.style.setProperty("--dx", "0px"); c.style.setProperty("--dy", "0px");
@@ -2616,7 +2616,7 @@ aggiornaAudio();
 mostra(S.guida === 0 ? "intro" : "porto");
 
 /* aggiornamento automatico: se sul sito c'è una versione nuova si ricarica, solo quando sei nel porto senza finestre aperte */
-const VERSIONE_PORTO="2026-12-19-v4.3";
+const VERSIONE_PORTO="2026-12-19-v4.3.1";
 function controllaVersionePorto(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
