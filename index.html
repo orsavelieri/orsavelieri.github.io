@@ -887,6 +887,24 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
 @media (prefers-reduced-motion:reduce){.a.ok.scelta,.a.ko.scelta,#esito>.pola,#risultato.anima .pola-ris{animation:none}}
 </style>
 
+<style id="v3c">
+/* v3c 19/12: risposta sbagliata leggibile + carta "Mettilo sul telefono" discreta */
+/* dopo la risposta restano solo la giusta e quella toccata, in cima: mai sotto il foglio */
+.ans.fatto .a:not(.ok):not(.ko){display:none!important}
+.ans.fatto{margin-top:16px!important}
+.ans.fatto .a.ok.coperta,.ans.fatto .a.ko.coperta{opacity:1!important;visibility:visible!important}
+/* toccata e sbagliata: carta Latte con contorno marcato; il rosso SOLO sulla X */
+.a.ko{background:var(--latte)!important;color:var(--ink)!important;box-shadow:0 0 0 3px #1A1033,0 0 0 6px #FFF8EC,0 8px 0 rgba(15,8,60,.5)!important;opacity:1!important;text-decoration:none!important}
+.a.ko em{background:#C62A2A!important;color:#FFF8EC!important}
+.a.ko::after{content:"la tua";margin-left:auto;padding-left:10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5A5275}
+#esito.no .seg{background:#C62A2A!important;color:#FFF8EC!important;box-shadow:0 4px 0 #8E1C1C!important}
+/* "Mettilo sul telefono": vetro come le altre carte, dettagli oro */
+.inst-bar{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 4px 0 rgba(8,4,30,.35)!important;border-radius:20px!important;color:var(--latte)!important}
+.inst-bar .ic{background:transparent!important;border:1px solid rgba(255,211,107,.45);color:#FFD36B!important}
+.inst-bar b{font-weight:700;color:var(--latte)}
+.inst-bar .s{color:#C9C2E8!important}
+.inst-bar .vai{background:transparent!important;color:var(--latte)!important;border:1px solid rgba(255,255,255,.18)!important}
+</style>
 </head>
 <body>
 <div class="filigrana" aria-hidden="true"><svg viewBox="-500 -500 1000 1000"><use href="#coronaPath"/></svg></div>
@@ -3501,7 +3519,7 @@ function domanda(){
   $("#dots").innerHTML=G.lista.map((_,k)=>`<span class="dot ${k<G.i?(G.esiti[k]?"ok":"ko"):(k===G.i?"now":"")}"></span>`).join("");
   $("#hudPts").textContent=fmt(G.pts);hudMostrati=G.pts;
   $("#qTag").textContent=etichetta(d);$("#qNum").textContent=String(G.i+1).padStart(2,"0");
-  $("#why").textContent="";$("#ans").classList.remove("fatto");{const es=$("#esito");if(es){es.innerHTML="";es.className=""}}
+  $("#why").textContent="";{const qt=$("#gioco .qtesta");if(qt)qt.style.marginTop=""}$("#ans").classList.remove("fatto");{const es=$("#esito");if(es){es.innerHTML="";es.className=""}}
   const qt=$("#qText");qt.textContent="";
   const info=document.createElement("span");info.className="sr";
   info.textContent=`Domanda ${G.i+1} di ${G.lista.length}${eEnigma(d)?", enigma":""}, ${tempoDi(d)} secondi. `;
@@ -3545,7 +3563,7 @@ function rispondi(k){
   let guadagno=0;
   if(giusta){const p=G.aiutoQ===G.i?Math.round(BASE[d.c==="enigmi"?"difficile":d.l]*0.5):Math.round(BASE[d.c==="enigmi"?"difficile":d.l]*1.5*(0.7+0.3*(1-sec/T)));G.pts+=p;guadagno=p;const fx=$("#ptsFx");fx.textContent="+"+p;fx.classList.remove("go");void fx.offsetWidth;fx.classList.add("go");vibra(18)}
   let es=$("#esito");if(!es){es=document.createElement("div");es.id="esito";es.setAttribute("aria-hidden","true");$("#ans").before(es)}
-  es.className=giusta?"si":"no";$("#ans").classList.add("fatto");$("#btnAiuto").style.visibility="hidden";
+  es.className=giusta?"si":"no";{const qt=$("#gioco .qtesta");if(qt)qt.style.marginTop=getComputedStyle(qt).marginTop}$("#ans").classList.add("fatto");$("#btnAiuto").style.visibility="hidden";
   es.removeAttribute("aria-hidden");
   const auto=giusta&&!eEnigma(d)&&G.aiutoQ!==G.i&&!menoMovimento(),spieg=(G.aiutoQ===G.i?"<small>Con l’aiuto di un amico: meno punti.</small>":"")+(d.why||(giusta?"Risposta: "+d.ok+".":""));
   const serie=aggiornaSerie(true);
@@ -4338,7 +4356,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v3b";
+const VERSIONE="2026-12-19-v3c";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
