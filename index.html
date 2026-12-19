@@ -769,16 +769,19 @@ header.top{border-bottom:none;margin-bottom:10px}
 /* carte: vetro */
 .card,.vg-riga,.banner,.promo,.toast,.vs,.vs.lose{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 4px 0 rgba(8,4,30,.35)!important;border-radius:20px}
 .toast{background:#2A1C6E!important}
-/* sfida del giorno: alba */
-.daily{background:linear-gradient(135deg,#FFB52E 0%,#FF8A45 55%,#FF5E62 100%)!important;color:var(--ink)!important;border:none!important;box-shadow:0 6px 0 #C8404A,0 18px 40px rgba(255,94,98,.30)!important;border-radius:28px!important}
+/* sfida del giorno: viola profondo e oro (v3b) */
+.daily{background:radial-gradient(60% 55% at 100% 0%,rgba(255,200,61,.16) 0,rgba(255,200,61,0) 100%),linear-gradient(160deg,#4A2BC0 0%,#2C167E 52%,#1C0C55 100%)!important;color:var(--latte)!important;border:1px solid rgba(255,211,107,.38)!important;box-shadow:0 6px 0 #0E0632,0 12px 32px rgba(10,4,30,.55),0 8px 40px rgba(255,200,61,.08)!important;border-radius:28px!important;padding-bottom:24px!important}
 .daily::after,.daily .righe{display:none}
-.daily .k,.daily .k .cd,.daily p,.daily .fatta small,.daily .serieg,.daily .bentornato,.daily .gruppo{color:rgba(26,16,51,.78)!important}
-.daily .k{font-weight:900}
-.daily .k .cd b,.daily .serieg b,.daily .bentornato b,.daily .gruppo b,.daily h3,.daily .fatta .num{color:var(--ink)!important}
+.daily .k{color:#FFD36B!important;font-weight:800}
+.daily .k .cd{font-weight:500!important;color:#D8D0F5!important}
+.daily .k .cd,.daily p,.daily .fatta small,.daily .serieg,.daily .bentornato,.daily .gruppo{color:#D8D0F5!important}
+.daily .k .cd b,.daily .serieg b,.daily .bentornato b,.daily .gruppo b,.daily h3{color:var(--latte)!important}
+.daily .fatta .num{color:#FFD36B!important}
 .daily h3{font-weight:900;font-size:32px;line-height:1;letter-spacing:-.02em}
-.daily .btn,.daily .btn.avorio{background:var(--ink)!important;color:var(--latte)!important;border:none!important;font-weight:900;font-size:18px;border-radius:18px;box-shadow:0 5px 0 #000!important}
-.daily .btn.velato{background:rgba(26,16,51,.12)!important;color:var(--ink)!important;box-shadow:none!important}
-.daily .gruppo .pm{background:rgba(26,16,51,.25)}
+.daily .btn,.daily .btn.avorio{background:linear-gradient(180deg,#FFDC7A 0%,#F5B83E 100%)!important;color:var(--ink)!important;border:none!important;font-weight:900;font-size:18px;border-radius:18px;box-shadow:0 5px 0 #A87508,0 12px 26px -12px rgba(255,200,61,.55)!important}
+.daily .btn.avorio:active{transform:translateY(3px);box-shadow:0 2px 0 #A87508!important}
+.daily .btn.velato{background:rgba(255,255,255,.06)!important;color:var(--latte)!important;border:1px solid rgba(255,211,107,.45)!important;box-shadow:none!important}
+.daily .gruppo .pm{background:rgba(255,248,236,.22)}
 .daily .bolli13{display:flex;gap:6px;margin:2px 0 14px}.daily .bolli13 img,.daily .bolli13 span{width:34px;height:34px;border-radius:10px}
 /* bottoni */
 .btn{font-weight:800;border-radius:18px}
@@ -4335,7 +4338,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v3";
+const VERSIONE="2026-12-19-v3b";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
