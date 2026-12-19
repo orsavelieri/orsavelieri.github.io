@@ -614,6 +614,14 @@ body.approdo nav.tabs{display:none}
 .archivio .gg.fatta{background:var(--nero);color:var(--avorio);border-color:var(--nero)}
 .archivio .gg.fatta span{color:var(--grigio2)}
 .archivio .gg i{font-style:normal;font-size:11px}
+.porto-in{display:block;position:relative;overflow:hidden;padding:0;text-decoration:none;color:#F3EDE0;border-radius:20px}
+.porto-in img{display:block;width:100%;height:200px;object-fit:cover;object-position:50% 45%}
+.porto-in .pi{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(13,13,14,0),rgba(13,13,14,.88) 55%)}
+.porto-in .pi-k{display:inline-block;font-size:11px;letter-spacing:.14em;font-weight:700;background:#F3EDE0;color:#0D0D0E;border-radius:999px;padding:4px 9px}
+.porto-in b{display:block;font-family:var(--serif);font-size:25px;line-height:1.1;margin:8px 0 4px}
+.porto-in .pi-s{display:block;font-size:14px;opacity:.9}
+.porto-in .pi-b{display:block;margin-top:12px;background:#F3EDE0;color:#0D0D0E;border-radius:14px;padding:13px;text-align:center;font-weight:600;font-size:16px}
+.porto-in:active{transform:scale(.99)}
 </style>
 <style id="dinamica">
 /* ===== proposta-v2 dinamica 18/12: home piu' diretta, ritmo, esito fisso in basso, piccoli movimenti ===== */
@@ -978,6 +986,7 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
   <div class="occhiello"><span id="oggiTxt"></span><i></i></div>
   <h1 class="titolo">Sfidora</h1>
   <p class="sub">4 domande, circa 3 minuti. Poi, se vuoi, sfidi un amico.</p>
+  <a class="card porto-in" href="porto/" id="portoIn"><img src="porto/img/3d/porto_finito.webp" alt="" width="1080" height="600" decoding="async"><span class="pi"><span class="pi-k">NOVITÀ</span><b>Il tuo porto</b><span class="pi-s">Rispondi, vinci risorse e costruisci il tuo porto, pezzo dopo pezzo.</span><span class="pi-b">Entra nel tuo porto</span></span></a>
   <div class="card daily" id="dailyCard">
     <svg class="righe" viewBox="-500 -500 1000 1000" aria-hidden="true"><use href="#coronaPath" fill="#F3EDE0"/></svg>
     <div class="k"><span id="dailyK">SFIDA DEL GIORNO</span><span class="cd" id="dailyCd">Nuova sfida ogni giorno</span></div>
@@ -1134,6 +1143,7 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
     <p><b>Statistiche del gioco.</b> Per capire quante persone giocano e quali domande sono troppo facili o troppo difficili contiamo come si usa il gioco, senza sapere chi sei, con Umami: Umami Software, Inc. (Stati Uniti) è per noi responsabile del trattamento, con server in Germania e negli Stati Uniti. I trasferimenti fuori dall’Unione Europea sono protetti dalle clausole contrattuali standard della Commissione europea; l’elenco dei loro fornitori è su umami.is/subprocessors. Non usiamo cookie e non salviamo sul telefono nessun codice per le statistiche. Registriamo: quando apri il gioco, inizio e fine delle partite, materia e livello, risposte giuste o sbagliate, tempo e punti, il tuo grado di gioco (per esempio “Mozzo”), il porto raggiunto nel viaggio a vela, da dove sei arrivato (WhatsApp, Instagram…) e se tocchi “Sfida un amico”; Umami registra anche tipo di telefono, sistema, browser, lingua e paese e città approssimativi. Niente nome, niente email, nessun profilo, nessuna pubblicità. Li vede solo il titolare. I dati delle partite si cancellano ogni 30 giorni. Base: il nostro legittimo interesse a migliorare il gioco (art. 6.1.f GDPR). Umami usa il tuo indirizzo IP, senza conservarlo, per ricavare paese e città approssimativi e, insieme ai dati del browser, per distinguere una visita dall’altra. Se non vuoi essere contato, tocca qui sotto <b>“Non contare le mie partite”</b>.</p>
     <p><b>Non perdere i tuoi punti.</b> Aggiungi il gioco alla schermata Home del telefono: alcuni browser cancellano i dati dei siti dopo qualche giorno senza visite.</p>
     <p><b>Cosa resta sul tuo telefono.</b> Punti, medaglie, giorni giocati, grado, i soprannomi che scrivi per i tuoi amici, il soprannome che un amico ha scelto, se ti manda un link; il tuo soprannome per le sfide, se lo scegli; per 14 giorni, le classifiche delle sfide che giochi o ricevi (soprannomi, gradi e punti) e i soprannomi che hai nascosto; e, se mandi una sfida, un codice casuale (per esempio "<span class="codice">k3f9x2ab</span>") che serve a riconoscere le tue sfide e, se tocchi “Non ora” sull’invito a mettere il gioco nella schermata Home, la data di quel giorno, così per 7 giorni non te lo riproponiamo, e se hai già visto la guida per mettere il gioco sul telefono, così non te la mostriamo di nuovo, e se hai già visto l’avviso del nome nuovo. Tutto questo è salvato solo nel tuo browser e non arriva a noi. Serve solo a far funzionare il gioco, per questo non ti chiediamo il consenso (art. 122 Codice privacy). Per gli amici usa un soprannome, non nome e cognome. Puoi cancellare tutto con il pulsante qui sotto, oppure cancellando i dati del sito dal browser.</p>
+    <p><b>Il tuo porto.</b> Se giochi a «Il tuo porto», sul telefono restano anche i progressi del porto (risorse, edifici, navi, zone, cartoline, domande già viste e se i suoni sono accesi). Non arrivano a noi. Puoi cancellarli con «Cancella i miei progressi» nel «?» del porto.</p>
     <p><b>Il link di sfida.</b> Quando tocchi "Sfida un amico" prepari un link con materia, livello, giorno, punteggio, tempo, grado, il tuo codice casuale e, se l’hai scelto, il tuo soprannome. Il link porta anche la classifica di quella sfida: soprannome (o grado) e punti di chi l’ha giocata e passata avanti, al massimo 8 persone, ognuna con un codice che vale solo per quella sfida. Lo mandi tu, con l’app che vuoi, e lo vede chi lo riceve: in un gruppo tutto il gruppo, e chi lo riceve può inoltrarlo. L’app con cui lo mandi lo tratta con le sue regole. Per questo il soprannome è facoltativo e non deve essere il tuo nome vero né dire chi sei. Se lo scegli, compare anche nei link di chi gioca la stessa sfida dopo di te e la rilancia. Puoi cambiarlo o toglierlo quando vuoi nella scheda Amici; i link già mandati restano nelle chat e, per 14 giorni, nelle classifiche di chi li ha aperti. Un soprannome offensivo lo puoi nascondere sul tuo telefono con “Nascondi”, oppure segnalarcelo a assistenza@orsavelieri.it. Noi non riceviamo nessuno di questi dati: stanno dopo il simbolo # e non arrivano al nostro server né alle statistiche.</p>
     <p><b>Chiedi aiuto a un amico.</b> Il messaggio di aiuto contiene solo la domanda, le 4 risposte e un link con materia, livello, giorno e numero della domanda. Nessun dato su di te. Anche questo lo mandi tu.</p>
     <p><b>Il sito.</b> Il sito è ospitato da GitHub, Inc. (Stati Uniti), che dichiara di aderire al Data Privacy Framework UE-USA, con le garanzie indicate nella sua informativa privacy. Come per ogni sito, quando lo apri il server registra alcuni dati tecnici: indirizzo IP, data e ora, pagina aperta, tipo di browser. Servono a far funzionare il sito e a proteggerlo dagli abusi, per il legittimo interesse ad avere un sito sicuro (art. 6.1.f GDPR). Li conserva GitHub per il tempo indicato nella sua informativa privacy. Noi non li usiamo per altro.</p>
@@ -2522,7 +2532,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v3h";
+const VERSIONE="2026-12-19-v4";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{

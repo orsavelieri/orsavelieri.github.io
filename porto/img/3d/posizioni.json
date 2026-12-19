@@ -1,0 +1,92 @@
+{
+  "pronto": true,
+  "nota": "Tela 1080x1350. Ogni pezzo è un WebP ritagliato con sfondo trasparente: x,y = angolo in alto a sinistra sulla tela, w,h = misura; cx,cy = centro per il rimbalzo. Tutti renderizzati con la stessa camera dello sfondo.",
+  "larghezza": 1080,
+  "altezza": 1350,
+  "sfondo": "porto_base.webp",
+  "finito": "porto_finito.webp",
+  "ordine_disegno": [
+    "molo",
+    "faro",
+    "casa3",
+    "casa2",
+    "casa1",
+    "barca",
+    "lampioni",
+    "gabbiani"
+  ],
+  "pezzi": {
+    "molo": {
+      "file": "molo.webp",
+      "x": 0,
+      "y": 539,
+      "w": 1080,
+      "h": 765,
+      "cx": 540,
+      "cy": 921
+    },
+    "barca": {
+      "file": "barca.webp",
+      "x": 506,
+      "y": 1036,
+      "w": 312,
+      "h": 227,
+      "cx": 662,
+      "cy": 1149
+    },
+    "faro": {
+      "file": "faro.webp",
+      "x": 878,
+      "y": 563,
+      "w": 200,
+      "h": 641,
+      "cx": 978,
+      "cy": 883
+    },
+    "casa1": {
+      "file": "casa1.webp",
+      "x": 68,
+      "y": 523,
+      "w": 335,
+      "h": 506,
+      "cx": 235,
+      "cy": 776
+    },
+    "casa2": {
+      "file": "casa2.webp",
+      "x": 182,
+      "y": 391,
+      "w": 344,
+      "h": 548,
+      "cx": 354,
+      "cy": 665
+    },
+    "casa3": {
+      "file": "casa3.webp",
+      "x": 314,
+      "y": 377,
+      "w": 343,
+      "h": 511,
+      "cx": 485,
+      "cy": 632
+    },
+    "lampioni": {
+      "file": "lampioni.webp",
+      "x": 193,
+      "y": 522,
+      "w": 794,
+      "h": 765,
+      "cx": 590,
+      "cy": 904
+    },
+    "gabbiani": {
+      "file": "gabbiani.webp",
+      "x": 445,
+      "y": 77,
+      "w": 325,
+      "h": 255,
+      "cx": 607,
+      "cy": 204
+    }
+  }
+}
