@@ -549,6 +549,50 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
 .fg-nome{margin:4px 0 0;font-family:var(--serif);font-size:clamp(40px,7vw,68px);line-height:1.05;color:#F6F1E7;text-shadow:0 4px 18px rgba(0,0,0,.6)}
 .fg-frase{margin:8px 0 0;font-size:21px;color:#F3EDE0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .fg-ok{margin-top:22px;min-width:min(320px,86vw);min-height:60px;font-size:24px}
+/* =================== CICLO UNICO v4.1 =================== */
+#btnContinua{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:26px;padding:0 14px}
+#btnContinua .n{opacity:.8;font-family:inherit}
+.barra-gioco:not(:has(#btnCartoline:not([hidden]))) #btnMappa{grid-column:1/4}
+.cartello{position:absolute;z-index:6;transform:translate(-50%,calc(-100% - 8px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:56px;min-width:56px;padding:7px 14px 8px;border-radius:16px;background:rgba(246,241,231,.96);color:#24145A;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap;cursor:pointer;font:inherit;border:0}
+.cartello.giu{transform:translate(-50%,8px)}
+.cartello .c-nome{font-weight:800;font-size:18px;line-height:1.1}
+.cartello .c-tacche{display:flex;gap:4px}
+.cartello .c-tacche i{display:block;width:18px;height:8px;border-radius:4px;background:rgba(36,20,90,.18)}
+.cartello .c-tacche i.piena{background:var(--oro);box-shadow:inset 0 0 0 1px rgba(36,20,90,.25)}
+.cartello.enigma{background:#24166A;color:#F6F1E7;border:2px solid var(--oro)}
+.cartello .dito{right:-30px;bottom:-40px}
+#scenaWrap>.scena3d.zoom{will-change:transform}
+#pannello[data-tipo="sfida"]{background:none;pointer-events:none}
+#pannello[data-tipo="sfida"] .pan{pointer-events:auto;max-height:62vh;max-height:62dvh;padding-top:2px}
+.sf-testa{position:sticky;top:-2px;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 0 8px;background:#24166A}
+.sf-chi{width:48px;height:48px;flex:none;border-radius:50%;background:rgba(255,248,236,.12);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.sf-chi img{width:34px;height:auto}
+.sf-tit{flex:1;min-width:0}
+.sf-tit b{display:block;font-family:var(--serif);font-size:22px;line-height:1.1}
+.sf-tit span{display:block;font-size:18px;color:var(--lilla);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-vale{flex:none;font-size:18px;font-weight:800;color:var(--oro);border:2px solid rgba(255,211,107,.5);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sf-dom{margin:4px 0 12px;font-family:var(--serif);font-size:24px;line-height:1.25}
+.sf-dom.piccola{font-size:20px;font-family:inherit}
+#pannello .risposte{margin:0}
+.sf-vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sf-vf button{position:relative;min-height:64px;border-radius:18px;background:rgba(255,248,236,.12);border:2px solid rgba(255,248,236,.32);font-weight:800;font-size:22px}
+.sf-vf button.ok{background:rgba(47,203,143,.2);border-color:#2FCB8F}
+.sf-vf button.no::after{content:"\2715";position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--errore);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+.sf-vf button.spenta{opacity:.4}
+.sf-griglia{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:0 auto}
+.sf-griglia .carta .retro svg{width:60%;height:60%}
+#pannello .spiega{margin:12px 0 0}
+#pannello .pan.giu .sf-corpo>:not(.spiega){display:none}
+@media (min-width:900px){
+  #pannello[data-tipo="sfida"]{right:416px;align-items:flex-end;padding:0 16px 16px 32px}
+  #pannello[data-tipo="sfida"] .pan{max-width:640px;border-radius:26px;max-height:60vh}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #pannello[data-tipo="sfida"]{right:40%}
+  #pannello[data-tipo="sfida"] .pan{max-height:94dvh}
+  #btnContinua{font-size:22px}
+}
+
 @media (prefers-reduced-motion: reduce){.fg-raggi{display:none}}
 
 /* =================== PC: il gioco riempie la finestra =================== */
@@ -636,60 +680,16 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
   <div class="coach" id="coach" hidden></div>
 
   <nav class="barra-gioco" aria-label="Azioni del porto">
-    <button class="btn btn-oro btn-gioca" id="btnGioca">Gioca</button>
-    <button class="btn-sec" id="btnCostr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M7 28V14l9-7 9 7v14" fill="none" stroke="#FFF8EC" stroke-width="2.6" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="10" fill="#FFD36B"/></svg><span>Costruisci</span></button>
+    <button class="btn btn-oro btn-gioca" id="btnContinua">Continua</button>
     <button class="btn-sec" id="btnMappa"></button>
+    <button class="btn-sec" id="btnCartoline" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Cartoline</span></button>
   </nav>
 </section>
 
-<!-- ========== PANNELLO DAL BASSO: giochi o costruzioni ========== -->
+<!-- ========== FOGLIO DELLA SFIDA (sale dal basso, il porto resta visibile) ========== -->
 <div id="pannello" hidden>
-  <div class="pan" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="panTit">
-    <div class="pan-testa"><h3 id="panTit">Scegli un gioco</h3>
-      <button class="tondo" id="panChiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="giochi" id="pGioca">
-      <div class="griglia-g">
-      <button class="gioco g-quiz2" id="btnQuiz">
-        <span class="ico"><img loading="lazy" src="img/cat_assurde.png" alt=""></span>
-        <span class="txt"><b>Quiz</b><span>4 domande</span></span>
-      </button>
-      <button class="gioco g-enigma" id="btnEnigma">
-        <span class="ico"><img loading="lazy" src="img/cat_mondo.png" alt=""></span>
-        <span class="txt"><b>Domanda da campione</b><span>vale il triplo</span></span><span class="vale tre">×3</span>
-      </button>
-      <button class="gioco g-memory" id="btnMemory">
-        <span class="ico"><svg viewBox="0 0 58 58"><rect x="4" y="8" width="26" height="34" rx="6" fill="#FFF8EC" transform="rotate(-10 17 25)"/><rect x="26" y="14" width="26" height="34" rx="6" fill="#FFD36B" transform="rotate(8 39 31)"/><path d="M39 24l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#24145A" transform="rotate(8 39 31)"/><circle cx="16" cy="25" r="6" fill="#2BB8A8" transform="rotate(-10 17 25)"/></svg></span>
-        <span class="txt"><b>Coppie</b><span>Trova le coppie</span></span>
-      </button>
-      <button class="gioco g-lampo" id="btnLampo">
-        <span class="ico"><img loading="lazy" src="img/cat_curiosita.png" alt=""></span>
-        <span class="txt"><b>Lampo</b><span>Vero o falso?</span></span>
-      </button>
-      </div>
-      <p class="pan-nota">Ogni risposta giusta: stelle, legno e pesce.<br>Sbagliare non toglie niente.</p>
-      <button class="btn-cart" id="btnCartoline" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Le tue cartoline</span>
-      </button>
-    </div>
-    <div id="pCostr" hidden><div class="edifici" id="edifici"></div></div>
-  </div>
+  <div class="pan" role="dialog" aria-modal="true" tabindex="-1" aria-label="Sfida"></div>
 </div>
-<!-- ========== QUIZ ed ENIGMA ========== -->
-<section id="quiz" hidden>
-  <div class="barra">
-    <button class="indietro" data-porto><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Porto</button>
-    <div class="tit" id="qTit">Quiz</div>
-    <button class="tondo audio" aria-label="Suoni" aria-pressed="true"></button>
-  </div>
-  <div class="lampo-top" id="qTop" aria-hidden="true"></div>
-  <div class="q-tag" id="qTag"></div>
-  <div class="domanda" id="qDom" aria-live="polite"></div>
-  <div class="vale-riga" id="qVale"></div>
-  <div class="risposte" id="qRisp"></div>
-  <div class="spiega" id="qSpiega" hidden></div>
-  <p class="regola" style="margin-top:14px"><small>Una risposta sbagliata non toglie mai niente.</small></p>
-</section>
-
 <!-- ========== MAPPA DEL TERRITORIO ========== -->
 <section id="mappa" hidden>
   <div class="barra">
@@ -701,36 +701,6 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
   <div class="mappa-box" id="mappaBox"></div>
   <div class="zone-lista" id="zoneLista"></div>
   <div class="piede"></div>
-</section>
-
-<!-- ========== MEMORY ========== -->
-<section id="memory" hidden>
-  <div class="barra">
-    <button class="indietro" data-porto><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Porto</button>
-    <div class="tit">Coppie</div>
-    <button class="tondo audio" aria-label="Suoni" aria-pressed="true"></button>
-  </div>
-  <p class="regola">Tocca due carte.<small>Trova le 6 coppie, senza fretta.</small></p>
-  <div class="griglia" id="griglia"></div>
-  <p class="conta">Coppie trovate: <b id="coppie">0 di 6</b></p><p class="regola" style="margin-top:6px"><small>Premio: fino a 3 di ogni risorsa</small></p>
-</section>
-
-<!-- ========== LAMPO ========== -->
-<section id="lampo" hidden>
-  <div class="barra">
-    <button class="indietro" data-porto><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Porto</button>
-    <div class="tit">Lampo</div>
-    <button class="tondo audio" aria-label="Suoni" aria-pressed="true"></button>
-  </div>
-  <div class="lampo-top" id="lampoTop" aria-hidden="true"></div>
-  <div class="affermazione" id="affermazione" aria-live="polite"></div>
-  <div class="vf" id="vf">
-    <button class="vero" data-v="1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Vero</button>
-    <button class="falso" data-v="0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Falso</button>
-  </div>
-  <div class="spiega" id="spiega" hidden></div>
-  <div class="ritmo" id="ritmo"><span>Di fila</span><span class="onde" id="onde"></span></div>
-  <p class="regola" style="margin-top:8px"><small>5 risposte giuste di fila valgono una stella in più. Fai con calma.</small></p>
 </section>
 
 <div id="overlay"></div>
@@ -833,6 +803,7 @@ function statoNuovo(){
     ed:Object.fromEntries(ED.map(e => [e.id, 0])), navi:Object.fromEntries(NAVI.map(n => [n.id, 0])),
     truppe:{ g:0, m:0 }, zone:{}, extra:{}, cartoline:[], lampoUsate:[], quizUsate:[], enigmiUsati:[],
     partite:{ quiz:0, enigma:0, memory:0, lampo:0, tot:0 }, livVisto:1,
+    tacche:{}, lavoro:null, lavoriFatti:0, naveEnigma:false,
     fase2:{ idGiocatore:null, alleanza:null, sync:false } };
 }
 /* converte la v1 (8 pezzi) nella v2: stelle tenute, pezzi → edifici */
@@ -876,6 +847,8 @@ function carica(){
   return statoNuovo();
 }
 let S = carica();
+// v4.1: la vecchia guida (Gioca → Costruisci) diventa il dito sul molo; chi ha già costruito non la rivede
+if(S.guida === 2 || (S.guida === 1 && puntiDi(S) > 0)) S.guida = 3;
 function salva(){
   S.esposte = { s:0, l:0, p:0 };                // oggi niente è mai esposto
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
@@ -1214,7 +1187,7 @@ async function carica3D(){
       ${extra("banchina")}${edif("piazza")}${edif("cantiere")}${edif("pesca")}${imgs("barca")}${imgs("lampioni")}${extra("acqua")}${navi}${imgs("vita")}
       <div class="persone">${persone}</div>
     </div>`;
-    $$("#scena .persona").forEach(b => b.onclick = e => { e.stopPropagation(); parla(b.dataset.p); });
+    $$("#scena .persona").forEach(b => b.onclick = e => { e.stopPropagation(); toccaPersona(b.dataset.p); });
     $("#scena").addEventListener("click", tapScena);
     if(!RM && $("#scena").animate) $("#scena").animate([{ opacity:0 }, { opacity:1 }], { duration:700, easing:"ease-out" });
     if(!S.toccato) $("#scena").classList.add("primo-tocco");
@@ -1349,10 +1322,10 @@ function renderPorto(nascePz, bump){
   $("#btnCartoline").hidden = S.cartoline.length === 0;
   aggiornaScena(nascePz || null);
   renderMappaBtn();
-  $("#btnCostr").classList.toggle("pronto", qualcosaDaCostruire());
-  if(pannelloAperto() === "costr") renderEdifici(panSolo);
+  renderContinua();
   guida();
   fitScena();
+  posCartelli();
   if(!occupato && !$("#overlay").innerHTML && !pannelloAperto()) setTimeout(controllaLivello, 300);
 }
 function renderMappaBtn(){
@@ -1410,14 +1383,18 @@ function qualcosaDaCostruire(){
 const CENTRI = { molo:[560,1180], pesca:[805,1010], case:[360,700], faro:[978,883], mercato:[733,750], cantiere:[125,970],
   caserma:[858,290], mura:[454,223], piazza:[366,1085], chiesetta:[184,298] };
 function tapScena(e){
-  if(occupato || e.target.closest(".persona")) return;
+  if(occupato || SF || e.target.closest(".persona") || e.target.closest(".cartello")) return;
   const r = $("#scena").getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width * SW, y = (e.clientY - r.top) / r.height * SH;
   const lv = livPorto(); let best = null, bd = 1e9;
-  const prova = (id, cx, cy) => { const d = Math.hypot(cx - x, cy - y); if(d < bd){ bd = d; best = id; } };
-  ED.forEach(ed => { if(lv >= ed.sb) prova(ed.id, CENTRI[ed.id][0], CENTRI[ed.id][1]); });
-  NAVI.forEach(n => { if(S.navi[n.id] > 0){ const p = POS_NAVI[n.id]; prova("cantiere", p.cx, p.by - 60); } });
-  if(best && bd < 240){ SUONO.tocco(); apriCostr(best); }
+  const prova = (key, cx, cy) => { const d = Math.hypot(cx - x, cy - y); if(d < bd){ bd = d; best = key; } };
+  ED.forEach(ed => { if(lv >= ed.sb) prova("ed:" + ed.id, CENTRI[ed.id][0], CENTRI[ed.id][1]); });
+  NAVI.forEach(n => { if(S.navi[n.id] > 0 || lavoro("nave:" + n.id)){ const p = POS_NAVI[n.id]; prova("nave:" + n.id, p.cx, p.by - 60); } });
+  if(!best || bd > 240) return;
+  const j = lavoro(best);
+  if(j){ apriSfida(j); return; }
+  SUONO.tocco();
+  if(best.startsWith("ed:")){ const id = best.slice(3), L = S.ed[id]; toast(L >= 10 ? EDI[id].nome + ": livello massimo" : `${EDI[id].nome}: per salire serve il porto al livello ${L}`); }
 }
 /* scheda di ogni edificio */
 const ICO_ED = {
@@ -1432,11 +1409,11 @@ function icoEd(id){
 function prodTesto(id, L){
   const n = Math.max(1, L);
   switch(id){
-    case "molo": return `Produce legno a ogni partita: +${n}.`;
-    case "pesca": return `Produce pesce a ogni partita: +${n}.`;
-    case "mercato": return `Produce stelle a ogni partita: +${n}.`;
-    case "piazza": return `Produce stelle a ogni partita: +${Math.ceil(n / 2)}.`;
-    case "chiesetta": return `Produce legno e pesce: +${Math.ceil(n / 2)} ciascuno.`;
+    case "molo": return `Produce legno a ogni lavoro finito: +${n}.`;
+    case "pesca": return `Produce pesce a ogni lavoro finito: +${n}.`;
+    case "mercato": return `Produce stelle a ogni lavoro finito: +${n}.`;
+    case "piazza": return `Produce stelle a ogni lavoro finito: +${Math.ceil(n / 2)}.`;
+    case "chiesetta": return `Produce legno e pesce a ogni lavoro finito: +${Math.ceil(n / 2)} ciascuno.`;
     case "faro": return `Alza la difesa di 2 per livello.`;
     case "mura": return `Alzano la difesa di 3 per livello.`;
     case "case": return "Il porto sale di livello più in fretta.";
@@ -1500,26 +1477,7 @@ function sottoCantiere(){
 }
 /* guida "fai con me": una frase sola, sotto il porto (non lo copre), e una mano che indica il tocco */
 function guida(){
-  $$(".dito").forEach(d => d.remove());
-  $$(".evidenza").forEach(e => e.classList.remove("evidenza"));
-  const coach = $("#coach"), pan = pannelloAperto();
-  let testo = "";
-  if(S.guida === 1){
-    testo = "Tocca «Gioca»: ogni risposta giusta fa crescere il porto.";
-    if(pan === "gioca"){ $("#btnQuiz").classList.add("evidenza"); $("#btnQuiz").appendChild(dito()); }
-    else if(!pan) $("#btnGioca").appendChild(dito());
-  } else if(S.guida === 2){
-    if(S.ed.molo > 0){ S.guida = 3; salva(); }
-    else {
-      testo = pan === "costr" ? "Tocca il tasto oro e costruisci il molo." : "Ora tocca «Costruisci» e fai il molo.";
-      if(pan === "costr"){ const b = $('#edifici [data-pot="molo"]'); if(b) b.appendChild(dito()); }
-      else if(!pan) $("#btnCostr").appendChild(dito());
-    }
-  }
-  const prima = coach.hidden;
-  coach.hidden = !testo;
-  if(testo) coach.textContent = testo;
-  if(prima !== coach.hidden) fitScena();
+  const coach = $("#coach"); if(coach && !coach.hidden){ coach.hidden = true; fitScena(); }
 }
 function dito(){
   const d = document.createElement("span");
@@ -1533,9 +1491,10 @@ function apriAiuto(){
   $("#overlay").innerHTML = `<div class="velo-scuro"><div class="foglio aiuto" role="dialog" aria-modal="true" tabindex="-1" aria-label="Come si gioca">
     <h3>Come si gioca</h3>
     <ul class="sbloccati">
-      <li><span><b>Gioca:</b> ogni risposta giusta dà stelle, legno e pesce. Sbagliare non toglie niente.</span></li>
-      <li><span><b>Costruisci:</b> tocca un edificio del porto per costruirlo o potenziarlo.</span></li>
-      <li><span><b>Caserma e cantiere:</b> addestra guardiani e marinai, costruisci le navi.</span></li>
+      <li><span><b>Continua:</b> tocca il tasto, un pezzo del porto o un personaggio. Ogni risposta giusta riempie una tacca e dà stelle, legno e pesce. Sbagliare non toglie niente.</span></li>
+      <li><span><b>Barra piena:</b> il pezzo cresce. I lavori lasciati a metà restano a metà.</span></li>
+      <li><span><b>Chi chiede:</b> il pescatore fa indovinelli, il mercante chiede «vero o frottola?», il capitano fa caricare la stiva (vale 2 tacche), il guardiano fa domande da sentinella.</span></li>
+      <li><span><b>Navi con l'enigma:</b> ogni 3 lavori ne arriva una. L'enigma vale 3 tacche.</span></li>
       <li><span><b>Mappa:</b> quando il porto sale di livello, esplora le zone nella nebbia.</span></li>
     </ul>
     <p class="avviso-legale">Gioco gratuito per adulti (18+). Niente acquisti e niente pubblicità. Stelle, legno e pesce valgono solo nel gioco. I tuoi progressi restano solo su questo telefono.</p>
@@ -2310,20 +2269,303 @@ function apriCartolina(id, nuova){
   }
 }
 
+
+/* =====================================================================
+   CICLO UNICO v4.1: si costruisce rispondendo, dentro la scena del porto.
+   Ogni lavoro (un pezzo che sale di 1 livello) ha le sue tacche; risposta giusta = tacca,
+   sbagliata = niente tolto. Barra piena = il pezzo cresce. Tutto si salva subito.
+   ===================================================================== */
+const CHI_ED = { molo:"pescatore", pesca:"pescatore", case:"pescatore", mercato:"mercante", piazza:"mercante",
+  cantiere:"capitano", faro:"guardiano", mura:"guardiano", caserma:"guardiano", chiesetta:"guardiano" };
+const CHI = { pescatore:{ nome:"Il pescatore", sfida:"Indovinello" }, mercante:{ nome:"Il mercante", sfida:"Vero o frottola?" },
+  capitano:{ nome:"Il capitano", sfida:"Carica la stiva" }, guardiano:{ nome:"Il guardiano", sfida:"Domanda da sentinella" },
+  nave:{ nome:"La nave in arrivo", sfida:"Enigma" } };
+PERSONE.pescatore.frasi = ["Tocca il molo, la pesca o le case: ti faccio un indovinello."];
+PERSONE.mercante.frasi = ["Al mercato si gioca a «vero o frottola?»."];
+PERSONE.capitano.frasi = ["Aiutami a caricare la stiva: vale 2 tacche."];
+PERSONE.guardiano.frasi = ["Le domande da sentinella difficili valgono 2 tacche."];
+const ORDINE_LAV = ["ed:molo","ed:pesca","ed:case","ed:faro","ed:mercato","ed:cantiere","nave:gozzo","ed:caserma","ed:mura","ed:piazza","nave:vela","ed:chiesetta","nave:peschereccio","nave:goletta","nave:veliero"];
+const PUNTO_NAVE_ENIGMA = [300, 1235];
+const tacchePer = T => T <= 3 ? 3 : T <= 6 ? 4 : 5;
+function lavoro(key){
+  if(!key) return null;
+  const [tipo, id] = key.split(":"), lv = livPorto();
+  if(tipo === "ed"){
+    const e = EDI[id]; if(!e) return null;
+    const L = S.ed[id];
+    if(lv < e.sb || L >= 10 || L > lv) return null;
+    return { key, tipo, id, nome:e.nome, L, chi:CHI_ED[id], serve:tacchePer(L + 1), fatte:S.tacche[key] || 0, punto:CENTRI[id] };
+  }
+  const n = NAVI.find(x => x.id === id); if(!n) return null;
+  const L = S.navi[id];
+  if(S.ed.cantiere < n.cant || L >= NAVE_MAX) return null;
+  const q = POS_NAVI[id];
+  return { key, tipo, id, nome:n.nome, L, chi:"capitano", serve:tacchePer(L + 1), fatte:S.tacche[key] || 0, punto:[q.cx, q.by - 70] };
+}
+const lavoriAperti = () => ORDINE_LAV.map(lavoro).filter(Boolean);
+function scegliLavoro(lista){
+  return lista.filter(x => x.fatte > 0).sort((a, b) => b.fatte / b.serve - a.fatte / a.serve)[0] || lista.slice().sort((a, b) => a.L - b.L)[0] || null;
+}
+function lavoroCorrente(){
+  let j = lavoro(S.lavoro);
+  if(j) return j;
+  j = scegliLavoro(lavoriAperti());
+  S.lavoro = j ? j.key : null; salva();
+  return j;
+}
+function renderContinua(){
+  const b = $("#btnContinua"); if(!b) return;
+  const j = lavoroCorrente();
+  b.innerHTML = j ? `Continua: ${j.nome} <span class="n">${j.fatte}/${j.serve}</span>` : "Esplora la mappa";
+  b.setAttribute("aria-label", j ? `Continua: ${j.nome}, ${j.fatte} tacche su ${j.serve}` : "Esplora la mappa");
+}
+function tacchePerHTML(serve, fatte){ return Array.from({ length:serve }, (_, k) => `<i class="${k < fatte ? "piena" : ""}"></i>`).join(""); }
+function metti(el, punto){
+  const sc = $("#scena"), box = $("#scenaBox");
+  const giu = punto[1] < 420;
+  el.classList.toggle("giu", giu);
+  const y = giu ? punto[1] + 40 : punto[1] - 60;
+  if(sc && sc.tagName === "DIV"){ el.style.left = (punto[0] / SW * 100) + "%"; el.style.top = (y / SH * 100) + "%"; sc.appendChild(el); }
+  else if(box){ const q = puntoSchermo(punto[0], y), B = box.getBoundingClientRect(); el.style.left = (q.x - B.left) + "px"; el.style.top = (q.y - B.top) + "px"; box.appendChild(el); }
+}
+function posCartelli(){
+  $$(".cartello").forEach(c => c.remove());
+  if($("#porto").hidden) return;
+  const j = SF ? SF.j : lavoroCorrente();
+  if(j){
+    const c = document.createElement("button");
+    c.className = "cartello"; c.id = "cartello";
+    c.setAttribute("aria-label", `${j.nome}, livello ${j.L + 1}: ${j.fatte} tacche su ${j.serve}. Tocca per la sfida`);
+    c.innerHTML = `<span class="c-nome">${j.nome} liv. ${j.L + 1} · <span id="cFatte">${j.fatte}</span>/${j.serve}</span><span class="c-tacche" aria-hidden="true">${tacchePerHTML(j.serve, j.fatte)}</span>`;
+    c.onclick = e => { e.stopPropagation(); apriSfida(j); };
+    metti(c, j.punto);
+    if(S.guida === 1 && !SF) c.appendChild(dito());
+  }
+  if(S.naveEnigma && j && !SF){
+    const n = document.createElement("button");
+    n.className = "cartello enigma";
+    n.innerHTML = `<span class="c-nome">${PEZZI_IMG.goletta ? `<img src="${PEZZI_IMG.goletta.src}" alt="" style="height:26px;vertical-align:-6px;margin-right:6px">` : ""}Enigma · vale 3 tacche</span>`;
+    n.setAttribute("aria-label", "Nave in arrivo: enigma, vale 3 tacche");
+    n.onclick = e => { e.stopPropagation(); apriSfida(lavoroCorrente(), true); };
+    metti(n, PUNTO_NAVE_ENIGMA);
+  }
+}
+/* la scena si avvicina al pezzo, sopra il foglio */
+function zoomSu(punto){
+  const sc = $("#scena"), box = $("#scenaBox"); if(!sc || !box || !punto) return;
+  sc.style.transform = "";
+  const R = sc.getBoundingClientRect(), B = box.getBoundingClientRect(), ph = $("#pannello .pan").offsetHeight;   // altezza vera, anche mentre il foglio sale
+  const s = innerWidth >= 900 ? 1.3 : 1.45;
+  const alto = B.top, basso = innerWidth >= 900 ? B.bottom - ph : Math.min(B.bottom, innerHeight - ph);
+  if(basso - alto < 80) return;
+  const px = R.left + punto[0] / SW * R.width, py = R.top + punto[1] / SH * R.height;
+  let dx = (B.left + B.width / 2) - R.left - s * (px - R.left), dy = (alto + basso) / 2 - R.top - s * (py - R.top);
+  const minX = B.right - R.left - s * R.width, maxX = B.left - R.left; if(minX <= maxX) dx = Math.min(maxX, Math.max(minX, dx));
+  const minY = basso - R.top - s * R.height, maxY = alto - R.top; if(minY <= maxY) dy = Math.min(maxY, Math.max(minY, dy));
+  sc.classList.add("zoom");
+  sc.style.transformOrigin = "0 0";
+  sc.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${s})`;
+}
+function zoomVia(){ const sc = $("#scena"); if(sc){ sc.style.transform = ""; sc.classList.remove("zoom"); } }
+let SF = null;
+function apriSfida(j, enigma){
+  if(occupato || SF || !j) return;
+  SUONO.tocco();
+  S.lavoro = j.key; salva();
+  const chi = enigma ? "nave" : j.chi, lv = livPorto();
+  SF = { j, enigma:!!enigma, pendente:null, chi };
+  const p = $("#pannello"), pan = $("#pannello .pan");
+  p.dataset.tipo = "sfida"; pan.classList.remove("giu");
+  const im = chi !== "nave" && PEZZI_IMG[chi] ? `<img src="${PEZZI_IMG[chi].src}" alt="">` : (PEZZI_IMG.goletta ? `<img src="${PEZZI_IMG.goletta.src}" alt="">` : "");
+  const intesta = m => `<div class="sf-testa"><span class="sf-chi">${im}</span><div class="sf-tit"><b>${CHI[chi].nome}</b><span>${CHI[chi].sfida} · ${j.nome} ${j.fatte}/${j.serve}</span></div>
+    <span class="sf-vale">vale ${m} ${m === 1 ? "tacca" : "tacche"}</span><button class="tondo" id="sfChiudi" aria-label="Torna al porto"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  SF.corpo = (m, html) => {
+    pan.innerHTML = intesta(m) + `<div class="sf-corpo">${html}</div>`;
+    pan.setAttribute("aria-label", CHI[chi].sfida);
+    $("#sfChiudi").onclick = () => chiudiSfida();
+  };
+  if(enigma) sfidaDomanda("enigmi", 3);
+  else if(chi === "pescatore") sfidaDomanda(lv <= 1 || Math.random() < .5 ? "facile" : "media", 1);
+  else if(chi === "guardiano"){ const dif = lv >= 3 && Math.random() < .4; sfidaDomanda(dif ? "difficile" : "media", dif ? 2 : 1); }
+  else if(chi === "mercante") sfidaFrottola();
+  else sfidaStiva();
+  p.hidden = false; pan.scrollTop = 0;
+  pan.onkeydown = e => { if(e.key === "Escape") chiudiSfida(); };
+  pan.focus({ preventScroll:true });
+  posCartelli();
+  zoomSu(j.punto);
+}
+function sfidaDomanda(liv, m){
+  const it = scegli(liv, liv === "enigmi" ? S.enigmiUsati : S.quizUsate); salva();
+  const d = DOM[it.liv][it.i];
+  SF.corpo(m, `<p class="sf-dom">${d[0]}</p><div class="risposte">${mescola([1, 2, 3, 4]).map((x, k) => `<button data-j="${x}"><span class="let">${"ABCD"[k]}</span><span>${d[x]}</span></button>`).join("")}</div>`);
+  let fatto = false;
+  $$("#pannello .risposte button").forEach(b => b.onclick = () => {
+    if(fatto) return; fatto = true;
+    const giusta = b.dataset.j === "1";
+    $$("#pannello .risposte button").forEach(x => {
+      x.disabled = true;
+      if(x.dataset.j === "1"){ x.classList.add("ok"); x.querySelector(".let").textContent = "\u2713"; }
+      else if(x === b){ x.classList.add("no"); x.querySelector(".let").textContent = "\u2715"; }
+      else x.classList.add("spenta");
+    });
+    esitoSfida(giusta, m, giusta ? d[5] : `La risposta è: <b style="display:inline;font-family:inherit;font-size:inherit">${d[1]}</b>. ${d[5]}`);
+  });
+}
+function sfidaFrottola(){
+  let liberi = LAMPO.map((_, i) => i).filter(i => !S.lampoUsate.includes(i));
+  if(liberi.length < 3){ S.lampoUsate = []; liberi = LAMPO.map((_, i) => i); }
+  const lista = mescola(liberi).slice(0, 3);
+  S.lampoUsate = S.lampoUsate.concat(lista); salva();
+  let k = 0, giuste = 0;
+  const una = () => {
+    const it = LAMPO[lista[k]];
+    SF.corpo(1, `<div class="lampo-top" aria-hidden="true">${lista.map((_, q) => `<i class="${q < k ? "fatto" : q === k ? "ora" : ""}"></i>`).join("")}</div>
+      <p class="sf-dom">${it.t}</p><p class="sf-dom piccola" style="margin-top:-6px">Affermazione ${k + 1} di 3: ne bastano 2 giuste.</p>
+      <div class="sf-vf"><button data-v="1">Vero</button><button data-v="0">Frottola</button></div>`);
+    let fatto = false;
+    $$("#pannello .sf-vf button").forEach(b => b.onclick = () => {
+      if(fatto) return; fatto = true;
+      const val = b.dataset.v === "1", ok = val === it.v;
+      if(ok) giuste++;
+      $$("#pannello .sf-vf button").forEach(x => { x.disabled = true; const v = x.dataset.v === "1"; if(v === it.v) x.classList.add("ok"); else if(x === b) x.classList.add("no"); else x.classList.add("spenta"); });
+      const spiega = `È ${it.v ? "vero" : "una frottola"}. ${it.s}`;
+      if(k < 2){
+        ok ? SUONO.giusto() : SUONO.sbagliato();
+        mostraSpiega(ok ? "Giusto!" : "Non proprio.", ok, spiega, "Avanti", () => { k++; una(); });
+      } else esitoSfida(giuste >= 2, 1, `${giuste} giuste su 3. ${spiega}`, giuste >= 2 ? "Affare fatto!" : "Quasi! Riprova quando vuoi.");
+    });
+  };
+  una();
+}
+function sfidaStiva(){
+  const sim = mescola([0, 1, 2, 3, 4, 5]).slice(0, 4), mazzo = mescola(sim.concat(sim));
+  SF.corpo(2, `<p class="sf-dom piccola">Trova le 4 coppie e carica la stiva.</p><div class="sf-griglia">${mazzo.map((s, i) =>
+    `<button class="carta" data-i="${i}" aria-label="Carta coperta"><span class="in"><span class="f retro">${RETRO}</span><span class="f fronte">${SIMBOLI[s][1]}</span></span></button>`).join("")}</div>`);
+  const carte = $$("#pannello .carta");
+  let aperte = [], blocco = false, trovate = 0;
+  carte.forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if(blocco || b.classList.contains("su")) return;
+    b.classList.add("su"); b.setAttribute("aria-label", "Carta: " + SIMBOLI[mazzo[i]][0]); SUONO.gira();
+    aperte.push(i); if(aperte.length < 2) return;
+    const [a, c] = aperte; aperte = [];
+    if(mazzo[a] === mazzo[c]){
+      trovate++;
+      setTimeout(() => { carte[a].classList.add("presa"); carte[c].classList.add("presa"); SUONO.coppia(); }, 250);
+      if(trovate === 4){ blocco = true; setTimeout(() => esitoSfida(true, 2, "Stiva carica: tutte le coppie trovate.", "Stiva carica!"), 650); }
+    } else {
+      blocco = true;
+      setTimeout(() => { [a, c].forEach(q => { carte[q].classList.remove("su"); carte[q].setAttribute("aria-label", "Carta coperta"); }); blocco = false; }, 1400);
+    }
+  });
+}
+function mostraSpiega(titolo, ok, testo, tasto, via){
+  const box = document.createElement("div");
+  box.className = "spiega"; box.setAttribute("aria-live", "polite");
+  box.innerHTML = `<b class="${ok ? "si" : ""}">${titolo}</b><p>${testo}</p><button class="btn btn-oro" id="sfAvanti">${tasto}</button>`;
+  $("#pannello .sf-corpo").appendChild(box);
+  box.querySelector("#sfAvanti").onclick = e => { if(e.currentTarget.disabled) return; e.currentTarget.disabled = true; SUONO.tocco(); via(); };
+  if(!RM && box.animate) box.animate([{ opacity:0, transform:"translateY(8px)" }, { opacity:1, transform:"none" }], { duration:200, easing:"ease-out" });
+  const pan = $("#pannello .pan"); pan.scrollTop = pan.scrollHeight;
+  return box;
+}
+/* risposta finale della sfida: la tacca si salva SUBITO, poi l'effetto */
+function esitoSfida(ok, m, testo, titolo){
+  const j = SF.j;
+  let pieno = false, ora = j.fatte;
+  if(ok){
+    SUONO.giusto();
+    S.ris.s += m; S.ris.l += m; S.ris.p += m;
+    ora = Math.min(j.serve, (S.tacche[j.key] || 0) + m);
+    S.tacche[j.key] = ora;
+    if(SF.enigma) S.naveEnigma = false;
+    pieno = ora >= j.serve;
+    if(pieno) SF.pendente = completaLavoro(j);
+  } else SUONO.sbagliato();
+  if(S.guida === 1) S.guida = 3;
+  salva();
+  setTimeout(() => {
+    if(!SF) return;
+    mostraSpiega(titolo || (ok ? "Giusto!" : "Non proprio."), ok, testo + (ok ? "" : " Non hai perso niente."), pieno ? "Avanti: si costruisce!" : "Avanti", () => chiudiSfida());
+  }, 150);
+  if(!ok) return;
+  // il foglio si abbassa (resta solo la spiegazione) e i materiali volano sul pezzo
+  setTimeout(() => {
+    if(!SF) return;
+    const pan = $("#pannello .pan"), prima = pan.getBoundingClientRect().top;
+    pan.classList.add("giu");
+    const dopo = pan.getBoundingClientRect().top;
+    if(!RM && pan.animate && dopo !== prima) pan.animate([{ transform:`translateY(${prima - dopo}px)` }, { transform:"none" }], { duration:350, easing:"cubic-bezier(.2,.8,.2,1)" });
+    zoomSu(j.punto);
+    contaRisorse(true);
+    const qn = Math.min(3, m + 1);
+    voloRisorse({ s:qn, l:Math.min(2, qn), p:Math.min(2, qn) }, puntoSchermo(...j.punto));
+  }, 200);
+  setTimeout(() => {
+    const c = $("#cartello"); if(!c) return;
+    const i = c.querySelectorAll(".c-tacche i"), f = $("#cFatte");
+    if(f) f.textContent = ora;
+    i.forEach((x, k) => { if(k < ora && !x.classList.contains("piena")){ x.classList.add("piena"); if(!RM && x.animate) x.animate([{ transform:"scaleX(0)" }, { transform:"scaleX(1)" }], { duration:350, easing:"cubic-bezier(.3,1.6,.5,1)" }); } });
+    rimbalza(c);
+    if(!RM && c.animate) c.animate([{ transform:getComputedStyle(c).transform + " scale(1)" }, { transform:getComputedStyle(c).transform + " scale(1.12)" }, { transform:getComputedStyle(c).transform + " scale(1)" }], { duration:450, easing:"ease-out" });
+    SUONO.stella(Math.min(3, ora));
+  }, 1000);
+}
+/* barra piena: il pezzo sale di livello (salvato subito); la festa parte quando torni al porto */
+function completaLavoro(j){
+  S.tacche[j.key] = 0; S.lavoro = null;
+  let chi, bumps = ["porto"], nuovo;
+  if(j.tipo === "ed"){
+    S.ed[j.id] = j.L + 1;
+    bumps = bumps.concat({ faro:["difesa"], mura:["difesa"], caserma:["truppe"], cantiere:["flotta"] }[j.id] || []);
+    chi = { nome:j.nome, riga:j.L === 0 ? "Nuova costruzione" : "Livello " + (j.L + 1), frase:prodTesto(j.id, j.L + 1), src:srcPezzo(j.id) };
+    nuovo = j.L === 0 || (j.id === "case" && j.L + 1 <= 3);
+  } else {
+    S.navi[j.id] = j.L + 1;
+    const n = NAVI.find(x => x.id === j.id);
+    bumps = ["flotta"].concat(j.L === 0 ? ["porto"] : []);
+    chi = { nome:n.nome, riga:j.L === 0 ? "Nuova nave in acqua" : "Livello " + (j.L + 1), frase:"Forza della nave: " + n.forza * (j.L + 1) + ".", src:srcPezzo(n.id) };
+    nuovo = j.L === 0;
+  }
+  if(j.chi === "guardiano" && S.truppe.g < capTruppe()){ S.truppe.g++; bumps.push("truppe", "difesa"); }
+  if(j.chi === "capitano" && S.truppe.m < capTruppe()){ S.truppe.m++; bumps.push("truppe"); }
+  produzione().forEach(x => S.ris[x.r] += x.n);
+  S.lavoriFatti = (S.lavoriFatti || 0) + 1;
+  if(S.lavoriFatti % 3 === 0) S.naveEnigma = true;
+  return { j, chi, bumps, nuovo };
+}
+async function chiudiSfida(){
+  if(!SF) return;
+  const pend = SF.pendente;
+  SF = null;
+  const p = $("#pannello"); p.hidden = true; delete p.dataset.tipo; $("#pannello .pan").innerHTML = "";
+  zoomVia();
+  if(pend){
+    occupato = true;
+    const j = pend.j;
+    renderPorto(null, pend.bumps);
+    const el = document.getElementById(j.tipo === "ed" ? "pz-" + pzDi(j.id) : "nave-" + j.id);
+    if(el && pend.nuovo && !RM) el.style.visibility = "hidden";
+    await festa(j.punto, el, "+1 livello", j.L === 0 ? `${j.nome}: fatto!` : `${j.nome}: livello ${j.L + 1}!`, pend.nuovo, pend.chi);
+    occupato = false;
+  } else SUONO.tocco();
+  renderPorto();
+  const b = $("#btnContinua"); if(b) b.focus({ preventScroll:true });
+}
+function toccaPersona(id){
+  if(occupato || SF) return;
+  const j = scegliLavoro(lavoriAperti().filter(x => x.chi === id).sort((a, b) => (b.key === S.lavoro) - (a.key === S.lavoro)));
+  rimbalza(document.getElementById("pers-" + id));
+  if(j) apriSfida(lavoro(S.lavoro) && lavoro(S.lavoro).chi === id ? lavoro(S.lavoro) : j); else parla(id);
+}
 /* ---------------------------------------------------------------------
    AVVIO E COLLEGAMENTI
    --------------------------------------------------------------------- */
 $("#btnInizia").onclick = () => { SUONO.tocco(); if(S.guida === 0) S.guida = 1; salva(); if(!usa3D) carica3D(); mostra("porto"); };
-$("#btnGioca").onclick = () => { SUONO.tocco(); apriGioca(); };
-$("#btnCostr").onclick = () => { SUONO.tocco(); apriCostr(); };
-$("#panChiudi").onclick = () => { SUONO.tocco(); chiudiPannello(); };
-$("#pannello").onclick = e => { if(e.target.id === "pannello"){ SUONO.tocco(); chiudiPannello(); } };
-$("#btnQuiz").onclick = () => { SUONO.tocco(); chiudiPannello(); avviaQuiz(); };
-$("#btnEnigma").onclick = () => { SUONO.tocco(); chiudiPannello(); avviaEnigma(); };
-$("#btnMemory").onclick = () => { SUONO.tocco(); chiudiPannello(); avviaMemory(); };
-$("#btnLampo").onclick = () => { SUONO.tocco(); chiudiPannello(); avviaLampo(); };
 $("#btnMappa").onclick = () => { SUONO.tocco(); mostra("mappa"); };
-$("#btnCartoline").onclick = () => { SUONO.tocco(); chiudiPannello(); apriCartolina(null, false); };
+$("#btnCartoline").onclick = () => { SUONO.tocco(); apriCartolina(null, false); };
+$("#btnContinua").onclick = () => { const j = lavoroCorrente(); if(j) apriSfida(j); else { SUONO.tocco(); mostra("mappa"); } };
 $("#btnAiuto").onclick = apriAiuto;
 $$("[data-porto]").forEach(b => b.onclick = () => { SUONO.tocco(); mostra("porto"); });
 /* cancellare i progressi: doppia conferma, poi si cancella solo il salvataggio su questo telefono.
@@ -2345,7 +2587,7 @@ if(new URLSearchParams(location.search).get("reset") === "1"){
   const b = document.createElement("button");
   b.className = "btn btn-chiaro"; b.style.cssText = "width:100%;margin-top:12px";
   tastoCancella(b, "Ricomincia il porto da zero");
-  $("#pGioca").appendChild(b);
+  b.style.gridColumn = "1/-1"; $(".barra-gioco").appendChild(b);
 }
 if(window.ResizeObserver) new ResizeObserver(() => fitScena()).observe($("#scenaBox"));
 addEventListener("resize", () => fitScena());
@@ -2355,7 +2597,7 @@ aggiornaAudio();
 mostra(S.guida === 0 ? "intro" : "porto");
 
 /* aggiornamento automatico: se sul sito c'è una versione nuova si ricarica, solo quando sei nel porto senza finestre aperte */
-const VERSIONE_PORTO="2026-12-19-v4.1";
+const VERSIONE_PORTO="2026-12-19-v4.2";
 function controllaVersionePorto(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
