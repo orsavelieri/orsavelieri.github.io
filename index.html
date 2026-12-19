@@ -615,12 +615,12 @@ body.approdo nav.tabs{display:none}
 .archivio .gg.fatta span{color:var(--grigio2)}
 .archivio .gg i{font-style:normal;font-size:11px}
 .porto-in{display:block;position:relative;overflow:hidden;padding:0;text-decoration:none;color:#F3EDE0;border-radius:20px}
-.porto-in img{display:block;width:100%;height:200px;object-fit:cover;object-position:50% 45%}
-.porto-in .pi{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(13,13,14,0),rgba(13,13,14,.88) 55%)}
-.porto-in .pi-k{display:inline-block;font-size:11px;letter-spacing:.14em;font-weight:700;background:#F3EDE0;color:#0D0D0E;border-radius:999px;padding:4px 9px}
-.porto-in b{display:block;font-family:var(--serif);font-size:25px;line-height:1.1;margin:8px 0 4px}
-.porto-in .pi-s{display:block;font-size:14px;opacity:.9}
-.porto-in .pi-b{display:block;margin-top:12px;background:#F3EDE0;color:#0D0D0E;border-radius:14px;padding:13px;text-align:center;font-weight:600;font-size:16px}
+.porto-in img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 40%}
+.porto-in .pi{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(180deg,rgba(13,13,14,0),rgba(13,13,14,.55) 35%,rgba(13,13,14,.9) 80%)}
+.porto-in .pi-k{display:inline-block;font-size:13px;letter-spacing:.12em;font-weight:700;background:#F3EDE0;color:#0D0D0E;border-radius:999px;padding:4px 9px}
+.porto-in b{display:block;font-family:var(--serif);font-size:28px;line-height:1.1;margin:6px 0 2px}
+.porto-in .pi-s{display:block;font-size:17px;line-height:1.3;opacity:.95}
+.porto-in .pi-b{display:block;margin-top:12px;background:#F3EDE0;color:#0D0D0E;border-radius:14px;padding:14px;text-align:center;font-weight:600;font-size:18px}
 .porto-in:active{transform:scale(.99)}
 </style>
 <style id="dinamica">
@@ -986,7 +986,7 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
   <div class="occhiello"><span id="oggiTxt"></span><i></i></div>
   <h1 class="titolo">Sfidora</h1>
   <p class="sub">4 domande, circa 3 minuti. Poi, se vuoi, sfidi un amico.</p>
-  <a class="card porto-in" href="porto/" id="portoIn"><img src="porto/img/3d/porto_finito.webp" alt="" width="1080" height="600" decoding="async"><span class="pi"><span class="pi-k">NOVITÀ</span><b>Il tuo porto</b><span class="pi-s">Rispondi, vinci risorse e costruisci il tuo porto, pezzo dopo pezzo.</span><span class="pi-b">Entra nel tuo porto</span></span></a>
+  <a class="card porto-in" href="porto/" id="portoIn"><img src="porto/img/3d/porto_finito.webp" alt="" width="1080" height="600" decoding="async"><span class="pi"><span class="pi-k">NOVITÀ</span><b>Il tuo porto</b><span class="pi-s">Rispondi e costruisci il tuo porto, pezzo dopo pezzo.</span><span class="pi-b">Entra nel tuo porto</span></span></a>
   <div class="card daily" id="dailyCard">
     <svg class="righe" viewBox="-500 -500 1000 1000" aria-hidden="true"><use href="#coronaPath" fill="#F3EDE0"/></svg>
     <div class="k"><span id="dailyK">SFIDA DEL GIORNO</span><span class="cd" id="dailyCd">Nuova sfida ogni giorno</span></div>
@@ -2532,7 +2532,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v4";
+const VERSIONE="2026-12-19-v4.1";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
