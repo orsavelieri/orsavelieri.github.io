@@ -639,6 +639,28 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
   #toast.on div{animation:none;opacity:1;transform:none}
   .scena3d.zoom{transform:none}.vola-liv,.pz.sale{animation:none!important}
 }
+.barra-gioco:has(#btnSfidaPorto:not([hidden])) #btnMappa{grid-column:auto}
+#btnSfidaPorto span{font-size:19px;line-height:1.1;text-align:left}
+.barra-gioco:has(#btnCartoline[hidden]) #btnSfidaPorto{grid-column:2/4}
+.foglio.du{max-height:92vh;max-height:92dvh;overflow:auto}
+.du-nome{display:block;text-align:left;font-size:19px;font-weight:700;margin:14px 0 4px}
+.du-nome small{font-weight:400;font-size:16px;color:var(--lilla)}
+.du-nome input{display:block;width:100%;margin-top:6px;min-height:54px;border-radius:14px;border:2px solid rgba(255,248,236,.35);background:rgba(255,248,236,.1);color:var(--latte);font:inherit;font-size:21px;padding:0 14px}
+.du-regola{font-weight:800;color:var(--oro)}
+.du-piccolo{font-size:18px!important;color:var(--lilla)}
+.du-tempo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.du-tempo button{min-height:54px;border-radius:14px;border:2px solid rgba(255,248,236,.3);background:rgba(255,248,236,.08);font-weight:700;font-size:18px;color:var(--latte)}
+.du-tempo button[aria-checked="true"]{border-color:var(--oro);background:rgba(255,211,107,.18)}
+.du-gioco{text-align:left}
+.du-gioco .risposte{margin:10px 0 0}
+.du-su{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px;color:var(--lilla)}
+.du-sec{min-width:44px;text-align:center;font-size:24px;color:var(--latte)}
+.du-barra{height:8px;border-radius:4px;background:rgba(255,248,236,.15);margin:8px 0 12px;overflow:hidden}
+.du-barra i{display:block;height:100%;background:var(--oro);transform-origin:0 50%;transition:transform .1s linear}
+.du-quad{font-size:30px;letter-spacing:4px;margin:4px 0}
+.du-invia{position:static!important;margin:8px 0 0!important;padding:0!important;background:none!important}
+.du-invia .btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+@media (prefers-reduced-motion: reduce){.du-barra{display:none}}
 </style>
 </head>
 <body>
@@ -684,6 +706,7 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
   <nav class="barra-gioco" aria-label="Azioni del porto">
     <button class="btn btn-oro btn-gioca" id="btnContinua">Continua</button>
     <button class="btn-sec" id="btnMappa"></button>
+    <button class="btn-sec" id="btnSfidaPorto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19L19 5M14 5h5v5M5 14v5h5"/></svg><span>Sfida un porto</span></button>
     <button class="btn-sec" id="btnCartoline" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Cartoline</span></button>
   </nav>
 </section>
@@ -1322,6 +1345,7 @@ function renderPorto(nascePz, bump){
   contaRisorse();
   renderCruscotto(bump);
   $("#btnCartoline").hidden = S.cartoline.length === 0;
+  $("#btnSfidaPorto").hidden = S.guida < 3 && puntiDi(S) === 0;
   aggiornaScena(nascePz || null);
   renderMappaBtn();
   renderContinua();
@@ -1498,6 +1522,7 @@ function apriAiuto(){
       <li><span><b>Chi chiede:</b> il pescatore fa indovinelli, il mercante chiede «vero o frottola?», il capitano fa caricare la stiva (vale 2 tacche), il guardiano fa domande da sentinella.</span></li>
       <li><span><b>Navi con l'enigma:</b> ogni 3 lavori ne arriva una. L'enigma vale 3 tacche.</span></li>
       <li><span><b>Mappa:</b> quando il porto sale di livello, esplora le zone nella nebbia.</span></li>
+      <li><span><b>Sfida un porto:</b> manda il tuo porto a un amico. Lui risponde a 5 domande (con 15 secondi o senza tempo, sceglie lui). Nessuno perde niente e la rivincita è sempre possibile. Il link contiene solo nome del porto, livello e risorse.</span></li>
     </ul>
     <p class="avviso-legale">Gioco gratuito per adulti (18+). Niente acquisti e niente pubblicità. Stelle, legno e pesce valgono solo nel gioco. I tuoi progressi restano solo su questo telefono.</p>
     <p class="avviso-legale"><a href="https://orsavelieri.it/privacy.html" target="_blank" rel="noopener">Come funziona e privacy</a></p>
@@ -2579,11 +2604,188 @@ function toccaPersona(id){
   if(j) apriSfida(lavoro(S.lavoro) && lavoro(S.lavoro).chi === id ? lavoro(S.lavoro) : j); else parla(id);
 }
 /* ---------------------------------------------------------------------
+   PORTO VIA LINK (v4.4): sfida un porto con un link, senza server.
+   Il link porta dopo il # l'istantanea del porto (nome scelto, livello,
+   Difesa, risorse esposte = metà del magazzino) e un seme per le domande.
+   Duello: 5 domande, 15 s ciascuna DICHIARATI prima, oppure "senza tempo"
+   (stesso premio). Chi perde non perde niente; chi è sfidato non perde mai
+   niente. Il risultato torna con l'istantanea di chi ha sfidato: la
+   rivincita è sempre possibile. Ogni link dà premio una volta sola.
+   Sul telefono restano solo i codici delle sfide giocate, per 14 giorni.
+   --------------------------------------------------------------------- */
+const DU_SEC = 15, DU_GIORNI = 14, DU_CAP = 10;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+function duPulisci(){
+  if(!S.sfide || typeof S.sfide !== "object") S.sfide = {};
+  const lim = Date.now() - DU_GIORNI * 864e5;
+  for(const k in S.sfide) if(!(S.sfide[k] > lim)) delete S.sfide[k];
+  if(!S.mioId) S.mioId = Math.random().toString(36).slice(2, 10);
+}
+function duFirma(t){ let h = 2166136261; t = "sfidora·porto·" + t; for(let i = 0; i < t.length; i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function duCodifica(o){ const j = JSON.stringify(o); const b = btoa(unescape(encodeURIComponent(j))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); return b + "." + duFirma(b); }
+function duDecodifica(t){
+  try{
+    const [b, f] = t.split("."); if(!b || duFirma(b) !== f) return null;
+    const o = JSON.parse(decodeURIComponent(escape(atob(b.replace(/-/g, "+").replace(/_/g, "/")))));
+    if(!o || !o.p || typeof o.p.q !== "number") return null;
+    o.p.n = String(o.p.n || "Un porto").slice(0, 14);
+    o.p.lv = Math.max(1, Math.min(10, +o.p.lv || 1)); o.p.d = Math.max(0, Math.min(99, +o.p.d || 0));
+    o.p.e = { s:Math.max(0, +(o.p.e && o.p.e.s) || 0), l:Math.max(0, +(o.p.e && o.p.e.l) || 0), p:Math.max(0, +(o.p.e && o.p.e.p) || 0) };
+    return o;
+  }catch(e){ return null; }
+}
+function duIstantanea(q){
+  return { n:S.nomePorto || "Un porto", lv:livPorto(), d:difesa(), id:S.mioId, q:q == null ? Math.floor(Math.random() * 2147483647) : q,
+    e:{ s:Math.floor(S.ris.s / 2), l:Math.floor(S.ris.l / 2), p:Math.floor(S.ris.p / 2) }, k:Math.random().toString(36).slice(2, 8) };
+}
+const duSoglia = d => d <= 2 ? 3 : 4;
+function duBottino(e){
+  const b = { s:0, l:0, p:0 };
+  for(const r of ["s","l","p"]) b[r] = Math.min(DU_CAP, Math.ceil((e[r] || 0) * 0.2));
+  if(!b.s && !b.l && !b.p) b.s = 1;
+  return b;
+}
+function duDomande(q){
+  let x = q >>> 0 || 1; const r = () => { x = (x + 0x6D2B79F5) >>> 0; let t = x; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const presi = {};
+  return ["facile","facile","media","media","difficile"].map(liv => {
+    let i; do{ i = Math.floor(r() * DOM[liv].length); }while(presi[liv + i]);
+    presi[liv + i] = 1;
+    const ord = [1, 2, 3, 4]; for(let k = 3; k > 0; k--){ const j = Math.floor(r() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; }
+    return { d:DOM[liv][i], ord };
+  });
+}
+const duLink = (tipo, o) => location.origin + location.pathname + "#" + tipo + "=" + duCodifica(o);
+/* tasti di invio: WhatsApp per primo, poi il Condividi del telefono (o copia) */
+function duInvia(testo, link){
+  return `<div class="azioni du-invia"><button class="btn btn-oro" id="duWa" data-u="https://wa.me/?text=${encodeURIComponent(testo + "\n" + link)}">Manda su WhatsApp</button>
+    <button class="btn btn-chiaro" id="duAltro">Altro modo…</button></div>`;
+}
+function duCollegaInvia(testo, link, dopo){
+  $("#duWa").onclick = () => { SUONO.tocco(); window.open($("#duWa").dataset.u, "_blank", "noopener"); if(dopo) setTimeout(dopo, 400); };
+  $("#duAltro").onclick = async () => {
+    SUONO.tocco();
+    try{ if(navigator.share){ await navigator.share({ title:"Sfidora", text:testo, url:link }); if(dopo) dopo(); return; } }catch(e){ return; }
+    try{ await navigator.clipboard.writeText(testo + "\n" + link); toast("Link copiato: incollalo dove vuoi"); if(dopo) dopo(); }catch(e){ toast("Copia questo link: " + link); }
+  };
+}
+function duChiudi(){ $("#overlay").innerHTML = ""; if($("#porto").hidden && S.guida !== 0) mostra("porto"); else if(!$("#porto").hidden) renderPorto(); }
+/* 1) "Sfida un porto": nome facoltativo, poi il link da mandare */
+function apriSfidaPorto(){
+  SUONO.tocco(); duPulisci();
+  const ov = $("#overlay");
+  ov.innerHTML = `<div class="velo-scuro"><div class="foglio du" role="dialog" aria-modal="true" tabindex="-1" aria-label="Sfida un porto">
+    <h3>Sfida un porto</h3>
+    <p>Manda il tuo porto a un amico: risponde a 5 domande per conquistarlo. Il tuo porto non perde niente.</p>
+    <label class="du-nome">Nome del tuo porto <small>(facoltativo, meglio non il tuo nome vero)</small>
+      <input id="duNome" maxlength="14" autocomplete="off" placeholder="Un porto" value="${esc(S.nomePorto || "")}"></label>
+    <div id="duInvia"></div>
+    <button class="btn btn-chiaro" id="duNo">Non ora</button></div></div>`;
+  const pronto = () => {
+    S.nomePorto = $("#duNome").value.replace(/[<>]/g, "").trim().slice(0, 14); salva();
+    const p = duIstantanea(), link = duLink("s", { p }), testo = `SFIDORA – Sfida il mio porto «${p.n}» (livello ${p.lv}): 5 domande, ce la fai?`;
+    $("#duInvia").innerHTML = duInvia(testo, link); duCollegaInvia(testo, link);
+  };
+  pronto(); $("#duNome").oninput = pronto;
+  $("#duNo").onclick = () => { SUONO.tocco(); duChiudi(); };
+  $("#overlay .foglio").focus({ preventScroll:true });
+}
+/* 2) si apre un link: sfida (#s=) o risultato con rivincita (#r=) */
+function duApriLink(){
+  const m = location.hash.match(/^#([sr])=(.+)$/); if(!m) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  duPulisci(); salva();
+  const o = duDecodifica(m[2]), ov = $("#overlay");
+  if(!o){ ov.innerHTML = `<div class="velo-scuro"><div class="foglio du" role="dialog" aria-modal="true" tabindex="-1"><h3>Link rovinato</h3><p>Questo link non si legge bene. Chiedi di rimandarlo.</p><button class="btn btn-oro" id="duNo">Va bene</button></div></div>`; $("#duNo").onclick = duChiudi; return true; }
+  if(o.p.id === S.mioId){ ov.innerHTML = `<div class="velo-scuro"><div class="foglio du" role="dialog" aria-modal="true" tabindex="-1"><h3>È il tuo porto!</h3><p>Questo link è da mandare a un amico.</p><button class="btn btn-oro" id="duNo">Va bene</button></div></div>`; $("#duNo").onclick = duChiudi; return true; }
+  const riv = m[1] === "r";
+  const serve = riv ? null : duSoglia(o.p.d), giaFatta = !!S.sfide[o.p.k];
+  const bott = duBottino(o.p.e);
+  const nome = esc(o.p.n);
+  const testa = riv
+    ? `<h3>Rivincita!</h3><p>«${nome}» ha sfidato il tuo porto: <b>${o.g} giuste su 5</b>.</p><p>Il tuo porto non ha perso niente.</p><p class="du-regola">Stesse 5 domande. Fai almeno ${o.g} giuste e vinci.</p>`
+    : `<h3>Il porto «${nome}»</h3><p>Livello ${o.p.lv} · Difesa ${o.p.d}</p><p class="du-regola">5 domande · ne servono ${serve} giuste</p>`;
+  ov.innerHTML = `<div class="velo-scuro"><div class="foglio du" role="dialog" aria-modal="true" tabindex="-1" aria-label="Sfida">
+    ${testa}
+    ${giaFatta ? `<p>Hai già giocato questa sfida: puoi rigiocarla per divertimento, senza premio.</p>` : `<p>Se vinci prendi:</p><div class="premio">${chips(bott)}</div><p class="du-piccolo">Se perdi non perdi niente.</p>`}
+    <div class="du-tempo" role="radiogroup" aria-label="Tempo">
+      <button role="radio" aria-checked="true" data-t="${DU_SEC}">${DU_SEC} secondi a domanda</button>
+      <button role="radio" aria-checked="false" data-t="0">Senza tempo</button></div>
+    <div class="azioni"><button class="btn btn-oro" id="duVia">${riv ? "Rivincita" : "Attacca!"}</button>
+    <button class="btn btn-chiaro" id="duNo">Non ora</button></div></div></div>`;
+  let sec = DU_SEC;
+  $$(".du-tempo button").forEach(b => b.onclick = () => { SUONO.tocco(); sec = +b.dataset.t; $$(".du-tempo button").forEach(x => x.setAttribute("aria-checked", x === b)); });
+  $("#duNo").onclick = () => { SUONO.tocco(); duChiudi(); };
+  $("#duVia").onclick = () => { SUONO.tocco(); duGioca(o, riv, sec, giaFatta ? null : bott); };
+  $("#overlay .foglio").focus({ preventScroll:true });
+  return true;
+}
+/* 3) il duello: 5 domande, il tempo è quello scelto prima */
+function duGioca(o, riv, sec, bott){
+  const lista = duDomande(o.p.q), esiti = [];
+  let k = 0, tm = 0;
+  const ov = $("#overlay");
+  const una = () => {
+    const it = lista[k], d = it.d;
+    ov.innerHTML = `<div class="velo-scuro"><div class="foglio du du-gioco" role="dialog" aria-modal="true" tabindex="-1" aria-label="Domanda ${k + 1} di 5">
+      <div class="du-su"><span>Domanda ${k + 1} di 5</span>${sec ? `<span class="du-sec" id="duSec">${sec}</span>` : ""}</div>
+      ${sec ? `<div class="du-barra"><i id="duBar"></i></div>` : ""}
+      <p class="sf-dom">${esc(d[0])}</p>
+      <div class="risposte">${it.ord.map((x, i) => `<button data-j="${x}"><span class="let">${"ABCD"[i]}</span><span>${esc(d[x])}</span></button>`).join("")}</div></div></div>`;
+    let fatto = false;
+    const chiudi = giusta => {
+      if(fatto) return; fatto = true; clearInterval(tm);
+      esiti.push(giusta); if(giusta) SUONO.giusto();
+      setTimeout(() => { k++; if(k < 5) una(); else duFine(o, riv, esiti, bott); }, 1100);
+    };
+    $$("#overlay .risposte button").forEach(b => b.onclick = () => {
+      if(fatto) return;
+      $$("#overlay .risposte button").forEach(x => { x.disabled = true; if(x.dataset.j === "1"){ x.classList.add("ok"); x.querySelector(".let").textContent = "\u2713"; } else if(x === b){ x.classList.add("no"); x.querySelector(".let").textContent = "\u2715"; } else x.classList.add("spenta"); });
+      chiudi(b.dataset.j === "1");
+    });
+    if(sec){
+      const t0 = Date.now();
+      tm = setInterval(() => {
+        const resta = Math.max(0, sec - (Date.now() - t0) / 1000);
+        const n = $("#duSec"), bar = $("#duBar");
+        if(n) n.textContent = Math.ceil(resta);
+        if(bar) bar.style.transform = `scaleX(${resta / sec})`;
+        if(resta <= 0 && !fatto){   // tempo finito: conta solo come sbagliata, nessun allarme
+          $$("#overlay .risposte button").forEach(x => { x.disabled = true; if(x.dataset.j === "1") x.classList.add("ok"); else x.classList.add("spenta"); });
+          chiudi(false);
+        }
+      }, RM ? 1000 : 100);
+    }
+  };
+  una();
+}
+/* 4) fine: premio (una volta per link) e risultato da rimandare */
+function duFine(o, riv, esiti, bott){
+  const g = esiti.filter(Boolean).length;
+  const vinto = riv ? g >= o.g : g >= duSoglia(o.p.d);
+  if(bott){ S.sfide[o.p.k] = Date.now(); if(vinto){ S.ris.s += bott.s; S.ris.l += bott.l; S.ris.p += bott.p; if(riv) S.rivinciteVinte = (S.rivinciteVinte || 0) + 1; } salva(); }
+  const quad = esiti.map(x => x ? "🟩" : "⬜").join("");
+  const nome = esc(o.p.n), mio = duIstantanea(o.p.q);
+  const link = duLink("r", { p:mio, g }), testo = `SFIDORA – ${riv ? "Rivincita sul" : "Ho sfidato il"} porto «${o.p.n}»: ${g}/5 ${quad}\nIl tuo porto non ha perso niente. Tocca a te:`;
+  const tit = vinto ? (riv ? "Rivincita vinta!" : "Porto conquistato!") : "Quasi!";
+  $("#overlay").innerHTML = `<div class="velo-scuro"><div class="foglio du" role="dialog" aria-modal="true" tabindex="-1" aria-label="${tit}">
+    <h3>${tit}</h3><p class="du-quad" aria-label="${g} giuste su 5">${quad}</p><p><b>${g} giuste su 5</b></p>
+    ${vinto && bott ? `<p>Hai preso:</p><div class="premio">${chips(bott, RM ? "" : "pop")}</div>${riv ? `<p class="bonus">Medaglia Rivincita!</p>` : ""}` : vinto ? `<p class="du-piccolo">Questa sfida l'avevi già giocata: niente premio stavolta.</p>` : `<p class="du-piccolo">Non hai perso niente.</p>`}
+    <p>Manda il risultato a «${nome}»: potrà fare la rivincita.</p>
+    ${duInvia(testo, link)}
+    <button class="btn btn-chiaro" id="duNo">${S.guida === 0 ? "Costruisci il tuo porto" : "Torna al porto"}</button></div></div>`;
+  if(vinto && !RM) setTimeout(() => coriandoli(innerWidth / 2, innerHeight * 0.4, 60), 300);
+  duCollegaInvia(testo, link);
+  $("#duNo").onclick = () => { SUONO.tocco(); $("#overlay").innerHTML = ""; if(S.guida === 0){ mostra("intro"); } else { mostra("porto"); contaRisorse(true); } };
+  $("#overlay .foglio").focus({ preventScroll:true });
+}
+/* ---------------------------------------------------------------------
    AVVIO E COLLEGAMENTI
    --------------------------------------------------------------------- */
 $("#btnInizia").onclick = () => { SUONO.tocco(); if(S.guida === 0) S.guida = 1; salva(); if(!usa3D) carica3D(); mostra("porto"); };
 $("#btnMappa").onclick = () => { SUONO.tocco(); mostra("mappa"); };
 $("#btnCartoline").onclick = () => { SUONO.tocco(); apriCartolina(null, false); };
+$("#btnSfidaPorto").onclick = apriSfidaPorto;
 $("#btnContinua").onclick = () => { const j = lavoroCorrente(); if(j) apriSfida(j); else { SUONO.tocco(); mostra("mappa"); } };
 $("#btnAiuto").onclick = apriAiuto;
 $$("[data-porto]").forEach(b => b.onclick = () => { SUONO.tocco(); mostra("porto"); });
@@ -2614,9 +2816,11 @@ addEventListener("resize", fitScena);
 costruisciScena();
 aggiornaAudio();
 mostra(S.guida === 0 ? "intro" : "porto");
+duApriLink();
+addEventListener("hashchange", () => { if(!occupato && !SF && !$("#overlay .du-gioco")) duApriLink(); });
 
 /* aggiornamento automatico: se sul sito c'è una versione nuova si ricarica, solo quando sei nel porto senza finestre aperte */
-const VERSIONE_PORTO="2026-12-19-v4.3.1";
+const VERSIONE_PORTO="2026-12-19-v4.4";
 function controllaVersionePorto(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
