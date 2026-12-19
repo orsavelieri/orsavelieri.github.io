@@ -553,9 +553,10 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
 #btnContinua{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:26px;padding:0 14px}
 #btnContinua .n{opacity:.8;font-family:inherit}
 .barra-gioco:not(:has(#btnCartoline:not([hidden]))) #btnMappa{grid-column:1/4}
-.cartello{position:absolute;z-index:6;transform:translate(-50%,calc(-100% - 8px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:56px;min-width:56px;padding:7px 14px 8px;border-radius:16px;background:rgba(246,241,231,.96);color:#24145A;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap;cursor:pointer;font:inherit;border:0}
-.cartello.giu{transform:translate(-50%,8px)}
-.cartello .c-nome{font-weight:800;font-size:18px;line-height:1.1}
+.cartello{position:absolute;z-index:6;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 8px + var(--dy,0px)));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:56px;min-width:56px;padding:7px 14px 8px;border-radius:16px;background:rgba(246,241,231,.96);color:#24145A;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap;cursor:pointer;font:inherit;border:0}
+.cartello.giu{transform:translate(calc(-50% + var(--dx,0px)),calc(8px + var(--dy,0px)))}
+.cartello .c-nome{font-weight:800;font-size:18px;line-height:1.1;white-space:normal;text-align:center}
+.cartello{max-width:min(280px,60vw)}
 .cartello .c-tacche{display:flex;gap:4px}
 .cartello .c-tacche i{display:block;width:18px;height:8px;border-radius:4px;background:rgba(36,20,90,.18)}
 .cartello .c-tacche i.piena{background:var(--oro);box-shadow:inset 0 0 0 1px rgba(36,20,90,.25)}
@@ -569,8 +570,9 @@ img.ri{display:inline-block;object-fit:contain;vertical-align:-5px;filter:drop-s
 .sf-chi img{width:34px;height:auto}
 .sf-tit{flex:1;min-width:0}
 .sf-tit b{display:block;font-family:var(--serif);font-size:22px;line-height:1.1}
-.sf-tit span{display:block;font-size:18px;color:var(--lilla);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sf-vale{flex:none;font-size:18px;font-weight:800;color:var(--oro);border:2px solid rgba(255,211,107,.5);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sf-tit>span{display:block;font-size:17px;line-height:1.25;color:var(--lilla);white-space:normal;overflow-wrap:normal}
+.sf-riga{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.sf-vale{flex:none;font-size:16px;font-weight:800;color:var(--oro);border:2px solid rgba(255,211,107,.5);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .sf-dom{margin:4px 0 12px;font-family:var(--serif);font-size:24px;line-height:1.25}
 .sf-dom.piccola{font-size:20px;font-family:inherit}
 #pannello .risposte{margin:0}
@@ -2349,6 +2351,7 @@ function posCartelli(){
     n.onclick = e => { e.stopPropagation(); apriSfida(lavoroCorrente(), true); };
     metti(n, PUNTO_NAVE_ENIGMA);
   }
+  requestAnimationFrame(tieniDentro);
 }
 /* la scena si avvicina al pezzo, sopra il foglio */
 function zoomSu(punto){
@@ -2365,6 +2368,23 @@ function zoomSu(punto){
   sc.classList.add("zoom");
   sc.style.transformOrigin = "0 0";
   sc.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${s})`;
+  setTimeout(tieniDentro, RM ? 30 : 700);
+}
+/* il cartello resta sempre tutto dentro lo schermo, anche con la scena ingrandita */
+function tieniDentro(){
+  const sc = $("#scena"), box = $("#scenaBox");
+  $$(".cartello").forEach(c => {
+    c.style.setProperty("--dx", "0px"); c.style.setProperty("--dy", "0px");
+    const r = c.getBoundingClientRect(), B = (box || document.body).getBoundingClientRect();
+    const sx = Math.max(B.left, 0) + 8, dx = Math.min(B.right, innerWidth) - 8;
+    let d = 0; if(r.left < sx) d = sx - r.left; else if(r.right > dx) d = dx - r.right;
+    /* sotto i tasti tondi in alto e sopra il foglio della sfida */
+    const pan = SF && $("#pannello .pan"), su = Math.max(B.top, 0) + 60, giu = Math.min(B.bottom, pan ? pan.getBoundingClientRect().top : innerHeight) - 8;
+    let e = 0; if(r.bottom > giu) e = giu - r.bottom; if(r.top + e < su) e = su - r.top;
+    if(!d && !e) return;
+    const k = (sc && c.parentElement === sc && sc.offsetWidth) ? sc.getBoundingClientRect().width / sc.offsetWidth : 1;
+    c.style.setProperty("--dx", (d / (k || 1)).toFixed(1) + "px"); c.style.setProperty("--dy", (e / (k || 1)).toFixed(1) + "px");
+  });
 }
 function zoomVia(){ const sc = $("#scena"); if(sc){ sc.style.transform = ""; sc.classList.remove("zoom"); } }
 let SF = null;
@@ -2377,8 +2397,7 @@ function apriSfida(j, enigma){
   const p = $("#pannello"), pan = $("#pannello .pan");
   p.dataset.tipo = "sfida"; pan.classList.remove("giu");
   const im = chi !== "nave" && PEZZI_IMG[chi] ? `<img src="${PEZZI_IMG[chi].src}" alt="">` : (PEZZI_IMG.goletta ? `<img src="${PEZZI_IMG.goletta.src}" alt="">` : "");
-  const intesta = m => `<div class="sf-testa"><span class="sf-chi">${im}</span><div class="sf-tit"><b>${CHI[chi].nome}</b><span>${CHI[chi].sfida} · ${j.nome} ${j.fatte}/${j.serve}</span></div>
-    <span class="sf-vale">vale ${m} ${m === 1 ? "tacca" : "tacche"}</span><button class="tondo" id="sfChiudi" aria-label="Torna al porto"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  const intesta = m => `<div class="sf-testa"><span class="sf-chi">${im}</span><div class="sf-tit"><div class="sf-riga"><b>${CHI[chi].nome}</b><span class="sf-vale">vale ${m} ${m === 1 ? "tacca" : "tacche"}</span></div><span>${CHI[chi].sfida} · ${j.nome} ${j.fatte}/${j.serve}</span></div><button class="tondo" id="sfChiudi" aria-label="Torna al porto"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
   SF.corpo = (m, html) => {
     pan.innerHTML = intesta(m) + `<div class="sf-corpo">${html}</div>`;
     pan.setAttribute("aria-label", CHI[chi].sfida);
@@ -2597,7 +2616,7 @@ aggiornaAudio();
 mostra(S.guida === 0 ? "intro" : "porto");
 
 /* aggiornamento automatico: se sul sito c'è una versione nuova si ricarica, solo quando sei nel porto senza finestre aperte */
-const VERSIONE_PORTO="2026-12-19-v4.2";
+const VERSIONE_PORTO="2026-12-19-v4.3";
 function controllaVersionePorto(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
