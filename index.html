@@ -2532,7 +2532,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v4.2";
+const VERSIONE="2026-12-19-v4.3";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
