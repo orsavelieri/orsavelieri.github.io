@@ -1,7 +1,7 @@
 {
-  "name": "Tu ci riesci? · Orsa Velieri",
-  "short_name": "Tu ci riesci?",
-  "description": "Quiz di Orsa Velieri: 4 domande, sfida un amico.",
+  "name": "Sfidora · Orsa Velieri",
+  "short_name": "Sfidora",
+  "description": "Sfidora, il quiz di Orsa Velieri: 4 domande, sfida un amico.",
   "lang": "it",
   "id": "/",
   "start_url": "/",
