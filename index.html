@@ -894,6 +894,26 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
 @media (prefers-reduced-motion:reduce){.a.ok.scelta,.a.ko.scelta,#esito>.pola,#risultato.anima .pola-ris{animation:none}}
 </style>
 
+
+<style id="v3g">
+/* v3g 19/12: riquadro installazione grande, leggibile da tutti */
+.gi .foglio.grande{max-height:94vh;padding:18px 18px calc(80px + env(safe-area-inset-bottom))}
+.gi.alto .foglio.grande{padding:calc(80px + env(safe-area-inset-top)) 18px 18px}
+.gi .foglio.grande h2{font-size:25px;line-height:1.2;color:var(--latte)!important;margin:0 0 8px}
+.gi .foglio.grande .sub2{font-size:17px;line-height:1.45;color:#E4DEFA!important;margin:0 0 6px}
+.gi .foglio.grande .passo{border-top:1px solid rgba(255,255,255,.14);padding:10px 0 4px;gap:12px}
+.gi .foglio.grande .passo .n{width:36px;height:36px;font-size:19px;font-weight:800;background:#FFD36B!important;color:#1E1250!important}
+.gi .foglio.grande .passo .t{font-size:19px;line-height:1.4;color:var(--latte)!important}
+.gi .foglio.grande .passo .t b{color:#FFD36B}
+.gi .foglio.grande svg.dis{display:block;height:72px;width:auto;max-width:100%;margin:2px auto 6px}
+.gi .foglio.grande .ico{width:24px;height:24px;color:#FFD36B;vertical-align:-5px}
+.gi .foglio.grande .btn{min-height:60px;font-size:21px;margin-top:12px}
+.gi .gi-due{display:flex;gap:10px}.gi .gi-due .btn{flex:1;margin-top:12px}
+.gi .gi-due .btn.chiaro{background:transparent!important;color:var(--latte)!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:none!important;font-weight:700}
+.gi .foglio.grande .no{font-size:18px;color:#E4DEFA;padding:14px 18px}
+.gi-freccia{width:64px!important;height:64px!important;padding:10px!important;background:#FFD36B!important;color:#1E1250!important}
+.gi-freccia.giu.centro{left:calc(50% - 32px)!important}
+</style>
 <style id="v3c">
 /* v3c 19/12: risposta sbagliata leggibile + carta "Mettilo sul telefono" discreta */
 /* dopo la risposta restano solo la giusta e quella toccata, in cima: mai sotto il foglio */
@@ -1753,28 +1773,7 @@ function tipoTelefono(){
 }
 function giaInstallata(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
 const ICO_CONDIVIDI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14.5V3M8.5 6.3 12 2.8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function invitoHome(){
-  const box=$("#rHome"),tipo=tipoTelefono();
-  if(!tipo||giaInstallata()||(S.homeNo&&Date.now()-S.homeNo<7*864e5)){box.innerHTML="";return}
-  let corpo="";
-  if(tipo==="ios")corpo=`<p>Così lo ritrovi tra le app, con i tuoi punti. In Safari:</p>
-    <ol><li><span>Tocca <b>Condividi</b> ${ICO_CONDIVIDI}<span class="sr"> (il quadrato con la freccia in su)</span>. Se non lo vedi, tocca <b>···</b><span class="sr"> (i tre puntini)</span> e poi <b>Condividi</b>.</span></li>
-    <li><span>Scorri in giù e tocca <b>Aggiungi alla schermata Home</b></span></li><li><span>Tocca <b>Aggiungi</b></span></li></ol>`;
-  else if(tipo==="ios-altro")corpo=`<p>Su iPhone si fa da Safari. Un tocco e ti portiamo lì: poi ti mostriamo i 2 passi.</p>
-    <button class="btn nero" id="homeGuida" type="button">Apri in Safari</button>`;
-  else if(invitoInst)corpo=`<p>Così lo ritrovi tra le app, con i tuoi punti. Un tocco e ci sei.</p>
-    <button class="btn nero" id="homeInst" type="button">Installa</button>`;
-  else corpo=`<p>Così lo ritrovi tra le app, con i tuoi punti. Apri il menu del browser <b>⋮</b><span class="sr"> (i tre puntini)</span> e tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>
-    <button class="btn nero" id="homeGuida" type="button">${appInterna()?"Apri in Chrome":"Mostrami come"}</button>`;
-  box.innerHTML=`<div class="card home-inv" role="region" aria-labelledby="homeTit"><h2 id="homeTit">Metti il gioco sulla Home</h2>${corpo}<button class="no" id="homeNo" type="button">Non ora</button></div>`;
-  const chiudi=()=>{box.innerHTML="";$("#btnAgain").focus()};
-  $("#homeNo").onclick=()=>{S.homeNo=Date.now();salva();stat("home_no",{});chiudi()};
-  const bi=$("#homeInst");if(bi)bi.onclick=async()=>{const ev=invitoInst;if(!ev)return;invitoInst=null;
-    try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==="accepted"){chiudi();return}}catch(e){}
-    invitoHome();if($("#homeNo"))$("#homeNo").focus()};
-  const bg=$("#homeGuida");if(bg)bg.onclick=apriGuida;
-  const bc=$("#homeCopia");if(bc)bc.onclick=async()=>{toast(await copia(location.origin+location.pathname)?"Link copiato. Ora aprilo in Safari.":"Copia il link dalla barra in alto.")};
-}
+function invitoHome(){const b=$("#rHome");if(b)b.innerHTML="";setTimeout(()=>guidaAuto("partita"),1200)}
 
 
 /* ---------- installazione in un tocco ----------
@@ -1798,51 +1797,110 @@ function barraInst(){
   box.innerHTML=`<button class="inst-bar" id="instBarBtn" type="button"><span class="ic">${ICO_TEL}</span><span class="tx"><b>Mettilo sul telefono</b><span class="s">Si apre come un’app. Niente store, niente iscrizione.</span></span><span class="vai">${vai}</span></button>`;
   $("#instBarBtn").onclick=()=>{stat("inst_barra",{tipo});apriGuida()};
 }
-function chiudiGuida(){const g=$("#guidaInst");g.hidden=true;g.innerHTML="";g.className="gi";const f=$("#giFreccia");if(f)f.remove();document.removeEventListener("keydown",escGuida)}
+/* v3g 19/12: riquadro grande "Metti Sfidora sul telefono", si apre da solo.
+   Prima apertura + dopo la prima partita; "Più tardi" = ricompare dopo 2 giorni; "Fatto" o app installata = mai più.
+   Dati solo su questo telefono (velieri_v1): guidaAuto, instDopoPartita, instPiu, instFatto, instBenv. */
+const DUE_GIORNI=2*864e5;
+function ipad(){const ua=navigator.userAgent||"";return /iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)}
+function ios26(){return /Version\/(2[6-9]|[3-9]\d)/.test(navigator.userAgent||"")}
+const D_BASE='<svg class="dis" viewBox="0 0 320 96" aria-hidden="true"><rect x="1" y="1" width="318" height="94" rx="16" fill="#F6F1FF" stroke="#D9D0F2"/>';
+const D_ANELLO=(x,y)=>`<circle cx="${x}" cy="${y}" r="21" fill="#FFD36B" fill-opacity=".35" stroke="#E0A800" stroke-width="3"/>`;
+const D_SH=(x,y)=>`<g transform="translate(${x-12} ${y-13})" fill="none" stroke="#1E1250" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-2"/><path d="M12 16V2M8 6l4-4 4 4"/></g>`;
+const D_PUNTI=(x,y)=>`<g fill="#1E1250"><circle cx="${x-7}" cy="${y}" r="2.6"/><circle cx="${x}" cy="${y}" r="2.6"/><circle cx="${x+7}" cy="${y}" r="2.6"/></g>`;
+const D_GRIGI='fill="none" stroke="#8C86A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+/* iPhone fino a iOS 18: barra in basso, Condividi al centro */
+const DIS_COND=D_BASE+`<text x="16" y="28" font-size="15" fill="#5A5478" font-family="sans-serif">In basso nello schermo:</text><rect x="12" y="44" width="296" height="42" rx="12" fill="#E6E0F5"/><path d="M40 57l-8 8 8 8M76 57l8 8-8 8" ${D_GRIGI}/><rect x="222" y="56" width="16" height="18" rx="2" ${D_GRIGI}/><rect x="262" y="56" width="20" height="18" rx="3" ${D_GRIGI}/>${D_ANELLO(160,65)}${D_SH(160,66)}</svg>`;
+/* iPhone con iOS 26: tre puntini in basso a destra, poi Condividi */
+const DIS_PUNTI=D_BASE+`<text x="16" y="28" font-size="15" fill="#5A5478" font-family="sans-serif">In basso a destra:</text><rect x="12" y="44" width="296" height="42" rx="21" fill="#E6E0F5"/><path d="M34 57l-8 8 8 8" ${D_GRIGI}/><rect x="56" y="53" width="170" height="24" rx="12" fill="#FFFFFF"/><text x="80" y="70" font-size="13" fill="#8C86A6" font-family="sans-serif">orsavelieri.it</text>${D_ANELLO(276,65)}${D_PUNTI(276,65)}</svg>`;
+const DIS_PUNTI2=D_BASE+`<text x="16" y="28" font-size="15" fill="#5A5478" font-family="sans-serif">Nel menu che si apre:</text><rect x="12" y="44" width="296" height="42" rx="12" fill="#FFF3CF" stroke="#E0A800" stroke-width="2"/>${D_SH(40,66)}<text x="66" y="71" font-size="17" font-weight="700" fill="#1E1250" font-family="sans-serif">Condividi</text></svg>`;
+/* iPad: Condividi in alto a destra */
+const DIS_COND_ALTO=D_BASE+`<text x="16" y="84" font-size="15" fill="#5A5478" font-family="sans-serif">In alto a destra</text><rect x="12" y="12" width="296" height="42" rx="12" fill="#E6E0F5"/><rect x="40" y="21" width="160" height="24" rx="12" fill="#FFFFFF"/>${D_ANELLO(278,33)}${D_SH(278,34)}</svg>`;
+/* foglio di Condividi: la riga da toccare */
+const DIS_HOME=D_BASE+`<rect x="12" y="10" width="296" height="34" rx="10" fill="#EFEAFB"/><text x="54" y="32" font-size="14" fill="#8C86A6" font-family="sans-serif">Copia</text><rect x="12" y="50" width="296" height="38" rx="10" fill="#FFF3CF" stroke="#E0A800" stroke-width="2"/><rect x="24" y="58" width="22" height="22" rx="5" fill="none" stroke="#1E1250" stroke-width="2.2"/><path d="M35 63v12M29 69h12" stroke="#1E1250" stroke-width="2.2" stroke-linecap="round"/><text x="56" y="75" font-size="15.5" font-weight="700" fill="#1E1250" font-family="sans-serif">Aggiungi alla schermata Home</text></svg>`;
+/* dentro Instagram, Facebook, TikTok...: menu in alto a destra */
+const DIS_MENU_APP=(br,ico)=>D_BASE+`<rect x="12" y="10" width="296" height="38" rx="10" fill="#E6E0F5"/><path d="M26 22l12 12M38 22L26 34" ${D_GRIGI}/>${D_ANELLO(282,29)}${ico==="v"?`<g fill="#1E1250"><circle cx="282" cy="21" r="2.6"/><circle cx="282" cy="29" r="2.6"/><circle cx="282" cy="37" r="2.6"/></g>`:D_PUNTI(282,29)}<rect x="96" y="54" width="212" height="34" rx="10" fill="#FFF3CF" stroke="#E0A800" stroke-width="2"/><text x="110" y="76" font-size="15.5" font-weight="700" fill="#1E1250" font-family="sans-serif">Apri in ${br}</text></svg>`;
+/* Android Chrome: tre puntini in alto a destra, poi Installa app */
+const DIS_ANDR=D_BASE+`<text x="16" y="84" font-size="15" fill="#5A5478" font-family="sans-serif">In alto a destra</text><rect x="12" y="12" width="296" height="42" rx="21" fill="#E6E0F5"/><rect x="28" y="21" width="200" height="24" rx="12" fill="#FFFFFF"/><text x="44" y="38" font-size="13" fill="#8C86A6" font-family="sans-serif">orsavelieri.it</text>${D_ANELLO(280,33)}<g fill="#1E1250"><circle cx="280" cy="25" r="2.6"/><circle cx="280" cy="33" r="2.6"/><circle cx="280" cy="41" r="2.6"/></g></svg>`;
+const DIS_HOME_A=D_BASE+`<rect x="12" y="10" width="296" height="34" rx="10" fill="#EFEAFB"/><text x="24" y="32" font-size="14" fill="#8C86A6" font-family="sans-serif">Nuova scheda</text><rect x="12" y="50" width="296" height="38" rx="10" fill="#FFF3CF" stroke="#E0A800" stroke-width="2"/><text x="24" y="75" font-size="15.5" font-weight="700" fill="#1E1250" font-family="sans-serif">Installa app</text></svg>`;
+let guidaTipo="";
+function chiudiGuida(fatto){const g=$("#guidaInst");
+  if(!g.hidden&&guidaTipo){if(fatto===true){S.instFatto=1;stat("inst_fatto",{tipo:guidaTipo})}else{S.instPiu=Date.now();stat("inst_tardi",{tipo:guidaTipo})}salva()}
+  guidaTipo="";g.hidden=true;g.innerHTML="";g.className="gi";const f=$("#giFreccia");if(f)f.remove();document.removeEventListener("keydown",escGuida)}
 function escGuida(e){if(e.key==="Escape")chiudiGuida()}
 async function apriGuida(){
   const tipo=tipoInst(),g=$("#guidaInst");if(!tipo||giaInstallata())return;
-  if(tipo==="android"&&invitoInst){const ev=invitoInst;invitoInst=null;
-    try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==="accepted"){$("#instBar").innerHTML="";$("#rHome").innerHTML="";return}}catch(e){}
-    barraInst();return}
+  const f0=$("#giFreccia");if(f0)f0.remove();
   const qui=location.host+location.pathname,url="https://"+qui+"?installa";
+  const tardi=`<button class="no" id="giNo" type="button">Più tardi</button>`;
+  const fatto=`<div class="gi-due"><button class="btn nero" id="giOk" type="button">Fatto</button><button class="btn chiaro" id="giNo" type="button">Più tardi</button></div>`;
   let c="",fr="";
-  if(tipo==="ios"){fr="giu";const i26=/Version\/(2[6-9]|[3-9]\d)/.test(navigator.userAgent);if(!i26)fr="giu centro";
-    c=`<h2 id="giTit">Mettilo sul telefono</h2><p class="sub2">Due tocchi in Safari. Poi lo ritrovi tra le app, con i tuoi punti.</p>
-    <div class="passo"><span class="n">1</span><span class="t">${i26?`Tocca <b>···</b><span class="sr"> (i tre puntini)</span> in basso a destra, poi <span style="white-space:nowrap"><b>Condividi</b> <span class="ico">${ICO_CONDIVIDI}</span></span>`:`Tocca <span style="white-space:nowrap"><b>Condividi</b> <span class="ico">${ICO_CONDIVIDI}</span></span> in basso, al centro`}</span>${i26?MINI_PUNTI:MINI_COND}</div>
-    <div class="passo"><span class="n">2</span><span class="t">Scorri in giù e tocca <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b></span>${MINI_HOME}</div>
-    <button class="btn nero" id="giOk" type="button">Ho capito</button>`}
-  else if(tipo==="ios-altro"){
-    c=`<h2 id="giTit">Prima aprilo in Safari</h2><p class="sub2">Dentro questa app non si può mettere sul telefono. Un tocco e ti portiamo in Safari, dove ti mostriamo i 2 passi.</p>
-    <button class="btn nero" id="giApri" type="button">Apri in Safari</button>
-    <button class="btn chiaro" id="giCopia" type="button">Copia il link</button>
-    <p class="piccolo">Se non si apre: tocca <b>···</b> in alto a destra e poi <b>Apri nel browser</b>.</p>`}
-  else if(tipo==="android-altro"){
-    c=`<h2 id="giTit">Prima aprilo in Chrome</h2><p class="sub2">Dentro questa app non si può mettere sul telefono. Un tocco e ti portiamo in Chrome.</p>
-    <button class="btn nero" id="giApri" type="button">Apri in Chrome</button>
-    <button class="btn chiaro" id="giCopia" type="button">Copia il link</button>
-    <p class="piccolo">Se non si apre: tocca <b>⋮</b> in alto a destra e poi <b>Apri nel browser</b>.</p>`}
+  if(tipo==="ios"){const pad=ipad(),n26=!pad&&ios26();fr=pad?"su":n26?"giu":"giu centro";
+    const p1=pad?`Tocca <b>Condividi</b> <span class="ico">${ICO_CONDIVIDI}</span> in alto a destra`
+      :n26?`Tocca i <b>tre puntini ···</b> in basso a destra`
+      :`Tocca <b>Condividi</b> <span class="ico">${ICO_CONDIVIDI}</span> in basso, al centro`;
+    c=`<h2 id="giTit">Metti Sfidora sul telefono: ${n26?3:2} tocchi</h2>
+    <p class="sub2">Poi la trovi tra le tue app. Segui la freccia gialla ${pad?"in alto":"in basso"}.</p>
+    <div class="passo"><span class="n">1</span><div class="t">${p1}</div></div>${pad?DIS_COND_ALTO:n26?DIS_PUNTI:DIS_COND}
+    ${n26?`<div class="passo"><span class="n">2</span><div class="t">Tocca <b>Condividi</b> <span class="ico">${ICO_CONDIVIDI}</span></div></div>${DIS_PUNTI2}`:""}
+    <div class="passo"><span class="n">${n26?3:2}</span><div class="t">Scorri un po’ in giù e tocca <b>Aggiungi alla schermata Home</b>. Poi tocca <b>Aggiungi</b>.</div></div>${DIS_HOME}
+    ${fatto}`}
+  else if(tipo==="ios-altro"||tipo==="android-altro"){const br=tipo==="ios-altro"?"Safari":"Chrome";fr="su";
+    c=`<h2 id="giTit">Prima apri Sfidora in ${br}</h2>
+    <p class="sub2">Da qui non si può. Segui la freccia gialla in alto.</p>
+    <div class="passo"><span class="n">1</span><div class="t">Tocca <b>${tipo==="ios-altro"?"···":"⋮"}</b> in alto a destra</div></div>
+    <div class="passo"><span class="n">2</span><div class="t">Tocca <b>Apri in ${br}</b> oppure <b>Apri nel browser</b></div></div>${DIS_MENU_APP(br,tipo==="ios-altro"?"o":"v")}
+    <div class="gi-due"><button class="btn nero" id="giApri" type="button">Apri in ${br}</button><button class="btn chiaro" id="giNo" type="button">Più tardi</button></div>`}
+  else if(invitoInst){
+    c=`<h2 id="giTit">Metti Sfidora sul telefono: 1 tocco</h2>
+    <p class="sub2">Poi la trovi tra le tue app, come tutte le altre.</p>
+    <button class="btn nero" id="giInst" type="button">📲 Installa l’app</button>${tardi}`}
   else{fr="su";
-    c=`<h2 id="giTit">Mettilo sul telefono</h2><p class="sub2">Due tocchi in Chrome. Poi lo ritrovi tra le app, con i tuoi punti.</p>
-    <div class="passo"><span class="n">1</span><span class="t">Tocca <b>⋮</b><span class="sr"> (i tre puntini)</span> in alto a destra</span>${MINI_ANDR}</div>
-    <div class="passo"><span class="n">2</span><span class="t">Tocca <b>Installa app</b>. Se vedi <b>Aggiungi a schermata Home</b>, scegli <b>Installa</b></span>${MINI_HOME}</div>
-    <button class="btn nero" id="giOk" type="button">Ho capito</button>`}
-  g.innerHTML=`<div class="foglio">${c}<button class="no" id="giNo" type="button">Chiudi</button></div>`;
+    c=`<h2 id="giTit">Metti Sfidora sul telefono: 2 tocchi</h2>
+    <p class="sub2">Poi la trovi tra le tue app. Segui la freccia gialla in alto.</p>
+    <div class="passo"><span class="n">1</span><div class="t">Tocca <b>⋮</b> in alto a destra</div></div>${DIS_ANDR}
+    <div class="passo"><span class="n">2</span><div class="t">Tocca <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b></div></div>${DIS_HOME_A}
+    ${fatto}`}
+  guidaTipo=tipo;
+  g.innerHTML=`<div class="foglio grande">${c}</div>`;
   g.className="gi"+(fr==="su"?" alto":"");g.hidden=false;
   if(fr){const f=document.createElement("div");f.id="giFreccia";f.className="gi-freccia "+fr;f.innerHTML=FRECCIA;document.body.appendChild(f)}
-  g.onclick=e=>{if(e.target===g)chiudiGuida()};document.addEventListener("keydown",escGuida);
-  $("#giNo").onclick=chiudiGuida;const ok=$("#giOk");if(ok){ok.onclick=chiudiGuida;ok.focus()}else $("#giApri").focus();
+  g.onclick=e=>{if(e.target===g)chiudiGuida()};document.removeEventListener("keydown",escGuida);document.addEventListener("keydown",escGuida);
+  $("#giNo").onclick=()=>chiudiGuida();
+  const ok=$("#giOk");if(ok)ok.onclick=()=>chiudiGuida(true);
+  const bi=$("#giInst");if(bi)bi.onclick=async()=>{const ev=invitoInst;if(!ev)return;invitoInst=null;
+    try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==="accepted"){chiudiGuida(true);$("#instBar").innerHTML="";return}}catch(e){}
+    chiudiGuida()};
   const ap=$("#giApri");if(ap)ap.onclick=()=>{stat("inst_apri",{tipo});
     location.href=tipo==="ios-altro"?"x-safari-"+url:"intent://"+qui+"?installa#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end"};
-  const cp=$("#giCopia");if(cp)cp.onclick=async()=>{toast(await copia(url)?(tipo==="ios-altro"?"Link copiato. Ora incollalo in Safari.":"Link copiato. Ora incollalo in Chrome."):"Copia il link dalla barra in alto.")};
+  (ok||bi||ap).focus({preventScroll:true});g.querySelector(".foglio").scrollTop=0;
 }
-window.addEventListener("beforeinstallprompt",()=>setTimeout(barraInst,0));
-window.addEventListener("appinstalled",()=>{const b=$("#instBar");if(b)b.innerHTML="";chiudiGuida()});
+function liberoPerGuida(){const gi=$("#guidaInst");return !document.querySelector("#gioco.on")&&!$("#velo").classList.contains("on")&&gi.hidden&&!$("#avvNome").classList.contains("on")}
+function guidaDovuta(quando){
+  if(!tipoInst()||giaInstallata()||S.instFatto||new URLSearchParams(location.search).has("installa"))return false;
+  if(quando==="partita"&&!S.instDopoPartita)return true;
+  if(quando==="apertura"&&!S.guidaAuto)return true;
+  return !!S.instPiu&&Date.now()-S.instPiu>=DUE_GIORNI;
+}
+function guidaAuto(quando,n=0){
+  if(!guidaDovuta(quando))return;
+  if(!liberoPerGuida()){if(n<20)setTimeout(()=>guidaAuto(quando,n+1),1500);return}
+  if(quando==="apertura")S.guidaAuto=1;else S.instDopoPartita=1;salva();
+  stat("inst_auto",{tipo:tipoInst(),quando});apriGuida();
+}
+/* aperta dall'icona: "Bentornato" una volta, poi il riquadro non torna mai più */
+function bentornatoApp(n=0){
+  if(!giaInstallata()||S.instBenv)return;
+  if(!liberoPerGuida()){if(n<20)setTimeout(()=>bentornatoApp(n+1),1500);return}
+  S.instBenv=1;S.instFatto=1;salva();const g=$("#guidaInst");
+  g.innerHTML=`<div class="foglio grande"><h2 id="giTit">Bentornato! 🎉</h2><p class="sub2">Ora Sfidora è tra le tue app. La trovi sempre lì, con un tocco.</p><button class="btn nero" id="giOk" type="button">Gioca</button></div>`;
+  g.className="gi";g.hidden=false;$("#giOk").onclick=()=>chiudiGuida(true);$("#giOk").focus();
+}
+window.addEventListener("beforeinstallprompt",()=>setTimeout(()=>{barraInst();const g=$("#guidaInst");if(!g.hidden&&guidaTipo==="android")apriGuida()},0));
+window.addEventListener("appinstalled",()=>{S.instFatto=1;salva();const b=$("#instBar");if(b)b.innerHTML="";guidaTipo="";chiudiGuida()});
 barraInst();
-/* guida automatica una sola volta: iPhone (Safari o app interne) e Android dentro un'app; si chiude con Chiudi */
-(()=>{const t=tipoInst();if(S.guidaAuto||giaInstallata()||new URLSearchParams(location.search).has("installa"))return;
-  if(t==="ios"||t==="ios-altro"||t==="android-altro")setTimeout(()=>{if(S.guidaAuto||giaInstallata()||document.querySelector("#gioco.on")||document.querySelector("#velo.on")||!$("#guidaInst").hidden)return;
-    S.guidaAuto=1;salva();stat("inst_auto",{tipo:t});apriGuida()},1800)})();
+setTimeout(()=>{if(giaInstallata())bentornatoApp();else guidaAuto("apertura")},1800);
+/* service worker minimo, solo rete e niente cache: serve ad Android per offrire "Installa" */
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});
 if(new URLSearchParams(location.search).has("installa")){
   try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
   setTimeout(()=>{if(!giaInstallata()){stat("inst_link",{tipo:tipoInst()});apriGuida()}},600)}
@@ -2434,7 +2492,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v3f";
+const VERSIONE="2026-12-19-v3g";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
