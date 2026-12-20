@@ -10,10 +10,11 @@ h1{font-size:24px;text-align:center;letter-spacing:2px}h1 small{display:block;fo
 .pill b{display:block;font-size:20px}
 .pill.oro b{color:#ffd34d}
 .vai{animation:vai 1.6s ease-in-out infinite}@keyframes vai{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #ffd34d88}50%{transform:scale(1.03);box-shadow:0 0 0 10px #ffd34d00}}
-.mini{display:flex;align-items:center;gap:12px;width:100%;background:#ffffff10;border:1.5px solid #ffffff40;border-radius:14px;color:#fff;font-size:15px;font-weight:800;padding:11px 14px;margin:8px 0;text-decoration:none;cursor:pointer;text-align:left}.mini .ic{font-size:28px}.mini small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:2px}.altro{font-size:12px;letter-spacing:3px;opacity:.6;text-align:center;margin:18px 0 2px}
+.mini{display:flex;align-items:center;gap:12px;width:100%;background:#ffffff10;border:1.5px solid #ffffff40;border-radius:14px;color:#fff;font-size:15px;font-weight:800;padding:11px 14px;margin:8px 0;text-decoration:none;cursor:pointer;text-align:left}.mini .ic{font-size:28px}.mini small{display:block;font-size:14px;font-weight:600;opacity:.8;margin-top:2px}.altro{font-size:12px;letter-spacing:3px;opacity:.6;text-align:center;margin:18px 0 2px}
 .comp{position:relative}.comp img{animation:respira 3.2s ease-in-out infinite}@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.045) translateY(-2px)}}
 .scuoti{animation:scuoti .5s!important}@keyframes scuoti{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 .vola{position:absolute;left:38px;top:10px;font-size:26px;pointer-events:none;z-index:5;animation:vola 1.3s ease-out forwards}@keyframes vola{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1;transform:translate(0,-14px) scale(1.2)}100%{transform:translate(var(--dx,10px),-70px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.vai,.comp img,.vola{animation:none!important}.vola,.conf{display:none!important}}
 .btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:800;margin:9px 0;cursor:pointer;background:#ffd34d;color:#13243f}
 .btn.sec{background:#ffffff1c;color:#fff;font-weight:700}
 .btn.alt{background:linear-gradient(90deg,#ffd34d,#ffb703);}
@@ -64,7 +65,7 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 .hop{animation:hop .6s}@keyframes hop{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(3deg)}}
 .why{font-size:13px;opacity:.85;margin:8px 2px;line-height:1.45}
 .prog{font-size:12px;opacity:.7;text-align:center;letter-spacing:1px}
-#indietro{position:fixed;top:10px;left:10px;z-index:8;background:#ffffff26;border:0;border-radius:20px;color:#fff;font-size:15px;font-weight:800;padding:7px 13px;cursor:pointer}
+#indietro{position:fixed;top:10px;left:10px;z-index:8;background:#ffffff33;border:0;border-radius:22px;color:#fff;font-size:18px;font-weight:800;padding:13px 18px;min-height:48px;cursor:pointer}
 #audio{position:fixed;top:10px;right:10px;z-index:8;background:#ffffff1c;border:0;border-radius:20px;color:#fff;font-size:18px;padding:6px 10px;cursor:pointer}
 .shell{font-size:140px;margin:60px auto 10px;width:220px;height:220px;line-height:220px;border-radius:50%;animation:shake .35s infinite}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -84,7 +85,7 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 .zoom{animation:zoom .7s cubic-bezier(.2,1.6,.4,1)}@keyframes zoom{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 .jr .fig{position:relative}.jr .fig{background:radial-gradient(#fff8e6,#ffe3ef)!important}.jr .fig img{transform:scale(.72) translateY(10%);transform-origin:center bottom}.jr .comp img{transform:scale(.85)}.jr .fig::after{content:"🍼 CUCCIOLO";position:absolute;left:6px;top:6px;background:#ffd34d;color:#1b2a4a;font:900 10px/1 sans-serif;letter-spacing:1px;padding:4px 6px;border-radius:8px}.jr body{background:linear-gradient(#2a6f8f,#173a5c)}
 </style></head><body><button id="audio" aria-label="Musica e suoni">🔊</button><button id="indietro" class="hide" onclick="indietro()">← Porto</button><div id="app">
-<h1>SFIDORA<small id="sott">IL PORTO DEGLI ZODINI · 1ª ondata</small></h1>
+<h1>SFIDORA<small id="sott">IL PORTO DEGLI ZODINI</small></h1>
 
 <div id="home" class="hide">
  <div id="homeComp"></div>
@@ -145,7 +146,7 @@ function potere(d,l){return {Coraggio:`perdona ${l>=4?2:1} errore${l>=4?"i":""} 
  Amicizia:`se perdi, la conchiglia prende lo stesso +1`,"Tutte le doti":"tutti i poteri insieme"}[d]}
 function settimana(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 /* bonus dal quiz di Sfidora */
-{const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null");if(!JR&&bz&&bz.tr>0){S.co=Math.min(CAP(),S.co+bz.tr);bz.tr=0;localStorage.setItem("zodini_bonus",JSON.stringify(bz));localStorage.setItem(KEY,JSON.stringify(S));S.bonusMsg=1}}
+function prendiBonus(){const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null");if(!JR&&bz&&bz.tr>0&&Object.keys(S.col).length>0){S.co=Math.min(CAP(),S.co+bz.tr);bz.tr=0;localStorage.setItem("zodini_bonus",JSON.stringify(bz));localStorage.setItem(KEY,JSON.stringify(S));S.bonusMsg=bz.ult||1}}prendiBonus();
 /* serie di giorni */
 function serie(){const t=today();if(!S.ser)S.ser={d:"",n:0};if(S.ser.d===t)return;const ieri=new Date();ieri.setDate(ieri.getDate()-1);const y=ieri.getFullYear()+"-"+(ieri.getMonth()+1)+"-"+ieri.getDate();
  S.ser.n=S.ser.d===y?S.ser.n+1:1;S.ser.d=t;if(S.ser.n%7===0){S.co=Math.min(CAP(),S.co+3);S.serMsg=1}}
@@ -171,19 +172,21 @@ function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if
  const T=oggiT(),M=mostro();
  const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");boll.style.display="none";if(!domenica())boss.style.display="none";{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?'<span class="ic">🧑</span><span>Torna alla modalità grandi<small>Domande normali e gli Zodini dei grandi.</small></span>':'<span class="ic">🧒</span><span>Modalità ragazzi<small>Per i bambini: domande più facili, si vincono gli Zodini Junior.</small></span>';if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
  homeComp.innerHTML=compBox(F===0?(JR?"Benvenuto! Qui c'è il tuo primo Zodino Junior, il cucciolo di uno Zodino: è un regalo per te.":"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te."):F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":(saluto()+" "+["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]));
- btnG.classList.add("vai");if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:13px;font-weight:600">Tocca qui</span>`}else if(S.co>=cap&&S.pn<3){btnG.innerHTML=`🐚 APRI LA CONCHIGLIA!<br><span style="font-size:13px;font-weight:600">È piena: dentro c'è uno Zodino</span>`}else if(mareaOggi().n>=MAREA){btnG.innerHTML=`▶ GIOCA PER ALLENARTI<br><span style="font-size:13px;font-weight:600">Oggi hai già preso tutti i punti: domani si riparte</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
+ btnG.classList.add("vai");if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:16px;font-weight:700">Tocca qui</span>`}else if(S.co>=cap&&S.pn<3){btnG.innerHTML=`🐚 APRI LA CONCHIGLIA!<br><span style="font-size:16px;font-weight:700">È piena: dentro c'è uno Zodino</span>`}else if(mareaOggi().n>=MAREA){btnG.innerHTML=`▶ GIOCA PER ALLENARTI<br><span style="font-size:16px;font-weight:700">Oggi hai già preso tutti i punti: domani si riparte</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:16px;font-weight:700">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
  const piena=S.co>=cap,fin=S.pn>=3;
  conch.innerHTML=`<b>🐚 La tua conchiglia</b><div class="bar" style="height:14px"><div style="width:${100*S.co/cap}%"></div></div>
- ${piena?(fin?`Piena! Hai già aperto 3 conchiglie questa settimana: questa si apre lunedì.`:`<b>È piena!</b> Tocca il tasto giallo qui sopra per aprirla.`):(mareaOggi().n>=MAREA?`Per oggi la conchiglia è sazia 🌙 Torna domani!`:`Ancora <b>${cap-S.co}</b> ${cap-S.co>1?"punti":"punto"} per aprirla`)}
+ ${piena?(fin?`Piena! Hai già aperto 3 conchiglie questa settimana: questa si apre lunedì.`:`<b>È piena!</b> Tocca il tasto giallo qui sopra per aprirla.`):(mareaOggi().n>=MAREA?`Oggi hai preso tutti i punti: domani se ne prendono altri. Puoi giocare per allenarti!`:`Ancora <b>${cap-S.co}</b> ${cap-S.co>1?"punti":"punto"} per aprirla`)}
  <div style="margin-top:6px;opacity:.85">Questa settimana: <span class="wk">${"🐚".repeat(S.pn)}${"⚪".repeat(3-S.pn)}</span>${S.ser&&S.ser.n>1?` · 🔥 ${S.ser.n} giorni di fila`:""}</div>`;
  const st=S.bossW===settN()?"vinto":S.bossD===today()?"oggi":"pronto";
- if(JR){boss.innerHTML="";boss.style.display="none"}else boss.innerHTML=domenica()?`<button class="btn sec" style="border:2px solid #ffd34d88" ${st!=="pronto"?"disabled":""} onclick="bossStart()">${M.e} SFIDA DELLA DOMENICA: ${M.n}<br><span style="font-size:13px;font-weight:600">${st==="vinto"?"Battuto! Ce n'è uno nuovo domenica prossima":st==="oggi"?"Riprova domenica prossima":"Un mostro che arriva solo la domenica: domande più difficili, ogni risposta giusta è un colpo. Se lo batti, la conchiglia prende +3"}</span></button>`
+ if(JR){boss.innerHTML="";boss.style.display="none"}else boss.innerHTML=domenica()?`<button class="btn sec" style="border:2px solid #ffd34d88" ${st!=="pronto"?"disabled":""} onclick="bossStart()">${M.e} SFIDA DELLA DOMENICA: ${M.n}<br><span style="font-size:16px;font-weight:700">${st==="vinto"?"Battuto! Ce n'è uno nuovo domenica prossima":st==="oggi"?"Riprova domenica prossima":"Un mostro che arriva solo la domenica: domande più difficili, ogni risposta giusta è un colpo. Se lo batti, la conchiglia prende +3"}</span></button>`
   :`<div class="card0" style="text-align:center;font-size:13px">${M.e} Domenica arriva la sfida speciale: <b>${M.n}</b>. Se lo batti, la conchiglia prende +3</div>`;
  audioIcona()}
-function cambiaModo(){const va=!JR;if(va&&!confirm("La modalità ragazzi è fatta apposta per i più piccoli: le domande sono più semplici e con 2 risposte giuste su 4 si vince.\n\nIn premio si trovano gli Zodini Junior, i cuccioli degli Zodini, con una conchiglia e un album tutti loro. Gli Zodini dei grandi si vincono solo nella modalità normale.\n\nPassi alla modalità ragazzi?"))return;localStorage.setItem("zod_modo",va?"ragazzi":"grandi");zst("z_modo",{jr:va?1:0});location.reload()}
+function chiedi(tit,txt,si,no,fai,nofai){const v=document.createElement("div");v.style.cssText="position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px";v.innerHTML=`<div style="background:#13243f;border:2px solid #ffd34d;border-radius:22px;padding:22px;max-width:420px;width:100%;text-align:center"><h2 style="margin:0 0 10px;font-size:24px">${tit}</h2><div style="font-size:18px;line-height:1.45;margin-bottom:14px">${txt}</div><button class="btn" style="font-size:20px;padding:18px">${si}</button><button class="btn sec" style="font-size:18px">${no}</button></div>`;const b=v.querySelectorAll("button");b[0].onclick=()=>{v.remove();fai()};b[1].onclick=()=>{v.remove();if(nofai)nofai()};document.body.appendChild(v)}
+function cambiaModo(){const va=!JR;if(va)chiedi("🧒 Modalità ragazzi","Domande <b>più facili</b>.<br>Bastano <b>2 risposte giuste su 4</b>.<br>Si vincono gli <b>Zodini Junior</b>, i cuccioli.","Sì, gioco da ragazzo","No, resto qui",()=>vaiModo(va));else vaiModo(va)}
+function vaiModo(va){localStorage.setItem("zod_modo",va?"ragazzi":"grandi");zst("z_modo",{jr:va?1:0});location.reload()}
 function fase(){return !Object.keys(S.col).length?0:!(S.giochi>0)?1:2}
 function tastoG(){if(fase()===0||(S.co>=CAP()&&S.pn<3))apri();else gioca()}
-function indietro(){if(["quiz","game"].includes(VISTA)&&!confirm("Esci dalla partita? Questa partita non conta."))return;evento_el.classList.add("hide");show("home")}
+function indietro(){const via=()=>{evento_el.classList.add("hide");show("home")};if(["quiz","game"].includes(VISTA))chiedi("Vuoi uscire?","Se esci adesso, questa partita non conta.","Continua a giocare","Esci e torna al porto",()=>{},via);else via()}
 let VISTA="home";
 function show(id){VISTA=id;try{zModo(["quiz","game"].includes(id)?"partita":id==="apri"?"apri":"porto")}catch(e){}document.getElementById("indietro").classList.toggle("hide",id==="home"||id==="apri");["home","quiz","game","apri","rev","albumv"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));if(id==="albumv")album();upd();scrollTo(0,0)}
 /* ---------- LA SFIDA: le domande di Sfidora ---------- */
@@ -244,7 +247,7 @@ function esito(){S.giochi=(S.giochi||0)+1;zst("z_partita",{tipo:Q.coppie!==undef
  const m=mareaOggi();const pm=Math.min(p,MAREA-m.n);m.n+=pm;const dato=riempi(pm);const marea=p>pm;save();const vinto=e<=(JR?2:1);const cp=compagno();
  rev.innerHTML=`${compBox(vinto?"Ce l'abbiamo fatta insieme!":(p?"Il mio potere Amicizia ti regala lo stesso +1!":"La prossima la vinciamo noi!"),vinto)}<h2 style="margin-top:14px">${msg}</h2>
  ${perd?`<div style="opacity:.85;margin:6px">⭐ Il Coraggio del tuo Zodino ha perdonato ${perd} errore</div>`:""}
- ${marea?`<div class="card0">🌙 La marea di oggi è finita: la conchiglia prende al massimo ${MAREA} punti al giorno dalle sfide. Torna domani!</div>`:""}
+ ${marea?`<div class="card0">🌙 Oggi hai preso tutti i punti (al massimo ${MAREA} al giorno). Puoi continuare a giocare per allenarti: domani si riparte!</div>`:""}
  <div style="font-size:26px;margin:8px">${dato?"🐚 +"+dato:""}</div>${barra(S.co>=CAP()?(S.pn<3?"<b>È piena!</b>":"Piena: si apre lunedì (massimo 3 a settimana)"):`Ancora ${CAP()-S.co} per aprirla`)}
  ${dopoBottoni()}<button class="btn sec" onclick="show('home')">Porto</button>`;show("rev");if(vinto&&cp)setTimeout(()=>verso(cp[0],cp[1]),350)}
 function bossFine(){zst("z_mostro",{vinto:Q.hp<=0?1:0});const M=mostro(),vinto=Q.hp<=0,w=settN();S.bossD=today();let dato=0;
@@ -252,7 +255,7 @@ function bossFine(){zst("z_mostro",{vinto:Q.hp<=0?1:0});const M=mostro(),vinto=Q
  rev.innerHTML=`${compBox(vinto?"L'abbiamo battuto tutti insieme!":"Era troppo forte… domenica prossima ci riproviamo!",vinto)}<div style="font-size:64px;margin-top:10px">${vinto?"🏆":M.e}</div>
  <h2>${vinto?M.n+" è sconfitto!":M.n+" ha vinto stavolta"}</h2><div style="font-size:26px;margin:8px">${dato?"🐚 +"+dato:""}</div>${barra()}${dopoBottoni()}<button class="btn sec" onclick="show('home')">Porto</button>`;show("rev");if(vinto&&cp)setTimeout(()=>verso(cp[0],cp[1]),350)}
 /* ---------- LA CONCHIGLIA SI APRE ---------- */
-function apri(){if(S.co<CAP()||S.pn>=3)return;S.co=0;S.pn++;S.pityN=(S.pityN||0)+1;const r=Math.random(),f=.12+.01*P("Fortuna");
+function apri(){if(S.co<CAP()||S.pn>=3)return;S.co=0;setTimeout(()=>{prendiBonus();if(S.bonusMsg){avvisoBonus();upd()}},50);S.pn++;S.pityN=(S.pityN||0)+1;const r=Math.random(),f=.12+.01*P("Fortuna");
  let k=ONDATA===1?(r<f?1:0):ONDATA===2?(r<.02?2:r<f?1:0):(r<.002?3:r<.02?2:r<f?1:0);if(S.pityN>=15&&k<1)k=1;if(JR)k=0;if(k>=1)S.pityN=0;
  let s=Math.floor(Math.random()*OFI);if(S.primo){k=0;S.primo=false}
  const key=s+"_"+k,nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(!S.cuore)S.cuore=key;
@@ -429,5 +432,5 @@ if(ZST){const sc=document.createElement("script");sc.defer=true;sc.src="https://
 function zst(e,d){if(!ZST)return;const f=()=>{try{umami.track(e,Object.assign({zod:Object.keys(S.col).length},d||{}))}catch(x){}};if(window.umami&&umami.track)f();else setTimeout(()=>{if(window.umami&&umami.track)f()},4000)}
 if(JR){sott.textContent="ZODINI JUNIOR · modalità ragazzi";prob.innerHTML="<b>Modalità ragazzi</b><br>Domande facili, con 2 giuste su 4 si vince. Qui si trovano gli <b>Zodini Junior</b>, i cuccioli degli Zodini: hanno un album e una conchiglia tutti loro. Gli Zodini dei grandi si trovano solo nella modalità normale."}
 serie();save();show("home");zst("z_entra",{ser:S.ser?S.ser.n:0});
-if(S.bonusMsg||S.serMsg){const t=document.createElement("div");t.className="card0";t.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:9;text-align:center;background:#13243f";t.textContent=S.serMsg?"🔥 7 giorni di fila: +3 alla conchiglia!":"Le tue vittorie nel quiz di Sfidora hanno riempito la conchiglia!";document.body.appendChild(t);setTimeout(()=>t.remove(),3500);delete S.bonusMsg;delete S.serMsg;save()}
+function avvisoBonus(){if(S.bonusMsg||S.serMsg){const t=document.createElement("div");t.className="card0";t.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:9;text-align:center;background:#13243f";t.textContent=S.serMsg?"🔥 7 giorni di fila: +3 alla conchiglia!":"🐚 Il punto che hai vinto nel quiz è entrato nella tua conchiglia!";document.body.appendChild(t);setTimeout(()=>t.remove(),3500);delete S.bonusMsg;delete S.serMsg;save()}}avvisoBonus();
 </script></body></html>
