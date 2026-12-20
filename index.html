@@ -1056,7 +1056,8 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
   </div>
   <div id="rPromo"></div>
   <div id="rVs"></div>
-  <div style="margin-top:16px"><button class="btn nero" id="btnShare">Sfida un amico su WhatsApp</button></div>
+  <a class="btn" id="btnPorto" href="/caccia/" style="display:block;margin-top:16px;background:#ffd34d;color:#13243f;font-size:20px;font-weight:800;text-align:center;text-decoration:none;padding:18px;border-radius:16px">🐚 Vai al porto degli Zodini</a>
+  <div style="margin-top:12px"><button class="btn nero" id="btnShare">Sfida un amico su WhatsApp</button></div>
   <p class="nota" id="rAgainNota" style="display:none"></p>
   <button class="btn chiaro" id="btnAgain" style="margin-top:10px">Gioca ancora</button>
   <div style="text-align:center;margin-top:12px"><button class="altre" id="btnCambia" type="button">Cambia materia o livello</button></div>
@@ -2095,7 +2096,10 @@ function disegnaNick(modifica){
 
 /* AVVISO NOME NUOVO (19/12): una volta sola, solo a chi aveva già giocato prima; flag S.avvisoNome solo su questo telefono.
    Mai durante una partita, mai sopra un'altra finestra o la guida di installazione. */
+function tastoPorto(){try{const c=JSON.parse(localStorage.getItem("caccia5")||"null");const b=$("#btnPorto");if(b)b.innerHTML=(c&&c.col&&Object.keys(c.col).length)?"🐚 Vai al porto: il tuo punto è nella conchiglia":"🎁 Apri il tuo regalo nel porto degli Zodini"}catch(e){}}
+setInterval(tastoPorto,1500);tastoPorto();
 function provaAvviso(){
+  return;/* 20/12: tolto, confondeva chi entra per la prima volta */
   if(S.avvisoNome)return;
   const gia=(S.games||0)>0||(S.pts||0)>0||Object.keys(S.daily||{}).length>0||(S.amici||[]).length>0;if(!gia)return;
   const gi=$("#guidaInst");if(document.querySelector("#gioco.on")||$("#velo").classList.contains("on")||(gi&&!gi.hidden)||$("#avvNome").classList.contains("on"))return;
@@ -2536,7 +2540,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-20-v5.3";
+const VERSIONE="2026-12-20-v5.4";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
