@@ -97,6 +97,7 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
  <button class="btn sec" id="btnAlb" onclick="show('albumv')">📖 Album degli Zodini</button>
  <div class="altro">ALTRE COSE</div>
  <a class="mini" id="btnInst" href="/?installa" style="display:none"><span class="ic">📲</span><span>Installa Sfidora sul telefono<small>Così la apri dall'icona, come un'app. Ti guidiamo noi.</small></span></a>
+ <div id="capBox"></div>
  <button class="mini" id="btnModo" onclick="cambiaModo()"></button>
  <div class="card0" id="boll"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
 </div>
@@ -129,7 +130,12 @@ const LUCE=["una luce bianca","una luce azzurra?!","una luce VIOLA?!","una luce 
 const DOTE_EMO={Coraggio:"⭐",Amore:"❤️",Amicizia:"🤝",Ricchezza:"✨",Benessere:"☀️",Fortuna:"🍀","Tutte le doti":"👑"};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const OFI=COL.length-1;const ONDATA=1;
-const JR=localStorage.getItem("zod_modo")==="ragazzi";const KEY=JR?"caccia5j":"caccia5";const GIUSTE=JR?2:3;
+/* 20/12 CAPITANO (Massimo = admin): il link #capitano=<chiave privata> si apre UNA volta sul suo telefono; la chiave resta solo lì.
+   Nel gioco c'è solo la chiave PUBBLICA: nessuno può creare regali falsi. */
+(function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
+const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
+const CAP_HA=!!localStorage.getItem("zod_cap");
+const JR=localStorage.getItem("zod_modo")==="ragazzi";const CAP_ON=CAP_HA&&!JR&&localStorage.getItem("zod_capvista")!=="mio";const KEY=JR?"caccia5j":(CAP_ON?"caccia5cap":"caccia5");const GIUSTE=JR?2:3;
 if(JR){document.documentElement.classList.add("jr");COL.forEach(c=>{c.nome=c.nome.replace(/ (Sole|Luna)$/," Junior $1")})}
 let S=JSON.parse(localStorage.getItem(KEY)||"null")||{col:{},pd:"",pn:0,pityN:0,giochi:0,primo:true};
 /* 20/12 CRESCITA DEI JUNIOR (idea di Massimo): in 3 anni il cucciolo diventa grande, 7 tappe ogni 6 mesi, la grandezza cresce ogni giorno.
@@ -158,7 +164,7 @@ function potere(d,l){return {Coraggio:`perdona ${l>=4?2:1} errore${l>=4?"i":""} 
  Amicizia:`se perdi, la conchiglia prende lo stesso +1`,"Tutte le doti":"tutti i poteri insieme"}[d]}
 function settimana(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 /* bonus dal quiz di Sfidora */
-function prendiBonus(){const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null");if(!JR&&bz&&bz.tr>0&&Object.keys(S.col).length>0){S.co=Math.min(CAP(),S.co+bz.tr);bz.tr=0;localStorage.setItem("zodini_bonus",JSON.stringify(bz));localStorage.setItem(KEY,JSON.stringify(S));S.bonusMsg=bz.ult||1}}prendiBonus();
+function prendiBonus(){const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null");if(!JR&&!CAP_ON&&bz&&bz.tr>0&&Object.keys(S.col).length>0){S.co=Math.min(CAP(),S.co+bz.tr);bz.tr=0;localStorage.setItem("zodini_bonus",JSON.stringify(bz));localStorage.setItem(KEY,JSON.stringify(S));S.bonusMsg=bz.ult||1}}prendiBonus();
 /* serie di giorni */
 function serie(){const t=today();if(!S.ser)S.ser={d:"",n:0};if(S.ser.d===t)return;const ieri=new Date();ieri.setDate(ieri.getDate()-1);const y=ieri.getFullYear()+"-"+(ieri.getMonth()+1)+"-"+ieri.getDate();
  S.ser.n=S.ser.d===y?S.ser.n+1:1;S.ser.d=t;if(S.ser.n%7===0){S.co=Math.min(CAP(),S.co+3);S.serMsg=1}}
@@ -172,6 +178,45 @@ function animaPorto(){if(VISTA!=="home"||document.hidden)return;const box=docume
 setInterval(animaPorto,9000);
 function coccola(img){const box=img.closest(".comp");vola(box,["💛","💛","😊"],3);const bub=box&&box.querySelector(".bub");if(bub&&VISTA==="home"){const cp=compagno();bub.innerHTML=`<b>${COL[cp[0]].nome}</b><br>${["Che bello, mi hai coccolato!","Ehi, mi fai il solletico! 😆","Ti voglio bene anch'io 💛","Ancora, ancora!"][Math.floor(Math.random()*4)]}`}}
 function compagno(){const k=cuoreKey();return k?k.split("_").map(Number):null}
+
+/* ---------- CAPITANO E REGALI ---------- */
+const b64u={a:u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),d:s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+const REGALI_OK=false;/* regali: si accendono solo dopo il sì di Massimo alla regola (legale 20/12) */
+const ALF="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function mioCodice(){let c=localStorage.getItem("zod_id");if(!c){const r=crypto.getRandomValues(new Uint8Array(8));c=[...r].map(x=>ALF[x%32]).join("");c=c.slice(0,4)+"-"+c.slice(4);localStorage.setItem("zod_id",c)}return c}
+mioCodice();
+const ECD={name:"ECDSA",namedCurve:"P-256"},ECS={name:"ECDSA",hash:"SHA-256"};
+async function firma(testo){const k=await crypto.subtle.importKey("pkcs8",b64u.d(localStorage.getItem("zod_cap")),ECD,false,["sign"]);return b64u.a(await crypto.subtle.sign(ECS,k,new TextEncoder().encode(testo)))}
+async function verifica(testo,sig){const k=await crypto.subtle.importKey("jwk",CAP_PUB,ECD,false,["verify"]);return crypto.subtle.verify(ECS,k,b64u.d(sig),new TextEncoder().encode(testo))}
+if(CAP_HA)(async()=>{try{const t="prova-"+Date.now();if(!(await verifica(t,await firma(t))))throw 0}catch(e){localStorage.removeItem("zod_cap");alert("Link del Capitano non valido.");location.reload()}})();
+if(CAP_ON){COL.forEach((c,s)=>{if(s===OFI)return;(c.imgs||[]).forEach((im,k)=>{if(im)S.col[s+"_"+k]=Math.max(5,S.col[s+"_"+k]||0)})});S.giochi=Math.max(S.giochi||0,1);S.primo=false;if(!S.cuore)S.cuore=Object.keys(S.col)[0];localStorage.setItem(KEY,JSON.stringify(S))}
+function pannelloCap(){const box=document.getElementById("capBox");if(!box)return;
+ if(!CAP_HA||JR){box.innerHTML="";return}
+ if(!CAP_ON){box.innerHTML=`<button class="mini" onclick="localStorage.removeItem('zod_capvista');location.reload()"><span class="ic">⚓</span><span>Apri il porto del Capitano<small>Tutti gli Zodini e i regali da mandare.</small></span></button>`;return}
+ let op="";COL.forEach((c,s)=>{if(s===OFI)return;(c.imgs||[]).forEach((im,k)=>{if(im)op+=`<option value="${s}_${k}">${c.nome} · ${RN[k]}</option>`})});
+ box.innerHTML=`<div class="card0" style="border:2px solid #ffd34d"><b style="font-size:18px">⚓ Pannello del Capitano</b><br><span style="font-size:14px;opacity:.85">Qui vedi tutti gli Zodini. Il regalo va solo ad adulti che conosci di persona (per un bambino, al genitore), funziona solo sul telefono con quel codice e una volta sola.</span>
+${REGALI_OK?"":`<div style="margin-top:8px;font-size:14px">🎁 I regali si accendono dopo l'ok alla regola del legale.</div><!--`} <div style="margin-top:10px">Zodino da regalare<br><select id="capZ" style="width:100%;font-size:17px;padding:10px;border-radius:10px">${op}</select></div>
+ <div style="margin-top:10px">Codice di chi lo riceve<br><input id="capC" placeholder="ES. AB3D-K7QP" autocapitalize="characters" style="width:100%;font-size:20px;padding:10px;border-radius:10px;text-transform:uppercase;letter-spacing:2px"></div>
+ <button class="btn" style="margin-top:12px" onclick="creaDono()">🎁 Crea il regalo e mandalo su WhatsApp</button>${REGALI_OK?"":"-->"}
+ <button class="mini" onclick="localStorage.setItem('zod_capvista','mio');location.reload()"><span class="ic">🏠</span><span>Torna al mio porto normale<small>Per giocare come tutti gli altri.</small></span></button></div>`}
+async function creaDono(){const v=document.getElementById("capZ").value.split("_"),cod=document.getElementById("capC").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(cod.length!==8){chiedi("Codice sbagliato","Il codice ha 8 tra lettere e numeri, per esempio AB3D-K7QP.","Ok","Chiudi",()=>{});return}
+ const c8=cod.slice(0,4)+"-"+cod.slice(4),scad=Math.floor(Date.now()/864e5)+7,nonce=b64u.a(crypto.getRandomValues(new Uint8Array(6)));
+ const pl=["1",v[0],v[1],c8,scad,nonce].join("."),sig=await firma(pl),url=location.origin+"/caccia/#dono="+pl+"~"+sig;
+ const c=COL[+v[0]];const testo=`Il Capitano di Orsa Velieri ti regala uno Zodino: ${c.nome}. Aprilo su Sfidora dallo stesso telefono:\n${url}`;
+ zst("z_dono_creato");try{navigator.clipboard.writeText(testo)}catch(e){}const w=window.open("https://wa.me/?text="+encodeURIComponent(testo),"_blank","noopener");if(!w)location.href="https://wa.me/?text="+encodeURIComponent(testo)}
+async function apriDono(){if(!REGALI_OK)return;const m=location.hash.match(/#dono=([0-9A-Z.\-_a-z]+)~([A-Za-z0-9_-]+)/);if(!m)return;history.replaceState(null,"",location.pathname+location.search);
+ const pl=m[1],p=pl.split(".");let ok=false;try{ok=await verifica(pl,m[2])}catch(e){}
+ const no=(t,x)=>setTimeout(()=>chiedi(t,x,"Ok","Chiudi",()=>{}),600);
+ if(!ok||p[0]!=="1")return no("Regalo non valido","Questo link non è un regalo vero del Capitano.");
+ if(p[3]!==mioCodice())return no("Regalo per un altro telefono",`Questo regalo è per il codice ${p[3]}. Il tuo è <b>${mioCodice()}</b>: lo trovi in fondo all'Album.`);
+ if(Math.floor(Date.now()/864e5)>+p[4])return no("Regalo non più valido","Chiedi a chi te l'ha mandato di rifarlo.");
+ S.doni=S.doni||[];if(S.doni.includes(p[5]))return no("Già aperto","Questo regalo l'hai già aperto: lo trovi nel tuo Album.");
+ const s=+p[1],k=JR?0:+p[2],key=s+"_"+k,nuovo=!S.col[key];if(!COL[s])return no("Regalo non valido","Questo Zodino non esiste.");
+ S.doni.push(p[5]);S.col[key]=(S.col[key]||0)+1;if(!S.cuore)S.cuore=key;if(JR){S.nati=S.nati||{};if(!S.nati[key])S.nati[key]=Date.now()}S.giochi=Math.max(S.giochi||0,1);S.primo=false;save();zst("z_dono_aperto");
+ setTimeout(()=>{mostra(s,k,nuovo);rev.insertAdjacentHTML("afterbegin",`<div style="letter-spacing:3px;font-size:14px;font-weight:800;margin-top:6px;color:#ffd34d">🎁 UN REGALO DEL CAPITANO DI ORSA VELIERI</div>`);try{verso(s,k)}catch(e){}},300)}
+function codiceAlbum(){if(JR||!REGALI_OK)return;const a=document.getElementById("albumv");if(!a||document.getElementById("mioCod"))return;a.insertAdjacentHTML("beforeend",`<div class="card0" id="mioCod" style="text-align:center;margin-top:16px"><span style="font-size:14px;opacity:.85">Il tuo codice regalo</span><br><b style="font-size:24px;letter-spacing:3px">${mioCodice()}</b><br><span style="font-size:13px;opacity:.75">Serve solo per un regalo da chi conosci di persona. Orsa Velieri non lo chiede mai in chat o nei commenti.</span></div>`)}
+codiceAlbum();apriDono();
 function compBox(msg,hop){const cp=compagno();if(!cp)return `<div class="comp"><div style="font-size:52px">🥚</div><div class="bub">${msg}</div></div>`;
  const[s,k]=cp,c=COL[s],st=stelle(s+"_"+k),cc=cresc(s+"_"+k);return `<div class="comp"${cc?` style="--cr:${cc.cr}"`:""}><img class="${hop?'hop':''}" src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}" onclick="verso(${s},${k});this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop');coccola(this)"><div class="bub"><b>${c.nome}</b> <span class="stelle" style="font-size:13px">${"★".repeat(st)}</span><br>${msg}</div></div>`}
 const TEMPESTE=[{n:"Bonaccia",e:"🌤️",lv:["facile","facile","facile","media"]},{n:"Scirocco",e:"🌫️"},{n:"Maestrale",e:"🌬️"},{n:"Nebbia",e:"🌁",lv:["facile","media","media","difficile"]},{n:"Grecale",e:"🧭"},{n:"Libeccio",e:"🌊"},{n:"Tramontana",e:"❄️"}];
@@ -182,7 +227,7 @@ function mostro(){return MOSTRI[((settN()%4)+4)%4]}
 function domenica(){return new Date().getDay()===0}
 function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if(S.co>cap)S.co=cap;
  const T=oggiT(),M=mostro();
- const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");boll.style.display="none";if(!domenica())boss.style.display="none";{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?'<span class="ic">🧑</span><span>Torna alla modalità grandi<small>Domande normali e gli Zodini dei grandi.</small></span>':'<span class="ic">🧒</span><span>Modalità ragazzi<small>Per i bambini: domande più facili, si vincono gli Zodini Junior.</small></span>';if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
+ const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");boll.style.display="none";if(!domenica())boss.style.display="none";{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}pannelloCap();if(CAP_ON)sott.textContent="⚓ IL PORTO DEL CAPITANO · tutti gli Zodini";btnModo.innerHTML=JR?'<span class="ic">🧑</span><span>Torna alla modalità grandi<small>Domande normali e gli Zodini dei grandi.</small></span>':'<span class="ic">🧒</span><span>Modalità ragazzi<small>Per i bambini: domande più facili, si vincono gli Zodini Junior.</small></span>';if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
  homeComp.innerHTML=compBox(F===0?(JR?"Benvenuto! Qui c'è il tuo primo Zodino Junior, il cucciolo di uno Zodino: è un regalo per te.":"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te."):F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":(saluto()+" "+["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]));
  btnG.classList.add("vai");if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:16px;font-weight:700">Tocca qui</span>`}else if(S.co>=cap&&S.pn<3){btnG.innerHTML=`🐚 APRI LA CONCHIGLIA!<br><span style="font-size:16px;font-weight:700">È piena: dentro c'è uno Zodino</span>`}else if(mareaOggi().n>=MAREA){btnG.innerHTML=(mareaOggi().pp||0)<PERLE_MAX?`▶ GIOCA E VINCI PERLE 🫧<br><span style="font-size:16px;font-weight:700">Ogni vittoria = 1 perla · ${PERLE} perle = 1 punto in più</span>`:`▶ GIOCA E VINCI PERLE 🫧<br><span style="font-size:16px;font-weight:700">Per oggi basta punti: le perle restano per domani</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:16px;font-weight:700">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
  const piena=S.co>=cap,fin=S.pn>=3;
