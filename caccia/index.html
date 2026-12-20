@@ -10,7 +10,10 @@ h1{font-size:24px;text-align:center;letter-spacing:2px}h1 small{display:block;fo
 .pill b{display:block;font-size:20px}
 .pill.oro b{color:#ffd34d}
 .vai{animation:vai 1.6s ease-in-out infinite}@keyframes vai{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #ffd34d88}50%{transform:scale(1.03);box-shadow:0 0 0 10px #ffd34d00}}
-.mini{display:block;width:100%;background:none;border:0;color:#cfe3ff;font-size:14px;font-weight:700;padding:10px;text-decoration:underline;cursor:pointer;text-align:center}
+.mini{display:flex;align-items:center;gap:12px;width:100%;background:#ffffff10;border:1.5px solid #ffffff40;border-radius:14px;color:#fff;font-size:15px;font-weight:800;padding:11px 14px;margin:8px 0;text-decoration:none;cursor:pointer;text-align:left}.mini .ic{font-size:28px}.mini small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:2px}.altro{font-size:12px;letter-spacing:3px;opacity:.6;text-align:center;margin:18px 0 2px}
+.comp{position:relative}.comp img{animation:respira 3.2s ease-in-out infinite}@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.045) translateY(-2px)}}
+.scuoti{animation:scuoti .5s!important}@keyframes scuoti{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.vola{position:absolute;left:38px;top:10px;font-size:26px;pointer-events:none;z-index:5;animation:vola 1.3s ease-out forwards}@keyframes vola{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1;transform:translate(0,-14px) scale(1.2)}100%{transform:translate(var(--dx,10px),-70px) scale(.9);opacity:0}}
 .btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:800;margin:9px 0;cursor:pointer;background:#ffd34d;color:#13243f}
 .btn.sec{background:#ffffff1c;color:#fff;font-weight:700}
 .btn.alt{background:linear-gradient(90deg,#ffd34d,#ffb703);}
@@ -89,7 +92,8 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
  <div class="card0" id="conch"></div>
  <div id="boss"></div>
  <button class="btn sec" id="btnAlb" onclick="show('albumv')">📖 Album degli Zodini</button>
- <a class="mini" id="btnInst" href="/?installa" style="display:none">📲 Metti Sfidora sul telefono, come un'app</a>
+ <div class="altro">ALTRE COSE</div>
+ <a class="mini" id="btnInst" href="/?installa" style="display:none"><span class="ic">📲</span><span>Installa Sfidora sul telefono<small>Così la apri dall'icona, come un'app. Ti guidiamo noi.</small></span></a>
  <button class="mini" id="btnModo" onclick="cambiaModo()"></button>
  <div class="card0" id="boll"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
 </div>
@@ -145,9 +149,18 @@ function settimana(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate(
 /* serie di giorni */
 function serie(){const t=today();if(!S.ser)S.ser={d:"",n:0};if(S.ser.d===t)return;const ieri=new Date();ieri.setDate(ieri.getDate()-1);const y=ieri.getFullYear()+"-"+(ieri.getMonth()+1)+"-"+ieri.getDate();
  S.ser.n=S.ser.d===y?S.ser.n+1:1;S.ser.d=t;if(S.ser.n%7===0){S.co=Math.min(CAP(),S.co+3);S.serMsg=1}}
+function vola(box,emo,n){if(!box)return;for(let i=0;i<(n||1);i++){const e=document.createElement("span");e.className="vola";e.textContent=emo[i%emo.length];e.style.setProperty("--dx",(Math.random()*60-30)+"px");e.style.animationDelay=(i*.12)+"s";box.appendChild(e);setTimeout(()=>e.remove(),1700+i*120)}}
+function saluto(){const o=new Date().getHours();return o<6?"Ancora sveglio? Io sì! 🌙":o<12?"Buongiorno! ☀️":o<18?"Buon pomeriggio!":"Buonasera! 🌙"}
+function frasiVive(){const cp=compagno();const c=cp?COL[cp[0]]:null;const L=["Psst… oggi mi sento fortunato 😉","Facciamo una partita? Tocca il tasto giallo!","Ti ho aspettato tutto il giorno!","Chissà chi c'è nella prossima conchiglia…","Insieme siamo imbattibili 💛","Mi gratti la pancia? Toccami!"];if(c)L.push(`Lo sai che sono del ${c.segno}? ${c.simbolo}`,`Il mio potere è ${c.dote}: ti aiuto io!`);return L}
+function animaPorto(){if(VISTA!=="home"||document.hidden)return;const box=document.querySelector("#homeComp .comp"),im=box&&box.querySelector("img"),bub=box&&box.querySelector(".bub");if(!im)return;
+ const a=Math.floor(Math.random()*3);im.classList.remove("hop","scuoti");void im.offsetWidth;
+ if(a===0){im.classList.add("hop");vola(box,["😉"])}else if(a===1){vola(box,["💛","✨","💛"],3)}else{im.classList.add("hop");vola(box,["🎵"])}
+ if(bub){const L=frasiVive();const cp=compagno();bub.innerHTML=`<b>${COL[cp[0]].nome}</b><br>${L[Math.floor(Math.random()*L.length)]}`}}
+setInterval(animaPorto,9000);
+function coccola(img){const box=img.closest(".comp");vola(box,["💛","💛","😊"],3);const bub=box&&box.querySelector(".bub");if(bub&&VISTA==="home"){const cp=compagno();bub.innerHTML=`<b>${COL[cp[0]].nome}</b><br>${["Che bello, mi hai coccolato!","Ehi, mi fai il solletico! 😆","Ti voglio bene anch'io 💛","Ancora, ancora!"][Math.floor(Math.random()*4)]}`}}
 function compagno(){const k=cuoreKey();return k?k.split("_").map(Number):null}
 function compBox(msg,hop){const cp=compagno();if(!cp)return `<div class="comp"><div style="font-size:52px">🥚</div><div class="bub">${msg}</div></div>`;
- const[s,k]=cp,c=COL[s],st=stelle(s+"_"+k);return `<div class="comp"><img class="${hop?'hop':''}" src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}" onclick="verso(${s},${k});this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop')"><div class="bub"><b>${c.nome}</b> <span class="stelle" style="font-size:13px">${"★".repeat(st)}</span><br>${msg}</div></div>`}
+ const[s,k]=cp,c=COL[s],st=stelle(s+"_"+k);return `<div class="comp"><img class="${hop?'hop':''}" src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}" onclick="verso(${s},${k});this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop');coccola(this)"><div class="bub"><b>${c.nome}</b> <span class="stelle" style="font-size:13px">${"★".repeat(st)}</span><br>${msg}</div></div>`}
 const TEMPESTE=[{n:"Bonaccia",e:"🌤️",lv:["facile","facile","facile","media"]},{n:"Scirocco",e:"🌫️"},{n:"Maestrale",e:"🌬️"},{n:"Nebbia",e:"🌁",lv:["facile","media","media","difficile"]},{n:"Grecale",e:"🧭"},{n:"Libeccio",e:"🌊"},{n:"Tramontana",e:"❄️"}];
 const MOSTRI=[{n:"La Grande Onda",e:"🌊"},{n:"Il Vortice",e:"🌀"},{n:"Il Ciclone",e:"🌪️"},{n:"La Tromba Marina",e:"⛈️"}];
 function oggiT(){return TEMPESTE[new Date().getDay()]}
@@ -156,8 +169,8 @@ function mostro(){return MOSTRI[((settN()%4)+4)%4]}
 function domenica(){return new Date().getDay()===0}
 function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if(S.co>cap)S.co=cap;
  const T=oggiT(),M=mostro();
- const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");boll.style.display="none";if(!domenica())boss.style.display="none";{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?"🧑 Torna alla modalità grandi":"🧒 Per i più piccoli: modalità ragazzi (domande più semplici, in premio gli Zodini Junior)";if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
- homeComp.innerHTML=compBox(F===0?(JR?"Benvenuto! Qui c'è il tuo primo Zodino Junior, il cucciolo di uno Zodino: è un regalo per te.":"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te."):F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]);
+ const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");boll.style.display="none";if(!domenica())boss.style.display="none";{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?'<span class="ic">🧑</span><span>Torna alla modalità grandi<small>Domande normali e gli Zodini dei grandi.</small></span>':'<span class="ic">🧒</span><span>Modalità ragazzi<small>Per i bambini: domande più facili, si vincono gli Zodini Junior.</small></span>';if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
+ homeComp.innerHTML=compBox(F===0?(JR?"Benvenuto! Qui c'è il tuo primo Zodino Junior, il cucciolo di uno Zodino: è un regalo per te.":"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te."):F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":(saluto()+" "+["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]));
  btnG.classList.add("vai");if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:13px;font-weight:600">Tocca qui</span>`}else if(S.co>=cap&&S.pn<3){btnG.innerHTML=`🐚 APRI LA CONCHIGLIA!<br><span style="font-size:13px;font-weight:600">È piena: dentro c'è uno Zodino</span>`}else if(mareaOggi().n>=MAREA){btnG.innerHTML=`▶ GIOCA PER ALLENARTI<br><span style="font-size:13px;font-weight:600">Oggi hai già preso tutti i punti: domani si riparte</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
  const piena=S.co>=cap,fin=S.pn>=3;
  conch.innerHTML=`<b>🐚 La tua conchiglia</b><div class="bar" style="height:14px"><div style="width:${100*S.co/cap}%"></div></div>
@@ -218,11 +231,11 @@ function qRisp(j){const x=Q.lista[Q.i];if(x.r!==undefined)return;x.r=j;const giu
  if(Q.boss){if(giusta){Q.hp--;chi=attaccante()}else Q.cuori--;Q.scossa=giusta}
  if(giusta&&chi)setTimeout(()=>verso(chi[0],chi[1]),250);
  const b=quiz.querySelector(".bub");if(b&&chi){const fr=giusta?(Q.boss?["Colpito! Prendi questo!","Bum! Ha sentito il colpo!","Vai così, è più debole!"]:ALLEGRO):TRISTE;b.innerHTML=`<b>${COL[chi[0]].nome}</b><br>${fr[Math.floor(Math.random()*fr.length)]}`;
-  const im=quiz.querySelector(".comp img");if(im){const c=COL[chi[0]];im.src=(c.imgs&&c.imgs[chi[1]])||c.img;if(giusta){im.classList.remove("hop");void im.offsetWidth;im.classList.add("hop")}}}
+  const im=quiz.querySelector(".comp img");if(im){const bx=im.closest(".comp");if(giusta)vola(bx,Q.boss?["💥","⭐"]:["⭐","✨","💛"],3);else{vola(bx,["💪"]);setTimeout(()=>{im.classList.remove("hop");void im.offsetWidth;im.classList.add("scuoti")},20)}const c=COL[chi[0]];im.src=(c.imgs&&c.imgs[chi[1]])||c.img;if(giusta){im.classList.remove("hop");void im.offsetWidth;im.classList.add("hop")}}}
  qtesta.innerHTML=testata();
  Q.finito=Q.boss?(Q.hp<=0||Q.cuori<=0||Q.i>=Q.N-1):Q.i>=Q.N-1;
  qdopo.innerHTML=`${x.why?`<div class="why">${x.why}</div>`:''}<button class="btn" onclick="qAvanti()">${Q.finito?"Vedi com'è andata":'Avanti'}</button>`;qdopo.scrollIntoView({behavior:"smooth",block:"end"})}
-function qAvanti(){if(!Q.finito){Q.i++;Q.scossa=false;qDisegna(Q.boss?`${mostro().e} ${Q.hp<=2?"È quasi sconfitto!":"È ancora forte, dai!"}`:["Questa la sai!","Concentrati, ci siamo.","Ultima onda!"][Math.min(2,Q.i-1)])}else if(Q.boss)bossFine();else esito()}
+function qAvanti(){if(!Q.finito){Q.i++;Q.scossa=false;qDisegna(Q.boss?`${mostro().e} ${Q.hp<=2?"È quasi sconfitto!":"È ancora forte, dai!"}`:["Questa la sai!","Concentrati, ci siamo.","Dai che ci siamo: ultima! 💪"][Math.min(2,Q.i-1)])}else if(Q.boss)bossFine();else esito()}
 function riempi(p){const cap=CAP(),prima=S.co;S.co=Math.min(cap,S.co+p);return S.co-prima}
 function barra(msgSotto){const cap=CAP();return `<div class="card0"><b>🐚 La tua conchiglia</b><div class="bar" style="height:14px"><div style="width:${100*S.co/cap}%"></div></div>${msgSotto||""}</div>`}
 function dopoBottoni(){const cap=CAP();return S.co>=cap&&S.pn<3?`<button class="btn alt" onclick="apri()">🐚 Apri la conchiglia!</button>`:`<button class="btn" onclick="gioca()">▶ Gioca ancora</button>`}
