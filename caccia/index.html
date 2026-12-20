@@ -83,7 +83,9 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 .shell.s1{animation:shake .25s infinite}.shell.s2{animation:shake .12s infinite;filter:brightness(1.3)}
 .flash{position:fixed;inset:0;z-index:20;pointer-events:none;animation:flash 1s forwards}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
 .zoom{animation:zoom .7s cubic-bezier(.2,1.6,.4,1)}@keyframes zoom{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-.jr .fig{position:relative}.jr .fig{background:radial-gradient(#fff8e6,#ffe3ef)!important}.jr .fig img{transform:scale(.72) translateY(10%);transform-origin:center bottom}.jr .comp img{transform:scale(.85)}.jr .fig::after{content:"🍼 CUCCIOLO";position:absolute;left:6px;top:6px;background:#ffd34d;color:#1b2a4a;font:900 10px/1 sans-serif;letter-spacing:1px;padding:4px 6px;border-radius:8px}.jr body{background:linear-gradient(#2a6f8f,#173a5c)}
+.jr .fig{position:relative}.jr .fig:not(.adulto){background:radial-gradient(#fff8e6,#ffe3ef)!important}.jr .fig img{transform:scale(var(--cr,.62)) translateY(calc((1 - var(--cr,.62))*28%));transform-origin:center bottom}.jr .comp img{transform:scale(calc(.55 + var(--cr,.62)*.45))}.jr .fig::after{content:attr(data-t);position:absolute;left:6px;top:6px;background:#ffd34d;color:#1b2a4a;font:900 10px/1 sans-serif;letter-spacing:1px;padding:4px 6px;border-radius:8px}.jr .fig:not([data-t])::after{display:none}
+.crbar{height:12px;background:#ffffff26;border-radius:8px;overflow:hidden;margin:6px 0}.crbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#7be0a6);border-radius:8px}
+.jr body{background:linear-gradient(#2a6f8f,#173a5c)}
 </style></head><body><button id="audio" aria-label="Musica e suoni">🔊</button><button id="indietro" class="hide" onclick="indietro()">← Porto</button><div id="app">
 <h1>SFIDORA<small id="sott">IL PORTO DEGLI ZODINI</small></h1>
 
@@ -130,6 +132,14 @@ const OFI=COL.length-1;const ONDATA=1;
 const JR=localStorage.getItem("zod_modo")==="ragazzi";const KEY=JR?"caccia5j":"caccia5";const GIUSTE=JR?2:3;
 if(JR){document.documentElement.classList.add("jr");COL.forEach(c=>{c.nome=c.nome.replace(/ (Sole|Luna)$/," Junior $1")})}
 let S=JSON.parse(localStorage.getItem(KEY)||"null")||{col:{},pd:"",pn:0,pityN:0,giochi:0,primo:true};
+/* 20/12 CRESCITA DEI JUNIOR (idea di Massimo): in 3 anni il cucciolo diventa grande, 7 tappe ogni 6 mesi, la grandezza cresce ogni giorno.
+   Quando è grande entra anche nell'album dei grandi (stesso telefono). */
+const ANNI3=1095,TAPPE=[["🍼","CUCCIOLO"],["🐣","PICCOLINO"],["🧒","BAMBINO"],["🎒","RAGAZZINO"],["🛹","RAGAZZO"],["🌟","QUASI GRANDE"],["🐉","GRANDE"]];
+if(JR){S.nati=S.nati||{};Object.keys(S.col).forEach(k=>{if(!S.nati[k])S.nati[k]=Date.now()})}
+function cresc(key){if(!JR||!S.nati||!S.nati[key])return null;const g=Math.max(0,(Date.now()-S.nati[key])/864e5),f=Math.min(1,g/ANNI3),t=f>=1?6:Math.min(5,Math.floor(g/182.5));return{g:Math.floor(g),f,t,cr:(.62+.38*f).toFixed(3),pross:t<6?Math.ceil((t+1)*182.5-g):0}}
+function crAttr(key){const c=cresc(key);if(!c)return "";return ` style="--cr:${c.cr}" data-t="${TAPPE[c.t][0]} ${TAPPE[c.t][1]}"${c.t===6?' data-adulto="1"':''}`}
+function crBox(key){const c=cresc(key);if(!c)return "";return `<div class="card0" style="text-align:left"><b>${TAPPE[c.t][0]} ${c.t<6?"Sta crescendo: "+TAPPE[c.t][1].toLowerCase():"È GRANDE!"}</b> (tappa ${c.t+1} di 7)<div class="crbar"><i style="width:${Math.round(c.f*100)}%"></i></div><span style="font-size:15px">${c.t<6?`Prossima tappa tra <b>${c.pross}</b> ${c.pross===1?"giorno":"giorni"}. In 3 anni diventa grande come gli Zodini dei grandi!`:"È diventato grande! Ora è anche nell'album dei grandi."}</span></div>`}
+function passaGrandi(){if(!JR)return;let n=0;try{const A=JSON.parse(localStorage.getItem("caccia5")||"null")||{col:{},cp:{},pd:"",pn:0,pityN:0,giochi:0,primo:true};A.col=A.col||{};S.passati=S.passati||{};Object.keys(S.col).forEach(k=>{const c=cresc(k);if(c&&c.t===6&&!S.passati[k]){S.passati[k]=1;A.col[k]=(A.col[k]||0)+1;n++}});if(n){localStorage.setItem("caccia5",JSON.stringify(A));S.grandiMsg=n}}catch(e){}}
 if(S.co===undefined){S.co=Math.min(12,Math.floor((S.tr||0)/2));S.cuore=(S.ciurma||[])[0]||null}
 if(S.primo&&!Object.keys(S.col||{}).length&&!(S.co>=12))S.co=12;
 S.cp=S.cp||{};S.col=S.col||{};
@@ -161,7 +171,7 @@ setInterval(animaPorto,9000);
 function coccola(img){const box=img.closest(".comp");vola(box,["💛","💛","😊"],3);const bub=box&&box.querySelector(".bub");if(bub&&VISTA==="home"){const cp=compagno();bub.innerHTML=`<b>${COL[cp[0]].nome}</b><br>${["Che bello, mi hai coccolato!","Ehi, mi fai il solletico! 😆","Ti voglio bene anch'io 💛","Ancora, ancora!"][Math.floor(Math.random()*4)]}`}}
 function compagno(){const k=cuoreKey();return k?k.split("_").map(Number):null}
 function compBox(msg,hop){const cp=compagno();if(!cp)return `<div class="comp"><div style="font-size:52px">🥚</div><div class="bub">${msg}</div></div>`;
- const[s,k]=cp,c=COL[s],st=stelle(s+"_"+k);return `<div class="comp"><img class="${hop?'hop':''}" src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}" onclick="verso(${s},${k});this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop');coccola(this)"><div class="bub"><b>${c.nome}</b> <span class="stelle" style="font-size:13px">${"★".repeat(st)}</span><br>${msg}</div></div>`}
+ const[s,k]=cp,c=COL[s],st=stelle(s+"_"+k),cc=cresc(s+"_"+k);return `<div class="comp"${cc?` style="--cr:${cc.cr}"`:""}><img class="${hop?'hop':''}" src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}" onclick="verso(${s},${k});this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop');coccola(this)"><div class="bub"><b>${c.nome}</b> <span class="stelle" style="font-size:13px">${"★".repeat(st)}</span><br>${msg}</div></div>`}
 const TEMPESTE=[{n:"Bonaccia",e:"🌤️",lv:["facile","facile","facile","media"]},{n:"Scirocco",e:"🌫️"},{n:"Maestrale",e:"🌬️"},{n:"Nebbia",e:"🌁",lv:["facile","media","media","difficile"]},{n:"Grecale",e:"🧭"},{n:"Libeccio",e:"🌊"},{n:"Tramontana",e:"❄️"}];
 const MOSTRI=[{n:"La Grande Onda",e:"🌊"},{n:"Il Vortice",e:"🌀"},{n:"Il Ciclone",e:"🌪️"},{n:"La Tromba Marina",e:"⛈️"}];
 function oggiT(){return TEMPESTE[new Date().getDay()]}
@@ -258,7 +268,7 @@ function bossFine(){zst("z_mostro",{vinto:Q.hp<=0?1:0});const M=mostro(),vinto=Q
 function apri(){if(S.co<CAP()||S.pn>=3)return;S.co=0;setTimeout(()=>{prendiBonus();if(S.bonusMsg){avvisoBonus();upd()}},50);S.pn++;S.pityN=(S.pityN||0)+1;const r=Math.random(),f=.12+.01*P("Fortuna");
  let k=ONDATA===1?(r<f?1:0):ONDATA===2?(r<.02?2:r<f?1:0):(r<.002?3:r<.02?2:r<f?1:0);if(S.pityN>=15&&k<1)k=1;if(JR)k=0;if(k>=1)S.pityN=0;
  let s=Math.floor(Math.random()*OFI);if(S.primo){k=0;S.primo=false}
- const key=s+"_"+k,nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(!S.cuore)S.cuore=key;
+ const key=s+"_"+k,nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(JR){S.nati=S.nati||{};if(!S.nati[key])S.nati[key]=Date.now()}if(!S.cuore)S.cuore=key;
  const si=Math.floor(s/2),altro=s^1;let coppia=false;if(!S.cp[si]&&[0,1,2,3].some(x=>S.col[s+"_"+x])&&[0,1,2,3].some(x=>S.col[altro+"_"+x])){S.cp[si]=1;coppia=true}
  save();zst("z_apri",{k,nuovo:nuovo?1:0,n:S.pn});
  apri_el.innerHTML=`<div style="margin-top:30px;font-weight:800;font-size:20px" id="atit">Tocca la conchiglia!</div><div class="shell" id="sh" style="animation:none;cursor:pointer">🐚</div><div id="luce" style="font-weight:800;font-size:20px;min-height:30px">👆 3 tocchi per aprirla</div>`;show("apri");
@@ -272,7 +282,7 @@ function tic(f){if(!musVoluta())return;try{if(!musCtx())return;if(MUS.ctx.state!
 function tamburo(){if(!musVoluta())return;try{if(!musCtx())return;const t=MUS.ctx.currentTime+.02;for(let i=0;i<14;i++)trillo(110+i*12,90+i*12,t+i*.13,.1,.25+i*.02,"triangle");[784,988,1175,1568].forEach((f,i)=>trillo(f,f*1.01,t+1.9+i*.08,.6,.35,"sine"))}catch(e){}}
 function lampo(k){const d=document.createElement("div");d.className="flash";d.style.background=["#fff","#5ccbff","#9d6bff","linear-gradient(90deg,#ff9a9e,#a8fff4,#e59bff)","#ffd34d"][k];document.body.appendChild(d);setTimeout(()=>d.remove(),1100);
  for(let i=0;i<(k?70:25);i++){const c=document.createElement("div");c.className="conf";c.textContent=["✨","⭐","🐚","💎","🌟"][i%5];c.style.left=Math.random()*100+"vw";c.style.animationDuration=(2+Math.random()*3)+"s";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
-function figura(c,k,cls="zoom"){return `<div class="fig r${k} ${cls}"><img src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}"></div>`}
+function figura(c,k,cls="zoom"){const kk=COL.indexOf(c)+"_"+k,ca=crAttr(kk);return `<div class="fig r${k} ${cls}${/data-adulto/.test(ca)?" adulto":""}"${ca}><img src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}"></div>`}
 function mostra(s,k,nuovo,coppia){const c=COL[s],key=s+"_"+k,st=stelle(key),cuore=cuoreKey()===key;
  if(nuovo===true&&Object.keys(S.col).length===1&&!(S.giochi>0)){rev.innerHTML=`<div style="letter-spacing:4px;font-size:13px;opacity:.85;margin-top:6px">IL TUO PRIMO ZODINO${JR?" JUNIOR":""}</div>${figura(c,k)}
  <h2 style="margin-top:8px">${c.nome}</h2><div>${c.simbolo} ${c.segno}</div><div class="frase">“${c.frase}”</div>
@@ -283,7 +293,7 @@ function mostra(s,k,nuovo,coppia){const c=COL[s],key=s+"_"+k,st=stelle(key),cuor
  ${nuovo===true?'<div style="margin:6px;font-weight:800">✨ NUOVO nel tuo album!</div>':nuovo===false&&st>1&&!coppia&&rev.dataset.dop?'':''}
  ${nuovo===false&&arguments.length>2?`<div style="margin:6px;font-weight:800">Doppione: ${c.nome} sale a ${st} ${st>1?"stelle":"stella"}!</div>`:""}
  ${coppia?`<div class="card0" style="text-align:center"><b>💛 Coppia completa!</b> Hai il Sole e la Luna del ${c.segno}: +3 alla conchiglia</div>`:""}
- <div class="frase">“${c.frase}”</div><div class="bio">${c.bio}</div>
+ ${crBox(key)}<div class="frase">“${c.frase}”</div><div class="bio">${c.bio}</div>
  <div class="card0" style="text-align:left">${DOTE_EMO[c.dote]||''} <b>Potere ${c.dote}</b> (livello ${st+k}): ${potere(c.dote,st+k)}</div>
  ${cuore?'<div style="margin:6px">❤️ È il tuo Zodino del cuore</div>':`<button class="btn alt" onclick="S.cuore='${key}';save();mostra(${s},${k})">❤️ Fallo diventare il tuo Zodino del cuore</button>`}
  <button class="btn" onclick="cartolina(${s},${k})">📮 Fallo vedere a un amico</button>
@@ -303,7 +313,7 @@ function manca(s){const c=COL[s];rev.innerHTML=`<div style="letter-spacing:4px;f
  <button class="btn" style="font-size:20px" onclick="gioca()">▶ Gioca</button><button class="btn sec" onclick="show('albumv')">Torna all'album</button>`;show("rev")}
 function slot(s){const c=COL[s],have=[0,1,2,3].filter(k=>S.col[s+"_"+k]),best=have.length?have[have.length-1]:-1;
  if(best<0)return `<div class="slot" onclick="manca(${s})"><div class="fig r0" style="position:relative"><img src="${c.img}" style="filter:grayscale(1) brightness(.75);opacity:.55"><span style="position:absolute;right:6px;bottom:4px;font-size:20px">🔒</span></div><div style="opacity:.8">${c.nome}</div><div style="font-size:10px;opacity:.65">da trovare</div></div>`;
- const key=s+"_"+best,st=stelle(key);return `<div class="slot ${cuoreKey()===key?'mine':''}" onclick="mostra(${s},${best})"><div class="fig r${best}"><img src="${(c.imgs&&c.imgs[best])||c.img}"></div><div>${c.nome}</div><div class="stelle" style="font-size:11px">${"★".repeat(st)}</div><div class="dots">${[0,1,2,3].map(k=>`<span class="${S.col[s+"_"+k]?'d'+k:''}"></span>`).join("")}</div></div>`}
+ const key=s+"_"+best,st=stelle(key),ca=crAttr(key);return `<div class="slot ${cuoreKey()===key?'mine':''}" onclick="mostra(${s},${best})"><div class="fig r${best}${/data-adulto/.test(ca)?" adulto":""}"${ca}><img src="${(c.imgs&&c.imgs[best])||c.img}"></div><div>${c.nome}</div><div class="stelle" style="font-size:11px">${"★".repeat(st)}</div><div class="dots">${[0,1,2,3].map(k=>`<span class="${S.col[s+"_"+k]?'d'+k:''}"></span>`).join("")}</div></div>`}
 /* ---------- MUSICA (la stessa di Sfidora) e VERSI degli Zodini ---------- */
 const MUSICA_ATTIVA=true;
 const MUS={ctx:null,gain:null,fx:null,timer:null,on:false};
@@ -433,4 +443,5 @@ function zst(e,d){if(!ZST)return;const f=()=>{try{umami.track(e,Object.assign({z
 if(JR){sott.textContent="ZODINI JUNIOR · modalità ragazzi";prob.innerHTML="<b>Modalità ragazzi</b><br>Domande facili, con 2 giuste su 4 si vince. Qui si trovano gli <b>Zodini Junior</b>, i cuccioli degli Zodini: hanno un album e una conchiglia tutti loro. Gli Zodini dei grandi si trovano solo nella modalità normale."}
 serie();save();show("home");zst("z_entra",{ser:S.ser?S.ser.n:0});
 function avvisoBonus(){if(S.bonusMsg||S.serMsg){const t=document.createElement("div");t.className="card0";t.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:9;text-align:center;background:#13243f";t.textContent=S.serMsg?"🔥 7 giorni di fila: +3 alla conchiglia!":"🐚 Il punto che hai vinto nel quiz è entrato nella tua conchiglia!";document.body.appendChild(t);setTimeout(()=>t.remove(),3500);delete S.bonusMsg;delete S.serMsg;save()}}avvisoBonus();
+passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setTimeout(()=>chiedi("🐉 È diventato grande!",`${n>1?n+" tuoi Zodini sono cresciuti":"Un tuo Zodino è cresciuto"} per 3 anni e adesso ${n>1?"sono grandi":"è grande"} come quelli dei grandi.<br>Lo trovi anche nell'<b>album dei grandi</b>!`,"Che bello! 🎉","Chiudi",()=>{}),800)}
 </script></body></html>
