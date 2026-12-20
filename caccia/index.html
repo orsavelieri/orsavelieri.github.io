@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sfidora – La Caccia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0,#1d5a92,#0b2342 70%);color:#fff;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;padding:14px 14px 40px}
+h1{font-size:24px;text-align:center;letter-spacing:2px}h1 small{display:block;font-size:12px;opacity:.65;font-weight:500;letter-spacing:1px}
+.top{display:flex;gap:8px;margin:12px 0}
+.pill{flex:1;background:#ffffff14;border-radius:14px;padding:8px;text-align:center;font-size:12px;opacity:.95}
+.pill b{display:block;font-size:20px}
+.pill.oro b{color:#ffd34d}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:800;margin:9px 0;cursor:pointer;background:#ffd34d;color:#13243f}
+.btn.sec{background:#ffffff1c;color:#fff;font-weight:700}
+.btn.alt{background:linear-gradient(90deg,#ffd34d,#ffb703);}
+.btn:disabled{opacity:.35}
+.card0{background:#ffffff12;border-radius:16px;padding:12px;font-size:13px;line-height:1.55;margin:10px 0}
+.hide{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.c{aspect-ratio:1;border-radius:12px;background:linear-gradient(#2f74b8,#1f5b96);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;user-select:none;transition:transform .15s}
+.c.open{background:#fff;transform:scale(1.04)}.c.done{background:#7ee0b8;opacity:.55}
+.reveal{text-align:center}
+.fig{position:relative;width:270px;height:270px;margin:14px auto;border-radius:26px;overflow:hidden}
+.fig img{width:100%;height:100%;object-fit:cover;display:block}
+.fig.r1{box-shadow:0 0 28px #7fd8ff}.fig.r1 img{filter:saturate(1.25) brightness(1.06)}
+.fig.r1:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff70 48%,transparent 62%);background-size:250% 100%;animation:sh 2.2s infinite}
+.fig.r2{box-shadow:0 0 40px #b48cff}.fig.r2 img{filter:saturate(1.3) hue-rotate(-12deg) brightness(.92)}
+.fig.r2:after{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 85%,#fff,transparent),linear-gradient(#2a1660aa,#0b123f88);mix-blend-mode:screen;animation:tw 1.6s infinite alternate}
+.fig.r3{box-shadow:0 0 70px #fff,0 0 30px #8ff}.fig.r3 img{opacity:.82;filter:saturate(1.6) contrast(1.05);animation:iri 2.4s infinite alternate}
+.fig.r4{box-shadow:0 0 90px #ffd34d,0 0 30px #fff;border:3px solid #ffd34d}.fig.r4 img{filter:saturate(1.3) contrast(1.1);animation:iri 1.6s infinite alternate}.fig.r4:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffe9a0aa 48%,transparent 62%);background-size:250% 100%;animation:sh 1.4s infinite}
+.fig.r3:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#a8fff455,#ffffff22,#c7a6ff55)}
+@keyframes sh{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+@keyframes iri{from{filter:hue-rotate(0) saturate(1.5)}to{filter:hue-rotate(50deg) saturate(1.9)}}
+.tag{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px;letter-spacing:1.5px}
+.t0{background:#d9dde8;color:#223}.t1{background:#5ccbff;color:#012}.t2{background:#9d6bff}.t3{background:linear-gradient(90deg,#ff9a9e,#fecf7a,#a8fff4,#8fb6ff,#e59bff);color:#123}.t4{background:#111;color:#ffd700;border:2px solid #ffd700}
+.frase{font-style:italic;opacity:.9;margin:8px 10px;font-size:15px}
+.bio{font-size:13px;opacity:.75;margin:6px 12px;line-height:1.45}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.slot{background:#ffffff12;border-radius:14px;padding:6px;text-align:center;font-size:11px;cursor:pointer}
+.slot .fig{width:100%;height:auto;aspect-ratio:1;margin:0;border-radius:10px}
+.slot img.no{filter:brightness(0) opacity(.3)!important}
+.dots{margin-top:4px}.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffffff28;margin:0 1px}
+.dots span.d0{background:#d9dde8}.dots span.d1{background:#5ccbff}.dots span.d2{background:#9d6bff}.dots span.d3{background:#ffe08a}
+.mine{outline:2px solid #ffd34d}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}td{padding:4px 2px;border-bottom:1px solid #ffffff18}
+#evento{position:fixed;inset:0;background:radial-gradient(circle,#2b1a6b,#06081c);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#evento h2{font-size:30px;letter-spacing:3px;color:#ffd34d;text-shadow:0 0 20px #ffb703;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.conf{position:fixed;top:-20px;font-size:22px;animation:fall linear forwards;z-index:10;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.small{font-size:11px;opacity:.55;text-align:center;margin-top:12px;line-height:1.5}
+select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
+.bar{height:7px;background:#ffffff20;border-radius:4px;overflow:hidden;margin:4px 0 8px}.bar div{height:100%;background:#ffd34d}
+</style></head><body><div id="app">
+<h1>SFIDORA<small>LA CACCIA · 1ª ondata</small></h1>
+
+<div id="segno" class="hide reveal">
+ <div class="card0" style="font-size:15px;margin-top:20px">Di che segno sei?<br><span style="opacity:.7;font-size:13px">Scegli giorno e mese del compleanno. Il gioco salva solo il segno, niente altro.</span></div>
+ <select id="gg"></select><select id="mm"></select>
+ <button class="btn" onclick="setSegno()">Conferma</button>
+</div>
+
+<div id="home" class="hide">
+ <div class="top">
+  <div class="pill"><b id="tr">0</b>tracce</div>
+  <div class="pill oro"><b id="to">0</b>tracce d'oro</div>
+  <div class="pill"><b id="pe">3</b>pesche settimana</div>
+ </div>
+ <button class="btn" onclick="start()">⚓ Gioca la sfida</button>
+ <button class="btn sec" id="bn" onclick="pesca(0)">🎣 Pesca normale · 5 tracce</button>
+ <button class="btn alt" id="ba" onclick="pesca(1)">🌊 Pesca d'altura · 2 tracce d'oro</button>
+ <button class="btn sec" onclick="show('albumv')">📖 Il mio album</button>
+ <div class="card0" id="ciur"></div>
+ 
+ <div class="card0"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
+</div>
+
+<div id="game" class="hide">
+ <div style="text-align:center;font-size:14px">Trova tutte le coppie con meno errori possibile.<br><span style="opacity:.7">0-2 errori = PERFETTA (+1 traccia d'oro)</span></div>
+ <div style="text-align:center;margin-top:6px">Errori: <b id="err">0</b></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<div id="rev" class="reveal hide"></div>
+<div id="albumv" class="hide">
+ <div class="card0" id="albstat"></div>
+ <div class="album" id="album"></div>
+ <div class="card0"><b>Probabilità vere</b>
+ <table><tr><td>Adesso</td><td><b>1ª ondata · "Il porto si sveglia"</b>: si trovano Comuni e Rari</td></tr>
+ <tr><td>Pesca normale</td><td>Comune 88% · Raro 12% · un Raro è garantito entro 15 pesche</td></tr>
+ <tr><td>Segno</td><td>tutto a caso: ogni segno 1 su 12, Sole o Luna metà e metà</td></tr>
+ <tr><td>Fatica</td><td>Perfetta = 2 tracce · Bella = 1 · pesca normale 12 tracce (6–12 partite) · massimo 3 pesche a settimana · 1 traccia d'oro ogni 15 partite (conservale: servono dalla 3ª ondata)</td></tr>
+ <tr><td>In arrivo</td><td>2ª ondata Rarissimi (1,8%) · 3ª ondata Rarissimissimi (0,2%, 1 su 500) e pesca d'altura · poi OFIUCO, il super raro. Le date si annunciano 2 settimane prima.</td></tr></table>
+ <div id="garanzie" style="margin-top:8px"></div></div>
+ <div class="card0"><b>Come funziona la pesca</b><br><b>La pesca è gratis.</b> Le pesche si guadagnano solo giocando, al massimo 3 a settimana. Non si comprano e non si vincono soldi o premi veri.<br>Le probabilità scritte qui sopra sono quelle vere del gioco.<br>I pupazzi esistono solo nel gioco: non hanno valore in denaro e non si vendono.<br>Sfidora è gratuito e senza pubblicità. Prenditi pause: il gioco ti aspetta.</div>
+ <button class="btn sec" onclick="show('home')">Indietro</button>
+</div>
+<div class="small">Gratis · niente soldi, niente pubblicità · i dati restano sul tuo telefono · pupazzi disegnati con l'aiuto dell'IA, scelti e ritoccati da Orsa Velieri<br><a href="/" style="color:#ffd34d">← Torna a Sfidora</a></div>
+</div>
+<div id="evento" class="hide"></div>
+<script>
+const COL=[{"id": "01_Ariete", "nome": "Scintillo Sole", "segno": "Ariete", "simbolo": "♈", "date": "21 marzo – 19 aprile", "ciurma": "Sole", "dote": "Coraggio", "colore": "blu notte", "bio": "Parte sempre per primo, anche quando non sa dove sta andando. Ha due cornine d'oro e una stellina che non presta a nessuno. Il suo difetto? Non aspetta mai il proprio turno.", "frase": "Ariete, tu non aspetti che succeda: la fai succedere.", "ver": "Sole", "imgs": ["img/01_Ariete_sole_r0.jpg", "img/01_Ariete_sole_r1.jpg"], "img": "img/01_Ariete_sole_r0.jpg"}, {"id": "01_Ariete", "nome": "Scintillo Luna", "segno": "Ariete", "simbolo": "♈", "date": "21 marzo – 19 aprile", "ciurma": "Sole", "dote": "Coraggio", "colore": "blu notte", "bio": "Parte sempre per primo, anche quando non sa dove sta andando. Ha due cornine d'oro e una stellina che non presta a nessuno. Il suo difetto? Non aspetta mai il proprio turno.", "frase": "Ariete, tu non aspetti che succeda: la fai succedere.", "ver": "Luna", "imgs": ["img/01_Ariete_luna_r0.jpg", "img/01_Ariete_luna_r1.jpg"], "img": "img/01_Ariete_luna_r0.jpg"}, {"id": "02_Toro", "nome": "Coccola Sole", "segno": "Toro", "simbolo": "♉", "date": "20 aprile – 20 maggio", "ciurma": "Luna", "dote": "Amore", "colore": "bordeaux", "bio": "Tiene stretto il suo cuore di madreperla e non lo molla per niente al mondo. Ama le cose belle, le coccole e i pisolini lunghi. Il suo difetto? Se ha deciso, non lo smuovi nemmeno con una mareggiata.", "frase": "Toro, quello che ami lo proteggi per sempre: è la tua forza più bella.", "ver": "Sole", "imgs": ["img/02_Toro_sole_r0.jpg", "img/02_Toro_sole_r1.jpg"], "img": "img/02_Toro_sole_r0.jpg"}, {"id": "02_Toro", "nome": "Coccola Luna", "segno": "Toro", "simbolo": "♉", "date": "20 aprile – 20 maggio", "ciurma": "Luna", "dote": "Amore", "colore": "bordeaux", "bio": "Tiene stretto il suo cuore di madreperla e non lo molla per niente al mondo. Ama le cose belle, le coccole e i pisolini lunghi. Il suo difetto? Se ha deciso, non lo smuovi nemmeno con una mareggiata.", "frase": "Toro, quello che ami lo proteggi per sempre: è la tua forza più bella.", "ver": "Luna", "imgs": ["img/02_Toro_luna_r0.jpg", "img/02_Toro_luna_r1.jpg"], "img": "img/02_Toro_luna_r0.jpg"}, {"id": "03_Gemelli", "nome": "Pin e Pon Sole", "segno": "Gemelli", "simbolo": "♊", "date": "21 maggio – 20 giugno", "ciurma": "Sole", "dote": "Amicizia", "colore": "azzurro cielo", "bio": "Sono due, ma sembrano uno solo quando ridono. Finiscono le frasi l'uno dell'altro e cambiano idea dieci volte al minuto. Il loro difetto? Non sono mai d'accordo su chi è nato prima.", "frase": "Gemelli, con te nessuno si annoia: porti sempre una storia nuova.", "ver": "Sole", "imgs": ["img/03_Gemelli_sole_r0.jpg", "img/03_Gemelli_sole_r1.jpg"], "img": "img/03_Gemelli_sole_r0.jpg"}, {"id": "03_Gemelli", "nome": "Pin e Pon Luna", "segno": "Gemelli", "simbolo": "♊", "date": "21 maggio – 20 giugno", "ciurma": "Sole", "dote": "Amicizia", "colore": "azzurro cielo", "bio": "Sono due, ma sembrano uno solo quando ridono. Finiscono le frasi l'uno dell'altro e cambiano idea dieci volte al minuto. Il loro difetto? Non sono mai d'accordo su chi è nato prima.", "frase": "Gemelli, con te nessuno si annoia: porti sempre una storia nuova.", "ver": "Luna", "imgs": ["img/03_Gemelli_luna_r0.jpg", "img/03_Gemelli_luna_r1.jpg"], "img": "img/03_Gemelli_luna_r0.jpg"}, {"id": "04_Cancro", "nome": "Chelina Sole", "segno": "Cancro", "simbolo": "♋", "date": "21 giugno – 22 luglio", "ciurma": "Luna", "dote": "Amicizia", "colore": "corallo", "bio": "Saluta tutti con la chela e ricorda i compleanni di ogni pesce del porto. Ha un guscio duro e un cuore morbidissimo. Il suo difetto? Si commuove anche per le onde che vanno via.", "frase": "Cancro, chi ti ha come amico ha già trovato casa.", "ver": "Sole", "imgs": ["img/04_Cancro_sole_r0.jpg", "img/04_Cancro_sole_r1.jpg"], "img": "img/04_Cancro_sole_r0.jpg"}, {"id": "04_Cancro", "nome": "Chelina Luna", "segno": "Cancro", "simbolo": "♋", "date": "21 giugno – 22 luglio", "ciurma": "Luna", "dote": "Amicizia", "colore": "corallo", "bio": "Saluta tutti con la chela e ricorda i compleanni di ogni pesce del porto. Ha un guscio duro e un cuore morbidissimo. Il suo difetto? Si commuove anche per le onde che vanno via.", "frase": "Cancro, chi ti ha come amico ha già trovato casa.", "ver": "Luna", "imgs": ["img/04_Cancro_luna_r0.jpg", "img/04_Cancro_luna_r1.jpg"], "img": "img/04_Cancro_luna_r0.jpg"}, {"id": "05_Leone", "nome": "Soletto Sole", "segno": "Leone", "simbolo": "♌", "date": "23 luglio – 22 agosto", "ciurma": "Sole", "dote": "Ricchezza", "colore": "ambra dorata", "bio": "Ha una criniera che splende anche di notte e una monetina d'oro sempre in tasca. Entra in scena come se ci fosse un applauso. Il suo difetto? Si specchia in ogni pozzanghera.", "frase": "Leone, quando entri tu si accende la luce: non spegnerla mai.", "ver": "Sole", "imgs": ["img/05_Leone_sole_r0.jpg", "img/05_Leone_sole_r1.jpg"], "img": "img/05_Leone_sole_r0.jpg"}, {"id": "05_Leone", "nome": "Soletto Luna", "segno": "Leone", "simbolo": "♌", "date": "23 luglio – 22 agosto", "ciurma": "Sole", "dote": "Ricchezza", "colore": "ambra dorata", "bio": "Ha una criniera che splende anche di notte e una monetina d'oro sempre in tasca. Entra in scena come se ci fosse un applauso. Il suo difetto? Si specchia in ogni pozzanghera.", "frase": "Leone, quando entri tu si accende la luce: non spegnerla mai.", "ver": "Luna", "imgs": ["img/05_Leone_luna_r0.jpg", "img/05_Leone_luna_r1.jpg"], "img": "img/05_Leone_luna_r0.jpg"}, {"id": "06_Vergine", "nome": "Spighetta Sole", "segno": "Vergine", "simbolo": "♍", "date": "23 agosto – 22 settembre", "ciurma": "Luna", "dote": "Benessere", "colore": "verde salvia", "bio": "Porta una coroncina di fiorellini sistemati uno per uno. Sa sempre dove sono le cose, anche quelle degli altri. Il suo difetto? Mette in ordine perfino le conchiglie sulla spiaggia.", "frase": "Vergine, nei dettagli che gli altri non vedono, tu trovi la bellezza.", "ver": "Sole", "imgs": ["img/06_Vergine_sole_r0.jpg", "img/06_Vergine_sole_r1.jpg"], "img": "img/06_Vergine_sole_r0.jpg"}, {"id": "06_Vergine", "nome": "Spighetta Luna", "segno": "Vergine", "simbolo": "♍", "date": "23 agosto – 22 settembre", "ciurma": "Luna", "dote": "Benessere", "colore": "verde salvia", "bio": "Porta una coroncina di fiorellini sistemati uno per uno. Sa sempre dove sono le cose, anche quelle degli altri. Il suo difetto? Mette in ordine perfino le conchiglie sulla spiaggia.", "frase": "Vergine, nei dettagli che gli altri non vedono, tu trovi la bellezza.", "ver": "Luna", "imgs": ["img/06_Vergine_luna_r0.jpg", "img/06_Vergine_luna_r1.jpg"], "img": "img/06_Vergine_luna_r0.jpg"}, {"id": "07_Bilancia", "nome": "Piuma Sole", "segno": "Bilancia", "simbolo": "♎", "date": "23 settembre – 22 ottobre", "ciurma": "Sole", "dote": "Amore", "colore": "rosa antico", "bio": "Tiene in equilibrio una bilancina d'oro e mette pace tra tutti i pesci litigiosi. Ama le cose giuste e le cose belle. Il suo difetto? Per scegliere un gelato ci mette tutto il pomeriggio.", "frase": "Bilancia, dove arrivi tu tornano l'armonia e la pace.", "ver": "Sole", "imgs": ["img/07_Bilancia_sole_r0.jpg", "img/07_Bilancia_sole_r1.jpg"], "img": "img/07_Bilancia_sole_r0.jpg"}, {"id": "07_Bilancia", "nome": "Piuma Luna", "segno": "Bilancia", "simbolo": "♎", "date": "23 settembre – 22 ottobre", "ciurma": "Sole", "dote": "Amore", "colore": "rosa antico", "bio": "Tiene in equilibrio una bilancina d'oro e mette pace tra tutti i pesci litigiosi. Ama le cose giuste e le cose belle. Il suo difetto? Per scegliere un gelato ci mette tutto il pomeriggio.", "frase": "Bilancia, dove arrivi tu tornano l'armonia e la pace.", "ver": "Luna", "imgs": ["img/07_Bilancia_luna_r0.jpg", "img/07_Bilancia_luna_r1.jpg"], "img": "img/07_Bilancia_luna_r0.jpg"}, {"id": "08_Scorpione", "nome": "Punzecchio Sole", "segno": "Scorpione", "simbolo": "♏", "date": "23 ottobre – 21 novembre", "ciurma": "Luna", "dote": "Coraggio", "colore": "prugna", "bio": "Ha un pungiglione minuscolo sulla coda e uno sguardo che capisce tutto. Custodisce i segreti meglio di uno scrigno. Il suo difetto? Fa finta di non essere curioso, ma lo è tantissimo.", "frase": "Scorpione, la tua forza è profonda come il mare: chi ti conosce non ti dimentica.", "ver": "Sole", "imgs": ["img/08_Scorpione_sole_r0.jpg", "img/08_Scorpione_sole_r1.jpg"], "img": "img/08_Scorpione_sole_r0.jpg"}, {"id": "08_Scorpione", "nome": "Punzecchio Luna", "segno": "Scorpione", "simbolo": "♏", "date": "23 ottobre – 21 novembre", "ciurma": "Luna", "dote": "Coraggio", "colore": "prugna", "bio": "Ha un pungiglione minuscolo sulla coda e uno sguardo che capisce tutto. Custodisce i segreti meglio di uno scrigno. Il suo difetto? Fa finta di non essere curioso, ma lo è tantissimo.", "frase": "Scorpione, la tua forza è profonda come il mare: chi ti conosce non ti dimentica.", "ver": "Luna", "imgs": ["img/08_Scorpione_luna_r0.jpg", "img/08_Scorpione_luna_r1.jpg"], "img": "img/08_Scorpione_luna_r0.jpg"}, {"id": "09_Sagittario", "nome": "Frecciolo Sole", "segno": "Sagittario", "simbolo": "♐", "date": "22 novembre – 21 dicembre", "ciurma": "Sole", "dote": "Fortuna", "colore": "verde bosco", "bio": "Ha un arco d'oro e mira sempre all'orizzonte più lontano. Ogni giorno è un'avventura nuova. Il suo difetto? Parte per un viaggio e si dimentica di dirlo a tutti.", "frase": "Sagittario, la fortuna ti segue perché tu vai sempre avanti.", "ver": "Sole", "imgs": ["img/09_Sagittario_sole_r0.jpg", "img/09_Sagittario_sole_r1.jpg"], "img": "img/09_Sagittario_sole_r0.jpg"}, {"id": "09_Sagittario", "nome": "Frecciolo Luna", "segno": "Sagittario", "simbolo": "♐", "date": "22 novembre – 21 dicembre", "ciurma": "Sole", "dote": "Fortuna", "colore": "verde bosco", "bio": "Ha un arco d'oro e mira sempre all'orizzonte più lontano. Ogni giorno è un'avventura nuova. Il suo difetto? Parte per un viaggio e si dimentica di dirlo a tutti.", "frase": "Sagittario, la fortuna ti segue perché tu vai sempre avanti.", "ver": "Luna", "imgs": ["img/09_Sagittario_luna_r0.jpg", "img/09_Sagittario_luna_r1.jpg"], "img": "img/09_Sagittario_luna_r0.jpg"}, {"id": "10_Capricorno", "nome": "Scoglio Sole", "segno": "Capricorno", "simbolo": "♑", "date": "22 dicembre – 19 gennaio", "ciurma": "Luna", "dote": "Ricchezza", "colore": "grafite argento", "bio": "Ha le corna da capra e la coda da pesce, come la vera costellazione del Capricorno. Sale piano piano, ma arriva sempre in cima. Il suo difetto? Non si concede mai una vacanza.", "frase": "Capricorno, passo dopo passo arrivi dove gli altri non osano.", "ver": "Sole", "imgs": ["img/10_Capricorno_sole_r0.jpg", "img/10_Capricorno_sole_r1.jpg"], "img": "img/10_Capricorno_sole_r0.jpg"}, {"id": "10_Capricorno", "nome": "Scoglio Luna", "segno": "Capricorno", "simbolo": "♑", "date": "22 dicembre – 19 gennaio", "ciurma": "Luna", "dote": "Ricchezza", "colore": "grafite argento", "bio": "Ha le corna da capra e la coda da pesce, come la vera costellazione del Capricorno. Sale piano piano, ma arriva sempre in cima. Il suo difetto? Non si concede mai una vacanza.", "frase": "Capricorno, passo dopo passo arrivi dove gli altri non osano.", "ver": "Luna", "imgs": ["img/10_Capricorno_luna_r0.jpg", "img/10_Capricorno_luna_r1.jpg"], "img": "img/10_Capricorno_luna_r0.jpg"}, {"id": "11_Acquario", "nome": "Zampillo Sole", "segno": "Acquario", "simbolo": "♒", "date": "20 gennaio – 18 febbraio", "ciurma": "Sole", "dote": "Benessere", "colore": "turchese", "bio": "Versa acqua fresca dalla sua anfora per chi ha sete di idee nuove. Inventa giochi che nessuno ha mai visto. Il suo difetto? Ha sempre la testa tra le nuvole.", "frase": "Acquario, le tue idee cambiano il mondo una goccia alla volta.", "ver": "Sole", "imgs": ["img/11_Acquario_sole_r0.jpg", "img/11_Acquario_sole_r1.jpg"], "img": "img/11_Acquario_sole_r0.jpg"}, {"id": "11_Acquario", "nome": "Zampillo Luna", "segno": "Acquario", "simbolo": "♒", "date": "20 gennaio – 18 febbraio", "ciurma": "Sole", "dote": "Benessere", "colore": "turchese", "bio": "Versa acqua fresca dalla sua anfora per chi ha sete di idee nuove. Inventa giochi che nessuno ha mai visto. Il suo difetto? Ha sempre la testa tra le nuvole.", "frase": "Acquario, le tue idee cambiano il mondo una goccia alla volta.", "ver": "Luna", "imgs": ["img/11_Acquario_luna_r0.jpg", "img/11_Acquario_luna_r1.jpg"], "img": "img/11_Acquario_luna_r0.jpg"}, {"id": "12_Pesci", "nome": "Sognino Sole", "segno": "Pesci", "simbolo": "♓", "date": "19 febbraio – 20 marzo", "ciurma": "Luna", "dote": "Fortuna", "colore": "lavanda", "bio": "Due pesciolini gli nuotano sempre intorno e lui abbraccia la sua perla come un tesoro. Sente quello che provano gli altri prima che lo dicano. Il suo difetto? Si addormenta mentre ti ascolta sognare.", "frase": "Pesci, il tuo cuore è grande come il mare: chi ti incontra si sente capito.", "ver": "Sole", "imgs": ["img/12_Pesci_sole_r0.jpg", "img/12_Pesci_sole_r1.jpg"], "img": "img/12_Pesci_sole_r0.jpg"}, {"id": "12_Pesci", "nome": "Sognino Luna", "segno": "Pesci", "simbolo": "♓", "date": "19 febbraio – 20 marzo", "ciurma": "Luna", "dote": "Fortuna", "colore": "lavanda", "bio": "Due pesciolini gli nuotano sempre intorno e lui abbraccia la sua perla come un tesoro. Sente quello che provano gli altri prima che lo dicano. Il suo difetto? Si addormenta mentre ti ascolta sognare.", "frase": "Pesci, il tuo cuore è grande come il mare: chi ti incontra si sente capito.", "ver": "Luna", "imgs": ["img/12_Pesci_luna_r0.jpg", "img/12_Pesci_luna_r1.jpg"], "img": "img/12_Pesci_luna_r0.jpg"}, {"id": "13_Ofiuco", "nome": "OFIUCO", "segno": "Il tredicesimo", "simbolo": "⛎", "date": "circa 30 novembre – 17 dicembre (in cielo)", "ciurma": "Sole e Luna", "dote": "Tutte le doti", "colore": "oro e blu notte", "bio": "Il Sole attraversa davvero la sua costellazione, ma l'oroscopo l'ha lasciato fuori. Porta al collo tutti e sei i portafortuna. Nessuno nasce Ofiuco: lo si trova, se si è bravissimi.", "frase": "Ofiuco, il segno che non c'è: chi ti trova ha tutto.", "imgs": [], "img": "img/01_Ariete_sole_r0.jpg"}];
+const RN=["COMUNE","RARO","RARISSIMO","RARISSIMISSIMO","SUPER RARO"];
+const RX=["Velluto","Brillante","Costellazione","Vetro di mare","Oro e notte"];
+const DOTE_EMO={Coraggio:"⭐",Amore:"❤️",Amicizia:"🤝",Ricchezza:"✨",Benessere:"☀️",Fortuna:"🍀","Tutte le doti":"👑"};
+const today=()=>new Date().toISOString().slice(0,10);
+let S=JSON.parse(localStorage.getItem("caccia5")||"null")||{segno:null,tr:0,to:0,col:{},pd:"",pn:0,pityN:0,pityA:0,pityC:0,giochi:0,primo:true};
+const PW={Coraggio:"perdona {n} errore/i nella sfida",Ricchezza:"+{n} tracce a ogni partita",Fortuna:"+{p}% di Raro nella pesca normale","Tutte le doti":"+2 a TUTTI i poteri",Benessere:"all'inizio vedi tutte le carte per {t} secondi",Amicizia:"i doppioni ti restituiscono {n} tracce in più",Amore:"la pesca normale costa {n2} tracce in meno"};
+const OFI=COL.length-1;const ONDATA=1;const MAXK=[0,1,2,3][ONDATA];
+function pow(d){return (S.ciurma||[]).reduce((a,key)=>{const[s,k]=key.split('_').map(Number);return a+(s===OFI?2:COL[s].dote===d?k+1:0)},0)}
+function descPow(d,v){return PW[d].replace('{n}',v).replace('{p}',v).replace('{n2}',Math.min(4,2*v)).replace('{t}',(v*0.5).toFixed(1))}
+function costoN(){return 12-Math.min(4,2*pow('Amore'))}
+const save=()=>{localStorage.setItem("caccia5",JSON.stringify(S));upd()};
+
+function segnoDa(g,m){const inizio=[[3,21,0],[4,20,1],[5,21,2],[6,21,3],[7,23,4],[8,23,5],[9,23,6],[10,23,7],[11,22,8],[12,22,9],[1,20,10],[2,19,11]];const v=m*100+g;let best=9,bv=-1;for(const[mm,gg,s] of inizio){const iv=mm*100+gg;if(iv<=v&&iv>bv){bv=iv;best=s}}return best}
+function setSegno(){S.segno=segnoDa(+gg.value,+mm.value);save();show("home")}
+function settimana(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}
+ tr.textContent=S.tr;to.textContent=S.to;pe.textContent=3-S.pn;
+ bn.textContent='🎣 Pesca normale · '+costoN()+' tracce';bn.disabled=S.tr<costoN()||S.pn>=3;ba.disabled=ONDATA<3||S.to<2||S.pn>=3;if(ONDATA<3)ba.textContent="🌊 Pesca d'altura · si apre con la 3ª ondata";
+ ciuraUpd();if(false){const c=COL[S.segno];const have=[0,1,2,3].filter(k=>S.col[S.segno+"_"+k]);
+ tuo.innerHTML=`Il tuo segno: <b>${c.simbolo} ${c.segno}</b> · ${c.nome}<br><span style="opacity:.75">${have.length?"Ce l'hai in "+have.map(k=>RN[k].toLowerCase()).join(", "):"Non l'hai ancora trovato. È il più difficile, perché è tuo."}</span>`;}}
+function ciuraUpd(){const c=S.ciurma||[];ciur.innerHTML='<b>La tua ciurma</b> ('+c.length+'/3)<br>'+(c.length?c.map(key=>{const[s,k]=key.split('_').map(Number);const x=COL[s];return '• '+x.nome+' '+x.simbolo+' <span class="tag t'+k+'" style="font-size:9px;padding:2px 7px">'+RN[k]+'</span><br><span style="opacity:.75">'+(DOTE_EMO[x.dote]||'')+' '+x.dote+': '+descPow(x.dote,k+1)+'</span>'}).join('<br>'):'<span style="opacity:.75">Vuota. Apri l\'album, tocca un pupazzo e mettilo nella ciurma: ognuno ti dà un potere, e più è raro più è forte.</span>')}
+function toggleC(key){S.ciurma=S.ciurma||[];const i=S.ciurma.indexOf(key);if(i>=0)S.ciurma.splice(i,1);else{if(S.ciurma.length>=3){alert('La ciurma ha 3 posti: togline uno prima.');return}S.ciurma.push(key)}save();const[s,k]=key.split('_').map(Number);mostra(s,k,false)}
+function show(id){["segno","home","game","rev","albumv"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));if(id==="albumv")album();upd();scrollTo(0,0)}
+let flip=[],pairs,errs,N;
+function start(){N=8;const em=["🐚","🌊","⭐","🐠","🦀","⚓","🧭","🪸","🐙","🦑"].slice(0,N);
+ const deck=[...em,...em].sort(()=>Math.random()-.5);grid.innerHTML="";pairs=0;errs=0;flip=[];err.textContent=0;
+ deck.forEach(e=>{const c=document.createElement("div");c.className="c";c.dataset.e=e;c.onclick=()=>tap(c);grid.appendChild(c)});show("game");const b=pow('Benessere');if(b){const cs=[...grid.children];cs.forEach(c=>{c.classList.add('open');c.textContent=c.dataset.e});flip=[1,1];setTimeout(()=>{cs.forEach(c=>{c.classList.remove('open');c.textContent=''});flip=[]},b*500)}}
+function tap(c){if(c.classList.contains("open")||c.classList.contains("done")||flip.length==2)return;
+ c.classList.add("open");c.textContent=c.dataset.e;flip.push(c);
+ if(flip.length==2){const[a,b]=flip;if(a.dataset.e==b.dataset.e){a.className=b.className="c done";flip=[];if(++pairs==N)fine()}
+ else{errs++;err.textContent=errs;setTimeout(()=>{a.className=b.className="c";a.textContent=b.textContent="";flip=[]},600)}}}
+function fine(){S.giochi++;let t,o=0,msg;const perd=Math.min(errs,pow('Coraggio'));errs-=perd;
+ if(errs<=2){t=2;msg="PERFETTA!"}else if(errs<=6){t=1;msg="Bella partita"}else{t=0;msg="Finita: serve meno di 7 errori per guadagnare"}
+ if(S.giochi%15===0){o++;}const ric=pow('Ricchezza');t+=ric;
+ if(S.primo&&S.giochi===1){t=Math.max(t,costoN())}
+ S.tr+=t;S.to+=o;save();
+ rev.innerHTML=`<h2 style="margin-top:30px">${msg}</h2><p style="margin:10px;opacity:.85">Errori: ${errs}${perd?' ('+perd+' perdonati dal Coraggio)':''}${ric?' · +'+ric+' tracce dalla Ricchezza':''}</p>
+ <div class="top"><div class="pill"><b>+${t}</b>tracce</div><div class="pill oro"><b>+${o}</b>tracce d'oro</div></div>
+ ${S.primo?'<div class="card0">La prima pesca è un regalo: prova subito!</div>':''}
+ <button class="btn" onclick="${S.tr>=5&&S.pn<3?'pesca(0)':'start()'}">${S.tr>=5&&S.pn<3?'🎣 Pesca ora':'Un\'altra sfida'}</button><button class="btn sec" onclick="show('home')">Porto</button>`;show("rev")}
+function estraiSegno(){return Math.floor(Math.random()*OFI)}
+function pesca(alt){if(S.pn>=3)return;let k;
+ if(alt){if(S.to<2)return;S.to-=2;S.pityA++;const r=Math.random();k=r<.002?4:r<.05?3:r<.25?2:1;if(S.pityA>=25&&k<2)k=2;if(k>=2)S.pityA=0}
+ else{if(S.tr<costoN())return;S.tr-=costoN();S.pityN++;const r=Math.random();k=ONDATA===1?(r<.12+.01*pow('Fortuna')?1:0):ONDATA===2?(r<.02?2:r<.12+.01*pow('Fortuna')?1:0):(r<.002?3:r<.02?2:r<.12+.01*pow('Fortuna')?1:0);if(S.pityN>=15&&k<1)k=1;if(k>=1)S.pityN=0}
+ let s=k===4?OFI:estraiSegno();
+ if(S.primo){k=0;S.primo=false}
+ S.pn++;const key=s+"_"+k;const nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(!nuovo)S.tr+=1+pow('Amicizia');save();
+ if(k>=2)evento(s,k,nuovo);else mostra(s,k,nuovo)}
+function figura(c,k,cls=""){return `<div class="fig r${k} ${cls}"><img src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}"></div>`}
+function mostra(s,k,nuovo){const c=COL[s];
+ rev.innerHTML=`<div style="opacity:.8;margin-top:6px">Dall'acqua sale…</div>${figura(c,k)}
+ <span class="tag t${k}">${RN[k]}</span> <span style="font-size:12px;opacity:.7">${RX[k]}</span>
+ <h2 style="margin-top:8px">${c.nome}</h2><div>${c.simbolo} ${c.segno} · ${DOTE_EMO[c.dote]||""} ${c.dote}</div>
+ <div class="frase">“${c.frase}”</div><div class="bio">${c.bio}</div>
+ <div style="margin:6px">${nuovo?"✨ NUOVO nel tuo album!":"Doppione: ti restituisce 1 traccia"}</div>
+ <div class="card0" style="text-align:left">${DOTE_EMO[c.dote]||''} <b>Potere ${c.dote}</b>: ${descPow(c.dote,k+1)}</div>${S.col[s+'_'+k]?`<button class="btn alt" onclick="toggleC('${s}_${k}')">${(S.ciurma||[]).includes(s+'_'+k)?'Togli dalla ciurma':'⚓ Metti nella ciurma'}</button>`:''}<button class="btn" onclick="cartolina(${s},${k})">📮 Manda la cartolina</button>
+ <button class="btn sec" onclick="show('home')">Torna al porto</button>`;show("rev")}
+function evento(s,k,nuovo){const c=COL[s];const p=k===4?"1 pesca d'altura su 500 · quasi nessuno ce l'ha":k===3?"1 pesca su 500":"1 pesca su 55";
+ evento_el=document.getElementById("evento");
+ evento_el.innerHTML=`<div style="opacity:.8;letter-spacing:4px;font-size:13px">EVENTO NEL PORTO</div><h2>${RN[k]}!</h2>${figura(c,k)}
+ <h3>${c.nome} · ${c.simbolo} ${c.segno}</h3><div style="opacity:.8;font-size:13px;margin:6px">${RX[k]} · esce ${p}</div>
+ <div class="frase">“${c.frase}”</div>
+ <button class="btn" onclick="cartolina(${s},${k})">📮 Fallo vedere a un amico</button><button class="btn sec" onclick="chiudiEv(${s},${k},${nuovo})">Continua</button>`;
+ evento_el.classList.remove("hide");for(let i=0;i<60;i++){const d=document.createElement("div");d.className="conf";d.textContent=["✨","⭐","🐚","💎","🌟"][i%5];d.style.left=Math.random()*100+"vw";d.style.animationDuration=(2+Math.random()*3)+"s";d.style.animationDelay=Math.random()+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}}
+function chiudiEv(s,k,n){document.getElementById("evento").classList.add("hide");mostra(s,k,n)}
+function album(){const n=Object.keys(S.col).length;albstat.innerHTML=`Trovati <b>${n}</b> su 96 (12 segni × Sole e Luna × 4 rarità) · più OFIUCO, il super raro`;
+ album_el=document.getElementById("album");album_el.innerHTML="";
+ COL.forEach((c,s)=>{const have=[0,1,2,3].map(k=>!!S.col[s+"_"+k]);const any=have.some(x=>x);const best=have.lastIndexOf(true);
+ if(s===OFI){const o=!!S.col[OFI+'_4'];album_el.innerHTML+=`<div class="slot" onclick="${o?'mostra(OFI,4,false)':''}"><div class="fig r${o?4:0}"><img class="${o?'':'no'}" src="${c.img}"></div><div><b>${o?'OFIUCO':'???'}</b></div><div style="opacity:.6">SUPER RARO · 1 su 500</div></div>`;return}
+ album_el.innerHTML+=`<div class="slot " onclick="${any?`mostra(${s},${best},false)`:''}"><div class="fig r${any?best:0}"><img class="${any?'':'no'}" src="${any?((c.imgs&&c.imgs[best])||c.img):c.img}"></div><div>${any?c.nome:"???"} ${c.simbolo}</div><div class="dots">${[0,1,2,3].map(k=>`<span class="${have[k]?'d'+k:''}"></span>`).join("")}</div></div>`});
+ garanzie.innerHTML=`<b>Garanzie oneste</b><br>Raro garantito tra <b>${15-S.pityN}</b> pesche normali<br>Su Rarissimissimo e Ofiuco <b>nessuna garanzia</b>: come le carte più rare, o ti capita o no.`}
+function cartolina(s,k){const c=COL[s];const cv=document.createElement("canvas");cv.width=720;cv.height=960;const x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,"#1d5a92");g.addColorStop(1,"#0b2342");x.fillStyle=g;x.fillRect(0,0,720,960);
+ const im=new Image();im.onload=()=>{x.save();x.beginPath();x.roundRect(110,120,500,500,40);x.clip();x.drawImage(im,110,120,500,500);x.restore();
+ x.fillStyle="#fff";x.textAlign="center";x.font="900 34px system-ui";x.fillText("L'HO TROVATO!",360,80);
+ x.font="800 52px system-ui";x.fillText(c.nome,360,700);x.font="500 28px system-ui";x.fillText(c.simbolo+" "+c.segno+" · "+RN[k],360,748);
+ x.font="italic 24px system-ui";x.fillStyle="#ffffffcc";x.fillText("“"+c.frase+"”",360,800,660);
+ x.fillStyle="#ffd34d";x.font="900 30px system-ui";x.fillText("SFIDORA",360,890);x.fillStyle="#ffffff99";x.font="20px system-ui";x.fillText(new Date().toLocaleDateString("it-IT"),360,925);
+ cv.toBlob(b=>{const f=new File([b],"sfidora-"+c.nome+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"L'ho trovato su Sfidora!"}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})};im.src=(c.imgs&&c.imgs[k])||c.img}
+for(let i=1;i<=31;i++)gg.innerHTML+=`<option>${i}</option>`;["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"].forEach((m,i)=>mm.innerHTML+=`<option value="${i+1}">${m}</option>`);
+let album_el,evento_el;show("home");
+</script></body></html>
