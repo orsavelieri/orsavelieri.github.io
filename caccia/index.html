@@ -82,11 +82,11 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 
 <div id="home" class="hide">
  <div id="homeComp"></div>
- <button class="btn" style="font-size:24px;padding:20px" onclick="gioca()" id="btnG"></button>
+ <button class="btn" style="font-size:24px;padding:20px" onclick="tastoG()" id="btnG"></button>
  <div class="card0" id="conch"></div>
  <div id="boss"></div>
- <button class="btn sec" onclick="show('albumv')">📖 Album degli Zodini</button>
- <div class="card0"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
+ <button class="btn sec" id="btnAlb" onclick="show('albumv')">📖 Album degli Zodini</button>
+ <div class="card0" id="boll"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
 </div>
 
 <div id="quiz" class="hide"></div>
@@ -106,7 +106,7 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
  <div class="card0" style="font-size:12px;opacity:.85"><b>Come funziona, in breve</b><br>La prima conchiglia è un regalo. Poi vinci le sfide (almeno 3 risposte giuste su 4) e la conchiglia si riempie: vittoria +1, 4 su 4 +2, al massimo 4 punti al giorno; servono 12 punti. Quando è piena si apre e trovi uno Zodino. Si aprono al massimo 3 conchiglie a settimana, per tutti. Un doppione fa salire di una stella lo Zodino che hai già (massimo 5). Sole e Luna dello stesso segno fanno coppia: la prima volta danno +3 alla conchiglia.<br>Le probabilità scritte qui sopra sono quelle vere del gioco. Gli Zodini per ora esistono solo nel gioco: non hanno valore in denaro e non si comprano.</div>
  <button class="btn" onclick="show('home')">Torna al porto</button>
 </div>
-<div class="small">Gratis · niente soldi, niente pubblicità · i dati restano sul tuo telefono · Zodini disegnati con l'aiuto dell'IA, scelti e ritoccati da Orsa Velieri<br><a href="/" style="color:#ffd34d">← Torna a Sfidora</a></div>
+<div class="small">Gratis · niente soldi, niente pubblicità · i dati restano sul tuo telefono · Zodini disegnati con l'aiuto dell'IA, scelti e ritoccati da Orsa Velieri<br><span id="foot"><a href="/?quiz" style="color:#ffd34d;font-size:14px">🎯 Il quiz di Sfidora e le sfide agli amici →</a></span></div>
 </div>
 <div id="evento" class="hide"></div>
 <script>
@@ -149,8 +149,9 @@ function mostro(){return MOSTRI[((settN()%4)+4)%4]}
 function domenica(){return new Date().getDay()===0}
 function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if(S.co>cap)S.co=cap;
  const T=oggiT(),M=mostro();
- homeComp.innerHTML=compBox(!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]);
- btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':'4 domande: ne bastano 3 giuste'}</span>`;
+ const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
+ homeComp.innerHTML=compBox(F===0?"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te.":F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]);
+ if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:13px;font-weight:600">Tocca qui</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':'4 domande: ne bastano 3 giuste'}</span>`;
  const piena=S.co>=cap,fin=S.pn>=3;
  conch.innerHTML=`<b>🐚 La tua conchiglia</b><div class="bar" style="height:14px"><div style="width:${100*S.co/cap}%"></div></div>
  ${piena?(fin?`Piena! Hai già aperto 3 conchiglie questa settimana: questa si apre lunedì.`:`<button class="btn alt" onclick="apri()">🐚 Apri la conchiglia!</button>`):(mareaOggi().n>=MAREA?`Per oggi la conchiglia è sazia 🌙 Torna domani!`:`Ancora <b>${cap-S.co}</b> ${cap-S.co>1?"punti":"punto"} per aprirla`)}
@@ -159,6 +160,8 @@ function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if
  boss.innerHTML=domenica()?`<button class="btn alt" ${st!=="pronto"?"disabled":""} onclick="bossStart()">${M.e} SFIDA DELLA DOMENICA: ${M.n}<br><span style="font-size:13px;font-weight:600">${st==="vinto"?"Battuto! Ce n'è uno nuovo domenica prossima":st==="oggi"?"Riprova domenica prossima":"Un mostro che arriva solo la domenica: domande più difficili, ogni risposta giusta è un colpo. Se lo batti, la conchiglia prende +3"}</span></button>`
   :`<div class="card0" style="text-align:center;font-size:13px">${M.e} Domenica arriva la sfida speciale: <b>${M.n}</b>. Se lo batti, la conchiglia prende +3</div>`;
  audioIcona()}
+function fase(){return !Object.keys(S.col).length?0:!(S.giochi>0)?1:2}
+function tastoG(){if(fase()===0)apri();else gioca()}
 function indietro(){if(["quiz","game"].includes(VISTA)&&!confirm("Esci dalla partita? Questa partita non conta."))return;evento_el.classList.add("hide");show("home")}
 let VISTA="home";
 function show(id){VISTA=id;try{zModo(["quiz","game"].includes(id)?"partita":id==="apri"?"apri":"porto")}catch(e){}document.getElementById("indietro").classList.toggle("hide",id==="home"||id==="apri");["home","quiz","game","apri","rev","albumv"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));if(id==="albumv")album();upd();scrollTo(0,0)}
@@ -246,6 +249,10 @@ function lampo(k){const d=document.createElement("div");d.className="flash";d.st
  for(let i=0;i<(k?70:25);i++){const c=document.createElement("div");c.className="conf";c.textContent=["✨","⭐","🐚","💎","🌟"][i%5];c.style.left=Math.random()*100+"vw";c.style.animationDuration=(2+Math.random()*3)+"s";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
 function figura(c,k,cls="zoom"){return `<div class="fig r${k} ${cls}"><img src="${(c.imgs&&c.imgs[k])||c.img}" alt="${c.nome}"></div>`}
 function mostra(s,k,nuovo,coppia){const c=COL[s],key=s+"_"+k,st=stelle(key),cuore=cuoreKey()===key;
+ if(nuovo===true&&Object.keys(S.col).length===1&&!(S.giochi>0)){rev.innerHTML=`<div style="letter-spacing:4px;font-size:13px;opacity:.85;margin-top:6px">IL TUO PRIMO ZODINO</div>${figura(c,k)}
+ <h2 style="margin-top:8px">${c.nome}</h2><div>${c.simbolo} ${c.segno}</div><div class="frase">“${c.frase}”</div>
+ <div class="card0" style="text-align:center;font-size:16px"><b>È tuo!</b> Ora vive nel tuo porto e ti accompagna in ogni partita. Lo ritrovi sempre nell'<b>Album</b>.</div>
+ <button class="btn" style="font-size:22px;padding:18px" onclick="gioca()">▶ Gioca la prima partita</button><div style="font-size:13px;opacity:.8;margin-top:4px">4 domande: ne bastano 3 giuste per vincere</div>`;show("rev");setTimeout(()=>verso(s,k),400);return}
  rev.innerHTML=`${figura(c,k)}<span class="tag t${k}">${RN[k]}</span> <span style="font-size:12px;opacity:.7">${RX[k]}</span>
  <h2 style="margin-top:8px">${c.nome}</h2><div class="stelle">${"★".repeat(st)}${"☆".repeat(5-st)}</div><div>${c.simbolo} ${c.segno} · ${DOTE_EMO[c.dote]||""} ${c.dote}</div>
  ${nuovo===true?'<div style="margin:6px;font-weight:800">✨ NUOVO nel tuo album!</div>':nuovo===false&&st>1&&!coppia&&rev.dataset.dop?'':''}
