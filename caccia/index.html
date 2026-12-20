@@ -87,6 +87,7 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
  <div class="card0" id="conch"></div>
  <div id="boss"></div>
  <button class="btn sec" id="btnAlb" onclick="show('albumv')">📖 Album degli Zodini</button>
+ <a class="btn sec" id="btnInst" href="/?installa" style="display:none;text-decoration:none;font-size:16px">📲 Metti Sfidora sul telefono<br><span style="font-size:12px;font-weight:600">come un'app, gratis: ti guidiamo noi passo passo</span></a>
  <button class="btn sec" id="btnModo" style="font-size:15px" onclick="cambiaModo()"></button>
  <div class="card0" id="boll"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
 </div>
@@ -153,7 +154,7 @@ function mostro(){return MOSTRI[((settN()%4)+4)%4]}
 function domenica(){return new Date().getDay()===0}
 function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if(S.co>cap)S.co=cap;
  const T=oggiT(),M=mostro();
- const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");btnModo.innerHTML=JR?"🧑 Torna alla modalità grandi":"🧒 Per i più piccoli: modalità ragazzi<br><span style=\"font-size:12px;font-weight:600\">domande più semplici · in premio gli Zodini Junior</span>";if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
+ const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?"🧑 Torna alla modalità grandi":"🧒 Per i più piccoli: modalità ragazzi<br><span style=\"font-size:12px;font-weight:600\">domande più semplici · in premio gli Zodini Junior</span>";if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
  homeComp.innerHTML=compBox(F===0?(JR?"Benvenuto! Qui c'è il tuo primo Zodino Junior, il cucciolo di uno Zodino: è un regalo per te.":"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te."):F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]);
  if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:13px;font-weight:600">Tocca qui</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
  const piena=S.co>=cap,fin=S.pn>=3;
@@ -405,7 +406,7 @@ function cartolina(s,k){zst("z_cartolina",{k});const c=COL[s];const cv=document.
  x.font="800 52px system-ui";x.fillText(c.nome,360,700);x.font="500 28px system-ui";x.fillText(c.simbolo+" "+c.segno+" · "+RN[k],360,748);
  x.font="italic 24px system-ui";x.fillStyle="#ffffffcc";x.fillText("“"+c.frase+"”",360,800,660);
  x.fillStyle="#ffd34d";x.font="900 30px system-ui";x.fillText("SFIDORA",360,890);x.fillStyle="#ffffff99";x.font="20px system-ui";x.fillText(new Date().toLocaleDateString("it-IT"),360,925);
- cv.toBlob(b=>{const f=new File([b],"sfidora-"+c.nome+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"L'ho trovato su Sfidora!"}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})};im.src=(c.imgs&&c.imgs[k])||c.img}
+ cv.toBlob(b=>{const f=new File([b],"sfidora-"+c.nome+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"L'ho trovato su Sfidora, il gioco gratis degli Zodini! Gioca anche tu: https://orsavelieri.it\n📲 Non è sull'App Store: apri il link, poi su iPhone Condividi ⬆️ → «Aggiungi alla schermata Home», su Android ⋮ → «Installa app»."}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})};im.src=(c.imgs&&c.imgs[k])||c.img}
 let album_el=document.getElementById("album"),evento_el=document.getElementById("evento"),apri_el=document.getElementById("apri");
 /* statistiche anonime (Umami UE, come Sfidora; rispetta "Non contare le mie partite") */
 const ZST=window.top===window&&/orsavelieri\.it$/.test(location.hostname)&&localStorage.getItem("umami.disabled")!=="1";
