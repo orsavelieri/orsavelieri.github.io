@@ -986,7 +986,7 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
   <div class="occhiello"><span id="oggiTxt"></span><i></i></div>
   <h1 class="titolo">Sfidora</h1>
   <p class="sub">4 domande, circa 3 minuti. Poi, se vuoi, sfidi un amico.</p>
-  <a class="card porto-in" href="caccia/" id="cacciaIn"><img src="caccia/img/01_Ariete_luna_r1.jpg" alt="" width="420" height="420" decoding="async" style="object-position:50% 30%"><span class="pi"><span class="pi-k">NOVITÀ · 1ª ONDATA</span><b>Il porto degli Zodini</b><span class="pi-s">Gioca, guadagna tracce e pesca gli Zodini, i draghetti dei 12 segni. Ogni quiz con 3 o 4 risposte giuste ti dà tracce. Il Raro esce 12 volte su 100, al massimo 3 pesche a settimana.</span><span class="pi-b">Entra nel porto</span></span></a>
+  <a class="card porto-in" href="caccia/" id="cacciaIn"><img src="caccia/img/01_Ariete_luna_r1.jpg" alt="" width="420" height="420" decoding="async" style="object-position:50% 30%"><span class="pi"><span class="pi-k">NOVITÀ · 1ª ONDATA</span><b>Il porto degli Zodini</b><span class="pi-s">Vinci le sfide, riempi la conchiglia e trova gli Zodini, i draghetti dei 12 segni. Il primo è un regalo.</span><span class="pi-b">Entra nel porto</span></span></a>
   <div class="card daily" id="dailyCard">
     <svg class="righe" viewBox="-500 -500 1000 1000" aria-hidden="true"><use href="#coronaPath" fill="#F3EDE0"/></svg>
     <div class="k"><span id="dailyK">SFIDA DEL GIORNO</span><span class="cd" id="dailyCd">Nuova sfida ogni giorno</span></div>
@@ -1756,7 +1756,7 @@ function fine(){
   if(!S.avvisoNome&&S.games===1)S.avvisoNome=1;/* chi inizia a giocare adesso conosce già il nome nuovo */
   {const tk=chiaveTav(G.cat,G.lvl,G.giorno),tx=tavDi(tk);if(tx){tx.t=oggi();if(!tx.io){const pd=G.cat==="daily"&&S.daily[String(G.giorno).slice(0,10)];tx.io={p:pd?pd.p:G.pts,g:grado(S.pts)}}}}
   /* 20/12: un gioco solo. I quiz con domande nuove danno tracce per gli Zodini (max 6 al giorno) */
-  if(G.vale&&n>=3){try{const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null")||{tr:0,d:"",q:0};if(bz.d!==t){bz.d=t;bz.q=0}const dz=Math.min(n>=4?2:1,6-bz.q);if(dz>0){bz.tr+=dz;bz.q+=dz;localStorage.setItem("zodini_bonus",JSON.stringify(bz));setTimeout(()=>toast("+"+dz+(dz>1?" tracce":" traccia")+" per il porto degli Zodini"),1500)}}catch(e){}}
+  if(G.vale&&n>=3){try{const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null")||{tr:0,d:"",q:0};if(bz.d!==t){bz.d=t;bz.q=0}const dz=Math.min(n>=4?2:1,2-bz.q);if(dz>0){bz.tr+=dz;bz.q+=dz;localStorage.setItem("zodini_bonus",JSON.stringify(bz));setTimeout(()=>toast("🐚 +"+dz+" alla conchiglia degli Zodini"),1500)}}catch(e){}}
   salva();
   // schermata
   $("#medal").innerHTML=medagliaSvg(m,"r");
@@ -2534,7 +2534,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-20-v4.7";
+const VERSIONE="2026-12-20-v4.8";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
