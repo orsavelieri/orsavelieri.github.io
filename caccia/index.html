@@ -214,7 +214,7 @@ function qAvanti(){if(!Q.finito){Q.i++;Q.scossa=false;qDisegna(Q.boss?`${mostro(
 function riempi(p){const cap=CAP(),prima=S.co;S.co=Math.min(cap,S.co+p);return S.co-prima}
 function barra(msgSotto){const cap=CAP();return `<div class="card0"><b>🐚 La tua conchiglia</b><div class="bar" style="height:14px"><div style="width:${100*S.co/cap}%"></div></div>${msgSotto||""}</div>`}
 function dopoBottoni(){const cap=CAP();return S.co>=cap&&S.pn<3?`<button class="btn alt" onclick="apri()">🐚 Apri la conchiglia!</button>`:`<button class="btn" onclick="gioca()">▶ Gioca ancora</button>`}
-function esito(){S.giochi=(S.giochi||0)+1;const T=oggiT();const cor=P("Coraggio"),perd=Math.min(Q.err,cor?(cor>=4?2:1):0),e=Q.err-perd;
+function esito(){S.giochi=(S.giochi||0)+1;zst("z_partita",{tipo:Q.coppie!==undefined?"coppie":"domande",err:Q.coppie!==undefined?Q.coppie:Q.err});const T=oggiT();const cor=P("Coraggio"),perd=Math.min(Q.err,cor?(cor>=4?2:1):0),e=Q.err-perd;
  let p=0,msg;if(e<=0){p=2+(P("Ricchezza")?(P("Ricchezza")>=5?2:1):0);msg=Q.coppie!==undefined?`☀️ Coppie perfette! (${Q.coppie} errori)`:`☀️ Perfetto! 4 su 4`}else if(e<=1){p=1;msg=Q.coppie!==undefined?`☀️ Hai vinto! (${Q.coppie} errori)`:`☀️ Hai vinto: 3 su 4`}else{p=P("Amicizia")?1:0;msg=`⛈️ Stavolta è andata male`}
  const m=mareaOggi();const pm=Math.min(p,MAREA-m.n);m.n+=pm;const dato=riempi(pm);const marea=p>pm;save();const vinto=e<=1;const cp=compagno();
  rev.innerHTML=`${compBox(vinto?"Ce l'abbiamo fatta insieme!":(p?"Il mio potere Amicizia ti regala lo stesso +1!":"La prossima la vinciamo noi!"),vinto)}<h2 style="margin-top:14px">${msg}</h2>
@@ -222,7 +222,7 @@ function esito(){S.giochi=(S.giochi||0)+1;const T=oggiT();const cor=P("Coraggio"
  ${marea?`<div class="card0">🌙 La marea di oggi è finita: la conchiglia prende al massimo ${MAREA} punti al giorno dalle sfide. Torna domani!</div>`:""}
  <div style="font-size:26px;margin:8px">${dato?"🐚 +"+dato:""}</div>${barra(S.co>=CAP()?(S.pn<3?"<b>È piena!</b>":"Piena: si apre lunedì (massimo 3 a settimana)"):`Ancora ${CAP()-S.co} per aprirla`)}
  ${dopoBottoni()}<button class="btn sec" onclick="show('home')">Porto</button>`;show("rev");if(vinto&&cp)setTimeout(()=>verso(cp[0],cp[1]),350)}
-function bossFine(){const M=mostro(),vinto=Q.hp<=0,w=settN();S.bossD=today();let dato=0;
+function bossFine(){zst("z_mostro",{vinto:Q.hp<=0?1:0});const M=mostro(),vinto=Q.hp<=0,w=settN();S.bossD=today();let dato=0;
  if(vinto&&S.bossW!==w){S.bossW=w;dato=riempi(3)}save();const cp=compagno();
  rev.innerHTML=`${compBox(vinto?"L'abbiamo battuto tutti insieme!":"Era troppo forte… domenica prossima ci riproviamo!",vinto)}<div style="font-size:64px;margin-top:10px">${vinto?"🏆":M.e}</div>
  <h2>${vinto?M.n+" è sconfitto!":M.n+" ha vinto stavolta"}</h2><div style="font-size:26px;margin:8px">${dato?"🐚 +"+dato:""}</div>${barra()}${dopoBottoni()}<button class="btn sec" onclick="show('home')">Porto</button>`;show("rev");if(vinto&&cp)setTimeout(()=>verso(cp[0],cp[1]),350)}
@@ -232,7 +232,7 @@ function apri(){if(S.co<CAP()||S.pn>=3)return;S.co=0;S.pn++;S.pityN=(S.pityN||0)
  let s=Math.floor(Math.random()*OFI);if(S.primo){k=0;S.primo=false}
  const key=s+"_"+k,nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(!S.cuore)S.cuore=key;
  const si=Math.floor(s/2),altro=s^1;let coppia=false;if(!S.cp[si]&&[0,1,2,3].some(x=>S.col[s+"_"+x])&&[0,1,2,3].some(x=>S.col[altro+"_"+x])){S.cp[si]=1;coppia=true}
- save();
+ save();zst("z_apri",{k,nuovo:nuovo?1:0,n:S.pn});
  apri_el.innerHTML=`<div style="margin-top:30px;font-weight:800;font-size:20px" id="atit">Tocca la conchiglia!</div><div class="shell" id="sh" style="animation:none;cursor:pointer">🐚</div><div id="luce" style="font-weight:800;font-size:20px;min-height:30px">👆 3 tocchi per aprirla</div>`;show("apri");
  let t=0;const sh=document.getElementById("sh");const note=[523,659,784];
  sh.onclick=()=>{if(t>=3)return;t++;tic(note[t-1]);
@@ -382,7 +382,7 @@ function audioIcona(){audio.textContent=musVoluta()?"🔊":"🔇"}
 audio.onclick=e=>{e.stopPropagation();localStorage.setItem("zod_audio",musVoluta()?"0":"1");audioIcona();if(musVoluta()){MUS.on=ZM.on=false;musAvvia()}else musFerma()};
 ["pointerdown","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(!musVoluta())return;if(!MUS.on)musAvvia();else if(MUS.ctx&&MUS.ctx.state!=="running")MUS.ctx.resume()},{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)musFerma();else if(musVoluta()&&MUS.ctx)musAvvia()});
-function cartolina(s,k){const c=COL[s];const cv=document.createElement("canvas");cv.width=720;cv.height=960;const x=cv.getContext("2d");
+function cartolina(s,k){zst("z_cartolina",{k});const c=COL[s];const cv=document.createElement("canvas");cv.width=720;cv.height=960;const x=cv.getContext("2d");
  const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,"#1d5a92");g.addColorStop(1,"#0b2342");x.fillStyle=g;x.fillRect(0,0,720,960);
  const im=new Image();im.onload=()=>{x.save();x.beginPath();x.roundRect(110,120,500,500,40);x.clip();x.drawImage(im,110,120,500,500);x.restore();
  x.fillStyle="#fff";x.textAlign="center";x.font="900 34px system-ui";x.fillText("L'HO TROVATO!",360,80);
@@ -391,6 +391,10 @@ function cartolina(s,k){const c=COL[s];const cv=document.createElement("canvas")
  x.fillStyle="#ffd34d";x.font="900 30px system-ui";x.fillText("SFIDORA",360,890);x.fillStyle="#ffffff99";x.font="20px system-ui";x.fillText(new Date().toLocaleDateString("it-IT"),360,925);
  cv.toBlob(b=>{const f=new File([b],"sfidora-"+c.nome+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"L'ho trovato su Sfidora!"}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})};im.src=(c.imgs&&c.imgs[k])||c.img}
 let album_el=document.getElementById("album"),evento_el=document.getElementById("evento"),apri_el=document.getElementById("apri");
-serie();save();show("home");
+/* statistiche anonime (Umami UE, come Sfidora; rispetta "Non contare le mie partite") */
+const ZST=window.top===window&&/orsavelieri\.it$/.test(location.hostname)&&localStorage.getItem("umami.disabled")!=="1";
+if(ZST){const sc=document.createElement("script");sc.defer=true;sc.src="https://cloud.umami.is/script.js";sc.setAttribute("data-website-id","c60eaed8-59aa-4833-93ac-297699f5f6b8");sc.setAttribute("data-domains","orsavelieri.it");sc.setAttribute("data-exclude-hash","true");document.head.appendChild(sc)}
+function zst(e,d){if(!ZST)return;const f=()=>{try{umami.track(e,Object.assign({zod:Object.keys(S.col).length},d||{}))}catch(x){}};if(window.umami&&umami.track)f();else setTimeout(()=>{if(window.umami&&umami.track)f()},4000)}
+serie();save();show("home");zst("z_entra",{ser:S.ser?S.ser.n:0});
 if(S.bonusMsg||S.serMsg){const t=document.createElement("div");t.className="card0";t.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:9;text-align:center;background:#13243f";t.textContent=S.serMsg?"🔥 7 giorni di fila: +3 alla conchiglia!":"Le tue vittorie nel quiz di Sfidora hanno riempito la conchiglia!";document.body.appendChild(t);setTimeout(()=>t.remove(),3500);delete S.bonusMsg;delete S.serMsg;save()}
 </script></body></html>
