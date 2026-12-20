@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sfidora – La Caccia</title>
+<title>Sfidora – Il porto degli Zodini</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(circle at 50% 0,#1d5a92,#0b2342 70%);color:#fff;min-height:100vh;display:flex;justify-content:center}
@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}td{paddi
 select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 .bar{height:7px;background:#ffffff20;border-radius:4px;overflow:hidden;margin:4px 0 8px}.bar div{height:100%;background:#ffd34d}
 </style></head><body><div id="app">
-<h1>SFIDORA<small>LA CACCIA · 1ª ondata</small></h1>
+<h1>SFIDORA<small>IL PORTO DEGLI ZODINI · 1ª ondata</small></h1>
 
 <div id="segno" class="hide reveal">
  <div class="card0" style="font-size:15px;margin-top:20px">Di che segno sei?<br><span style="opacity:.7;font-size:13px">Scegli giorno e mese del compleanno. Il gioco salva solo il segno, niente altro.</span></div>
@@ -61,12 +61,14 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 </div>
 
 <div id="home" class="hide">
+ <img src="../porto/img/3d/porto_finito.webp" alt="" style="width:100%;border-radius:18px;margin:6px 0 10px;display:block">
  <div class="top">
   <div class="pill"><b id="tr">0</b>tracce</div>
   <div class="pill oro"><b id="to">0</b>tracce d'oro</div>
   <div class="pill"><b id="pe">3</b>pesche settimana</div>
  </div>
  <button class="btn" onclick="start()">⚓ Gioca la sfida</button>
+ <a class="btn sec" href="../" style="display:block;text-align:center;text-decoration:none">❓ Gioca il quiz di Sfidora · fino a +2 tracce</a>
  <button class="btn sec" id="bn" onclick="pesca(0)">🎣 Pesca normale · 5 tracce</button>
  <button class="btn alt" id="ba" onclick="pesca(1)">🌊 Pesca d'altura · 2 tracce d'oro</button>
  <button class="btn sec" onclick="show('albumv')">📖 Il mio album</button>
@@ -76,7 +78,7 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
 </div>
 
 <div id="game" class="hide">
- <div style="text-align:center;font-size:14px">Trova tutte le coppie con meno errori possibile.<br><span style="opacity:.7">0-2 errori = PERFETTA (+1 traccia d'oro)</span></div>
+ <div style="text-align:center;font-size:14px">Trova tutte le coppie con meno errori possibile.<br><span style="opacity:.7">0-2 errori = PERFETTA (+2 tracce) · 3-6 errori = +1 traccia</span></div>
  <div style="text-align:center;margin-top:6px">Errori: <b id="err">0</b></div>
  <div class="grid" id="grid"></div>
 </div>
@@ -105,6 +107,7 @@ const RX=["Velluto","Brillante","Costellazione","Vetro di mare","Oro e notte"];
 const DOTE_EMO={Coraggio:"⭐",Amore:"❤️",Amicizia:"🤝",Ricchezza:"✨",Benessere:"☀️",Fortuna:"🍀","Tutte le doti":"👑"};
 const today=()=>new Date().toISOString().slice(0,10);
 let S=JSON.parse(localStorage.getItem("caccia5")||"null")||{segno:null,tr:0,to:0,col:{},pd:"",pn:0,pityN:0,pityA:0,pityC:0,giochi:0,primo:true};
+{const bz=JSON.parse(localStorage.getItem("zodini_bonus")||"null");if(bz&&bz.tr>0){S.tr+=bz.tr;bz.tr=0;localStorage.setItem("zodini_bonus",JSON.stringify(bz));localStorage.setItem("caccia5",JSON.stringify(S));setTimeout(()=>{try{const t=document.createElement("div");t.className="card0";t.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:9;text-align:center";t.textContent="Dal quiz di Sfidora hai portato tracce nel porto!";document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}catch(e){}},400)}}
 const PW={Coraggio:"perdona {n} errore/i nella sfida",Ricchezza:"+{n} tracce a ogni partita",Fortuna:"+{p}% di Raro nella pesca normale","Tutte le doti":"+2 a TUTTI i poteri",Benessere:"all'inizio vedi tutte le carte per {t} secondi",Amicizia:"i doppioni ti restituiscono {n} tracce in più",Amore:"la pesca normale costa {n2} tracce in meno"};
 const OFI=COL.length-1;const ONDATA=1;const MAXK=[0,1,2,3][ONDATA];
 function pow(d){return (S.ciurma||[]).reduce((a,key)=>{const[s,k]=key.split('_').map(Number);return a+(s===OFI?2:COL[s].dote===d?k+1:0)},0)}
