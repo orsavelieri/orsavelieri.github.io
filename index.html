@@ -987,6 +987,7 @@ body[data-scr="risultato"]{background:radial-gradient(70% 35% at 50% 14%,rgba(25
   <h1 class="titolo">Sfidora</h1>
   <p class="sub">4 domande, circa 3 minuti. Poi, se vuoi, sfidi un amico.</p>
   <a class="card porto-in" href="porto/" id="portoIn"><img src="porto/img/3d/porto_finito.webp" alt="" width="1080" height="600" decoding="async"><span class="pi"><span class="pi-k">NOVITÀ</span><b>Il tuo porto</b><span class="pi-s">Rispondi e costruisci il tuo porto, pezzo dopo pezzo.</span><span class="pi-b">Entra nel tuo porto</span></span></a>
+  <a class="card porto-in" href="caccia/" id="cacciaIn"><img src="caccia/img/01_Ariete_luna_r1.jpg" alt="" width="420" height="420" decoding="async" style="object-position:50% 30%"><span class="pi"><span class="pi-k">NOVITÀ · 1ª ONDATA</span><b>La Caccia</b><span class="pi-s">Gioca, guadagna le tracce e pesca i pupazzi dei 12 segni. Il Raro esce 12 volte su 100, al massimo 3 pesche a settimana.</span><span class="pi-b">Vai a caccia</span></span></a>
   <div class="card daily" id="dailyCard">
     <svg class="righe" viewBox="-500 -500 1000 1000" aria-hidden="true"><use href="#coronaPath" fill="#F3EDE0"/></svg>
     <div class="k"><span id="dailyK">SFIDA DEL GIORNO</span><span class="cd" id="dailyCd">Nuova sfida ogni giorno</span></div>
@@ -2532,7 +2533,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-19-v4.4";
+const VERSIONE="2026-12-20-v4.5";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
