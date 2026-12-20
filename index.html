@@ -2540,7 +2540,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-20-v5.8";
+const VERSIONE="2026-12-20-v5.9";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
@@ -2558,12 +2558,6 @@ disegnaScelte();
   statCarica();if(inst&&!S.instSeg&&STAT_ON&&!statSpento()){S.instSeg=1;salva();stat("installata",{da:"icona"})}})();
 setTimeout(provaAvviso,1200);{const _vai=vai;vai=function(id){_vai.apply(this,arguments);if(id==="home")setTimeout(provaAvviso,400)}}
 </script>
-<script>/* 20/12: benvenuto in inglese per chi ha il telefono in un'altra lingua */
-(function(){try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"it";if(/^it/i.test(l)||localStorage.getItem("en_ok"))return;
-var b=document.createElement("div");b.id="enBar";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#13243f;color:#fff;border:2px solid #ffd34d;border-radius:16px;padding:12px 44px 12px 14px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0008";
-b.innerHTML='<b>🇬🇧 Welcome to Sfidora!</b><br>A free Italian quiz game: answer, challenge your friends and collect the Zodini. Questions are in Italian.<br><span style="opacity:.8;font-size:13px">To play it like an app: iPhone → Share → Add to Home Screen · Android → menu ⋮ → Add to Home screen.</span><button aria-label="Close" style="position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:18px">✕</button>';
-b.querySelector("button").onclick=function(){localStorage.setItem("en_ok","1");b.remove()};
-(document.body?Promise.resolve():new Promise(function(r){document.addEventListener("DOMContentLoaded",r)})).then(function(){document.body.appendChild(b)})}catch(e){}})();</script>
 
 </body>
 </html>
