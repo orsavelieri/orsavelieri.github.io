@@ -136,7 +136,7 @@ const OFI=COL.length-1;const ONDATA=1;
 (function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
 const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
 /* 20/12: aggiornamento automatico del porto: se c'è una versione nuova la pagina si ricarica da sola */
-const BUILD="1797804447";
+const BUILD="1797804803";
 function controllaVersione(){fetch("/caccia/versione.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD&&!["quiz","game","apri"].includes(window.VISTA_ORA||"")){const q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString()+location.hash)}}).catch(()=>{})}
 controllaVersione();document.addEventListener("visibilitychange",()=>{if(!document.hidden)controllaVersione()});setInterval(controllaVersione,120000);
 const CAP_ENC={"s":"EwtMF4RPPRiyAqyhWrFHeg","i":"VwaCVL_b0EBYoh4g","c":"sa_m2uq5ucJ4D7HxKXKwsX6bmfw07n-bvpZtKLdfBocq_qml0JUZ6eUZtKfwZtAjGbwTqXG16bZjkZKqDtvO3xSnzBjrd2XzC3Z3IxAbGQiI6sr6tKFWK8HMdPfXmydB8YVoNjkvV1yexg1Ir-fL6tcZl8HcxOtT_7_RwJbvxFTfGyHjCYaVDbDDR-SREUsiMabZMjPLjYvUpwy4N5N3isIGU3s56Xgr0E1Yp6uQPSJSiTj4es7IR6dK5PVagEsDpL2fXdx8SDg","n":150000,"h":"ccf8adee30fc4dcf6da6070554da48b166473d65f0103ae4d10456945ce97759"};
@@ -537,11 +537,5 @@ if(JR){sott.textContent="ZODINI JUNIOR · modalità ragazzi";prob.innerHTML="<b>
 serie();save();show("home");zst("z_entra",{ser:S.ser?S.ser.n:0});
 function avvisoBonus(){if(S.bonusMsg||S.serMsg){const t=document.createElement("div");t.className="card0";t.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:9;text-align:center;background:#13243f";t.textContent=S.serMsg?"🔥 7 giorni di fila: +3 alla conchiglia!":"🐚 Il punto che hai vinto nel quiz è entrato nella tua conchiglia!";document.body.appendChild(t);setTimeout(()=>t.remove(),3500);delete S.bonusMsg;delete S.serMsg;save()}}avvisoBonus();
 passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setTimeout(()=>chiedi("🐉 È diventato grande!",`${n>1?n+" tuoi Zodini sono cresciuti":"Un tuo Zodino è cresciuto"} per 3 anni e adesso ${n>1?"sono grandi":"è grande"} come quelli dei grandi.<br>Lo trovi anche nell'<b>album dei grandi</b>!`,"Che bello! 🎉","Chiudi",()=>{}),800)}
-</script><script>/* 20/12: benvenuto in inglese per chi ha il telefono in un'altra lingua */
-(function(){try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"it";if(/^it/i.test(l)||localStorage.getItem("en_ok"))return;
-var b=document.createElement("div");b.id="enBar";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#13243f;color:#fff;border:2px solid #ffd34d;border-radius:16px;padding:12px 44px 12px 14px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0008";
-b.innerHTML='<b>🇬🇧 Welcome to Sfidora!</b><br>A free Italian quiz game: answer, challenge your friends and collect the Zodini. Questions are in Italian.<br><span style="opacity:.8;font-size:13px">To play it like an app: iPhone → Share → Add to Home Screen · Android → menu ⋮ → Add to Home screen.</span><button aria-label="Close" style="position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:18px">✕</button>';
-b.querySelector("button").onclick=function(){localStorage.setItem("en_ok","1");b.remove()};
-(document.body?Promise.resolve():new Promise(function(r){document.addEventListener("DOMContentLoaded",r)})).then(function(){document.body.appendChild(b)})}catch(e){}})();</script>
-
+</script>
 </body></html>
