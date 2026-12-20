@@ -134,7 +134,7 @@ if(JR){document.documentElement.classList.add("jr");COL.forEach(c=>{c.nome=c.nom
 let S=JSON.parse(localStorage.getItem(KEY)||"null")||{col:{},pd:"",pn:0,pityN:0,giochi:0,primo:true};
 /* 20/12 CRESCITA DEI JUNIOR (idea di Massimo): in 3 anni il cucciolo diventa grande, 7 tappe ogni 6 mesi, la grandezza cresce ogni giorno.
    Quando è grande entra anche nell'album dei grandi (stesso telefono). */
-const ANNI3=1095,TAPPE=[["🍼","CUCCIOLO"],["🐣","PICCOLINO"],["🧒","BAMBINO"],["🎒","RAGAZZINO"],["🛹","RAGAZZO"],["🌟","QUASI GRANDE"],["🐉","GRANDE"]];
+const ANNI3=1095,TAPPE=[["🍼","CUCCIOLO"],["🐣","PICCOLINO"],["🧒","BAMBINO"],["🎒","RAGAZZO"],["🛹","GIOVANE"],["🌟","QUASI GRANDE"],["🐉","GRANDE"]];
 if(JR){S.nati=S.nati||{};Object.keys(S.col).forEach(k=>{if(!S.nati[k])S.nati[k]=Date.now()})}
 function cresc(key){if(!JR||!S.nati||!S.nati[key])return null;const g=Math.max(0,(Date.now()-S.nati[key])/864e5),f=Math.min(1,g/ANNI3),t=f>=1?6:Math.min(5,Math.floor(g/182.5));return{g:Math.floor(g),f,t,cr:(.62+.38*f).toFixed(3),pross:t<6?Math.ceil((t+1)*182.5-g):0}}
 function crAttr(key){const c=cresc(key);if(!c)return "";return ` style="--cr:${c.cr}" data-t="${TAPPE[c.t][0]} ${TAPPE[c.t][1]}"${c.t===6?' data-adulto="1"':''}`}
