@@ -1998,11 +1998,12 @@ async function copia(testo){
   try{const ta=$("#mTxt");ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);if(document.execCommand("copy"))return true}catch(e){}
   return false;
 }
+const ISTR_APP="📲 Come averlo sul telefono (gratis, non è sull’App Store né su Google Play):\n1) Apri il link qui sopra, oppure cerca «orsavelieri.it» su Google.\n🍎 iPhone: in Safari tocca Condividi ⬆️ (su iOS 26: i tre puntini ··· e poi Condividi) e poi «Aggiungi alla schermata Home».\n🤖 Android: in Chrome tocca ⋮ in alto a destra e poi «Installa app» o «Aggiungi a schermata Home».\nPoi lo trovi tra le tue app, con l’icona di Sfidora.";
 function manda(tit,testo,url,sub,prima){
   /* 17-12: un solo tocco, si apre direttamente WhatsApp con il messaggio già scritto */
   if(prima&&!prima())return;
   stat("condividi",{t:/aiuto/i.test(tit)?"aiuto":(/#c=/.test(url)?"sfida":"invito")});
-  const tutto=testo+"\n"+url;
+  const tutto=testo+"\n"+url+(/aiuto/i.test(tit)?"":"\n\n"+ISTR_APP);
   copia(tutto).catch(()=>{});
   const wa="https://wa.me/?text="+encodeURIComponent(tutto);
   let w=null;try{w=window.open(wa,"_blank","noopener")}catch(e){}
@@ -2535,7 +2536,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-20-v5.2";
+const VERSIONE="2026-12-20-v5.3";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
