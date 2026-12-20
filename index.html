@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>/* 20/12: Sfidora si apre nel porto degli Zodini; il quiz resta per i link di sfida e per /?quiz */(function(){try{var q=location.search,h=location.hash;if(/(^|[?&#])(quiz|installa|v|c|aiuto)(=|&|$)/.test(q+"&"+h.replace(/^#/,"&")))return;location.replace("/caccia/"+q)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1E1250">
 <meta name="facebook-domain-verification" content="bv6ch1ywsd75j36yxlhsmgyx2ajmjn" />
@@ -2534,7 +2535,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-20-v4.9";
+const VERSIONE="2026-12-20-v5.0";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
