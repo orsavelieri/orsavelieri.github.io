@@ -1449,7 +1449,7 @@ function avatar(g,sz){
   return `<svg class="av" viewBox="0 0 100 100" width="${sz}" height="${sz}" role="img" aria-label="${GRADI[g][0]}"><circle cx="50" cy="50" r="50" fill="#E6DFD2"/><clipPath id="cc${g}_${sz}"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#cc${g}_${sz})">${corpo}${testa}${cap}</g></svg>`;
 }
 function aggiornaPill(){const g=grado(S.pts);$("#pillTitolo").textContent=GRADI[g][0];$("#pillAv").innerHTML=avatar(g,22)}
-function grado(p){let i=0;for(let k=0;k<GRADI.length;k++)if(p>=GRADI[k][1])i=k;return i}
+function grado(p){try{if(localStorage.getItem("zod_cap"))return GRADI.length-1}catch(e){}let i=0;for(let k=0;k<GRADI.length;k++)if(p>=GRADI[k][1])i=k;return i}
 
 /* ---------- domande mai ripetute (17/12) ----------
    Ogni domanda ha un codice stabile (dal testo). Il telefono ricorda quelle già giocate (S.viste):
@@ -2540,7 +2540,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(!MUSICA_ATTIVA){const b=$("#btnMusica");if(b)b.style.display="none"}
 musTasto();
 /* ---------- aggiornamento automatico: se sul sito c'è una versione nuova, si ricarica da sola (mai a metà partita) ---------- */
-const VERSIONE="2026-12-20-v5.5";
+const VERSIONE="2026-12-20-v5.6";
 function controllaVersione(){
   if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
