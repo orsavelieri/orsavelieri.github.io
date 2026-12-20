@@ -9,6 +9,8 @@ h1{font-size:24px;text-align:center;letter-spacing:2px}h1 small{display:block;fo
 .pill{flex:1;background:#ffffff14;border-radius:14px;padding:8px;text-align:center;font-size:12px;opacity:.95}
 .pill b{display:block;font-size:20px}
 .pill.oro b{color:#ffd34d}
+.vai{animation:vai 1.6s ease-in-out infinite}@keyframes vai{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #ffd34d88}50%{transform:scale(1.03);box-shadow:0 0 0 10px #ffd34d00}}
+.mini{display:block;width:100%;background:none;border:0;color:#cfe3ff;font-size:14px;font-weight:700;padding:10px;text-decoration:underline;cursor:pointer;text-align:center}
 .btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:800;margin:9px 0;cursor:pointer;background:#ffd34d;color:#13243f}
 .btn.sec{background:#ffffff1c;color:#fff;font-weight:700}
 .btn.alt{background:linear-gradient(90deg,#ffd34d,#ffb703);}
@@ -87,8 +89,8 @@ select{font-size:18px;padding:10px;border-radius:12px;border:0;margin:6px}
  <div class="card0" id="conch"></div>
  <div id="boss"></div>
  <button class="btn sec" id="btnAlb" onclick="show('albumv')">📖 Album degli Zodini</button>
- <a class="btn sec" id="btnInst" href="/?installa" style="display:none;text-decoration:none;font-size:16px">📲 Metti Sfidora sul telefono<br><span style="font-size:12px;font-weight:600">come un'app, gratis: ti guidiamo noi passo passo</span></a>
- <button class="btn sec" id="btnModo" style="font-size:15px" onclick="cambiaModo()"></button>
+ <a class="mini" id="btnInst" href="/?installa" style="display:none">📲 Metti Sfidora sul telefono, come un'app</a>
+ <button class="mini" id="btnModo" onclick="cambiaModo()"></button>
  <div class="card0" id="boll"><b>Bollettino del porto</b><br><span style="opacity:.75">Qui ogni lunedì: le novità del porto e l'annuncio delle prossime ondate. Il primo arriva lunedì.</span></div>
 </div>
 
@@ -154,20 +156,20 @@ function mostro(){return MOSTRI[((settN()%4)+4)%4]}
 function domenica(){return new Date().getDay()===0}
 function upd(){if(S.pd!==settimana()){S.pd=settimana();S.pn=0}const cap=CAP();if(S.co>cap)S.co=cap;
  const T=oggiT(),M=mostro();
- const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?"🧑 Torna alla modalità grandi":"🧒 Per i più piccoli: modalità ragazzi<br><span style=\"font-size:12px;font-weight:600\">domande più semplici · in premio gli Zodini Junior</span>";if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
+ const F=fase();[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="");boll.style.display="none";if(!domenica())boss.style.display="none";{const inst=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,tel=/iPhone|iPad|Android/i.test(navigator.userAgent);btnInst.style.display=(F>=1&&tel&&!inst)?"":"none"}btnModo.innerHTML=JR?"🧑 Torna alla modalità grandi":"🧒 Per i più piccoli: modalità ragazzi (domande più semplici, in premio gli Zodini Junior)";if(F===0)[conch,boss,btnAlb,boll,foot].forEach(x=>x.style.display="none");if(F===1)[boss,boll,foot].forEach(x=>x.style.display="none");
  homeComp.innerHTML=compBox(F===0?(JR?"Benvenuto! Qui c'è il tuo primo Zodino Junior, il cucciolo di uno Zodino: è un regalo per te.":"Benvenuto nel porto degli Zodini! Qui c'è il tuo primo Zodino: è un regalo per te."):F===1?"Ora gioca! Ogni vittoria riempie la conchiglia. Quando è piena, dentro trovi un nuovo Zodino.":!compagno()?"Benvenuto nel porto! La tua prima conchiglia è un regalo: aprila e conosci il tuo primo Zodino.":S.co>=cap&&S.pn<3?"La conchiglia è piena! Aprila, chissà chi c'è dentro…":["Giochiamo? Ogni vittoria riempie la conchiglia!","Vinci e la conchiglia si riempie: dentro c'è un nuovo Zodino!","Sole e Luna dello stesso segno fanno coppia: cerchiamoli!"][new Date().getMinutes()%3]);
- if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:13px;font-weight:600">Tocca qui</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
+ btnG.classList.add("vai");if(F===0){btnG.innerHTML=`🎁 APRI IL TUO REGALO<br><span style="font-size:13px;font-weight:600">Tocca qui</span>`}else if(S.co>=cap&&S.pn<3){btnG.innerHTML=`🐚 APRI LA CONCHIGLIA!<br><span style="font-size:13px;font-weight:600">È piena: dentro c'è uno Zodino</span>`}else if(mareaOggi().n>=MAREA){btnG.innerHTML=`▶ GIOCA PER ALLENARTI<br><span style="font-size:13px;font-weight:600">Oggi hai già preso tutti i punti: domani si riparte</span>`}else btnG.innerHTML=`▶ GIOCA<br><span style="font-size:13px;font-weight:600">${tocca()==='coppie'?'Stavolta: trova le coppie di Zodini':`4 domande: ne bastano ${GIUSTE} giuste`}</span>`;
  const piena=S.co>=cap,fin=S.pn>=3;
  conch.innerHTML=`<b>🐚 La tua conchiglia</b><div class="bar" style="height:14px"><div style="width:${100*S.co/cap}%"></div></div>
- ${piena?(fin?`Piena! Hai già aperto 3 conchiglie questa settimana: questa si apre lunedì.`:`<button class="btn alt" onclick="apri()">🐚 Apri la conchiglia!</button>`):(mareaOggi().n>=MAREA?`Per oggi la conchiglia è sazia 🌙 Torna domani!`:`Ancora <b>${cap-S.co}</b> ${cap-S.co>1?"punti":"punto"} per aprirla`)}
+ ${piena?(fin?`Piena! Hai già aperto 3 conchiglie questa settimana: questa si apre lunedì.`:`<b>È piena!</b> Tocca il tasto giallo qui sopra per aprirla.`):(mareaOggi().n>=MAREA?`Per oggi la conchiglia è sazia 🌙 Torna domani!`:`Ancora <b>${cap-S.co}</b> ${cap-S.co>1?"punti":"punto"} per aprirla`)}
  <div style="margin-top:6px;opacity:.85">Questa settimana: <span class="wk">${"🐚".repeat(S.pn)}${"⚪".repeat(3-S.pn)}</span>${S.ser&&S.ser.n>1?` · 🔥 ${S.ser.n} giorni di fila`:""}</div>`;
  const st=S.bossW===settN()?"vinto":S.bossD===today()?"oggi":"pronto";
- if(JR){boss.innerHTML="";boss.style.display="none"}else boss.innerHTML=domenica()?`<button class="btn alt" ${st!=="pronto"?"disabled":""} onclick="bossStart()">${M.e} SFIDA DELLA DOMENICA: ${M.n}<br><span style="font-size:13px;font-weight:600">${st==="vinto"?"Battuto! Ce n'è uno nuovo domenica prossima":st==="oggi"?"Riprova domenica prossima":"Un mostro che arriva solo la domenica: domande più difficili, ogni risposta giusta è un colpo. Se lo batti, la conchiglia prende +3"}</span></button>`
+ if(JR){boss.innerHTML="";boss.style.display="none"}else boss.innerHTML=domenica()?`<button class="btn sec" style="border:2px solid #ffd34d88" ${st!=="pronto"?"disabled":""} onclick="bossStart()">${M.e} SFIDA DELLA DOMENICA: ${M.n}<br><span style="font-size:13px;font-weight:600">${st==="vinto"?"Battuto! Ce n'è uno nuovo domenica prossima":st==="oggi"?"Riprova domenica prossima":"Un mostro che arriva solo la domenica: domande più difficili, ogni risposta giusta è un colpo. Se lo batti, la conchiglia prende +3"}</span></button>`
   :`<div class="card0" style="text-align:center;font-size:13px">${M.e} Domenica arriva la sfida speciale: <b>${M.n}</b>. Se lo batti, la conchiglia prende +3</div>`;
  audioIcona()}
 function cambiaModo(){const va=!JR;if(va&&!confirm("La modalità ragazzi è fatta apposta per i più piccoli: le domande sono più semplici e con 2 risposte giuste su 4 si vince.\n\nIn premio si trovano gli Zodini Junior, i cuccioli degli Zodini, con una conchiglia e un album tutti loro. Gli Zodini dei grandi si vincono solo nella modalità normale.\n\nPassi alla modalità ragazzi?"))return;localStorage.setItem("zod_modo",va?"ragazzi":"grandi");zst("z_modo",{jr:va?1:0});location.reload()}
 function fase(){return !Object.keys(S.col).length?0:!(S.giochi>0)?1:2}
-function tastoG(){if(fase()===0)apri();else gioca()}
+function tastoG(){if(fase()===0||(S.co>=CAP()&&S.pn<3))apri();else gioca()}
 function indietro(){if(["quiz","game"].includes(VISTA)&&!confirm("Esci dalla partita? Questa partita non conta."))return;evento_el.classList.add("hide");show("home")}
 let VISTA="home";
 function show(id){VISTA=id;try{zModo(["quiz","game"].includes(id)?"partita":id==="apri"?"apri":"porto")}catch(e){}document.getElementById("indietro").classList.toggle("hide",id==="home"||id==="apri");["home","quiz","game","apri","rev","albumv"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));if(id==="albumv")album();upd();scrollTo(0,0)}
