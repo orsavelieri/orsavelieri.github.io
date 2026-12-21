@@ -217,7 +217,7 @@ const OFI=COL.length-1;const ONDATA=1;
 (function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
 const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
 /* 20/12: aggiornamento automatico del porto: se c'è una versione nuova la pagina si ricarica da sola */
-const BUILD="1797862679";
+const BUILD="1797863437";
 function controllaVersione(){fetch("/caccia/versione.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD&&!["quiz","game","apri"].includes(window.VISTA_ORA||"")){const q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString()+location.hash)}}).catch(()=>{})}
 controllaVersione();document.addEventListener("visibilitychange",()=>{if(!document.hidden)controllaVersione()});setInterval(controllaVersione,120000);
 const CAP_ENC={"s":"EwtMF4RPPRiyAqyhWrFHeg","i":"VwaCVL_b0EBYoh4g","c":"sa_m2uq5ucJ4D7HxKXKwsX6bmfw07n-bvpZtKLdfBocq_qml0JUZ6eUZtKfwZtAjGbwTqXG16bZjkZKqDtvO3xSnzBjrd2XzC3Z3IxAbGQiI6sr6tKFWK8HMdPfXmydB8YVoNjkvV1yexg1Ir-fL6tcZl8HcxOtT_7_RwJbvxFTfGyHjCYaVDbDDR-SREUsiMabZMjPLjYvUpwy4N5N3isIGU3s56Xgr0E1Yp6uQPSJSiTj4es7IR6dK5PVagEsDpL2fXdx8SDg","n":150000,"h":"ccf8adee30fc4dcf6da6070554da48b166473d65f0103ae4d10456945ce97759"};
@@ -736,7 +736,17 @@ passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setT
 @keyframes zvSalto{from{transform:translateY(0)}to{transform:translateY(-34px)}}
 @keyframes zvCapriola{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-46px) rotate(180deg)}90%,100%{transform:translateY(0) rotate(360deg)}}
 @keyframes zvDondola{from{transform:rotate(-12deg)}to{transform:rotate(12deg) translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.zvF1{animation-name:zvSalto}.zvOnda{display:none}}
+.zvVetro img.indietro{animation:zvIndietro .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes zvIndietro{from{transform:scale(1.85)}to{transform:scale(1.02)}}
+.zvMano{position:absolute;right:-8%;bottom:4%;width:30%;transform-origin:50% 92%;opacity:0;filter:drop-shadow(0 6px 10px #0007)}
+.zvMano.su{opacity:1;animation:zvCiao .34s ease-in-out 6 alternate}
+@keyframes zvCiao{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.zvRot{position:fixed;bottom:16px;z-index:8;pointer-events:none;width:70px;height:70px;border-radius:19px;object-fit:cover;background:#fff;border:3px solid #ffffffd0;box-shadow:0 6px 18px #0007}
+.zvRot.va{animation:zvRotola 2.2s cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes zvRotola{from{transform:translateX(-90px) rotate(0)}to{transform:translateX(calc(100vw + 20px)) rotate(720deg)}}
+.zvLato{position:fixed;z-index:8;pointer-events:none;display:flex;align-items:center;gap:6px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.zvLato img{width:78px;height:78px;border-radius:20px;object-fit:cover;background:#fff;border:3px solid #ffffffd0;box-shadow:0 6px 18px #0007}
+@media (prefers-reduced-motion:reduce){.zvRot.va{animation-duration:3s}.zvF1{animation-name:zvSalto}.zvOnda{display:none}}
 </style>
 <script>
 (function(){
@@ -750,37 +760,51 @@ function mio(){const d=document.querySelector("#homeComp .comp img, .comp img");
 function gruppo(n,senza){const out=[],vist=new Set(senza?[senza]:[]);try{Object.keys(S.col||{}).forEach(k=>{const u=imgDi(k);if(u&&!vist.has(u)){vist.add(u);out.push(u)}})}catch(e){}
  const tutti=(typeof COL!=="undefined"?COL:[]).filter(ok).map(c=>c.img).sort(()=>Math.random()-.5);for(const u of tutti){if(out.length>=n*2)break;if(!vist.has(u)){vist.add(u);out.push(u)}}
  return out.sort(()=>Math.random()-.5).slice(0,n)}
+const MANO=`<svg class="zvMano" viewBox="0 0 100 120" aria-hidden="true"><g fill="#fff4dc" stroke="#7a5a22" stroke-width="4" stroke-linejoin="round"><rect x="20" y="14" width="15" height="50" rx="7.5"/><rect x="36" y="4" width="15" height="58" rx="7.5"/><rect x="52" y="8" width="15" height="56" rx="7.5"/><rect x="68" y="20" width="14" height="46" rx="7"/><path d="M8 60c-6-10 6-20 14-10l10 12V50h54v26c0 24-16 40-38 40S10 100 10 84z"/></g><path d="M34 88q16 10 32 0" fill="none" stroke="#c9a24f" stroke-width="4" stroke-linecap="round"/></svg>`;
 /* ---------- 1. lo Zodino bussa dall'interno dello schermo ---------- */
 function bussa(){
- let fatto=false;try{if(sessionStorage.getItem("zvB"))return;sessionStorage.setItem("zvB","1")}catch(e){}
+ let fatto=false;if(document.getElementById("zvB"))return;
  const b=document.createElement("div");b.id="zvB";b.setAttribute("role","dialog");b.setAttribute("aria-label",t("Uno Zodino bussa","A Zodino is knocking"));
- b.innerHTML=`<div class="zvObl"><div class="zvVetro"><img alt="" src="${mio()}"></div></div><div class="zvT"></div><div class="zvS"></div><div class="zvSalta">${t("tocca per entrare","tap to come in")}</div>`;
+ b.innerHTML=`<div class="zvObl"><div class="zvVetro"><img alt="" src="${mio()}"></div>${MANO}</div><div class="zvT"></div><div class="zvS"></div><div class="zvSalta">${t("tocca per entrare","tap to come in")}</div>`;
  document.body.appendChild(b);const obl=b.querySelector(".zvObl"),T=b.querySelector(".zvT"),Sb=b.querySelector(".zvS");
  const scrivi=(el,s)=>{el.textContent=s;el.classList.remove("zvPop");void el.offsetWidth;el.classList.add("zvPop")};
- const toc=()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");const o=document.createElement("div");o.className="zvOnda";obl.appendChild(o);setTimeout(()=>o.remove(),800);try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}};
+ const toc=()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");const o=document.createElement("div");o.className="zvOnda";obl.appendChild(o);setTimeout(()=>o.remove(),800);try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(18)}catch(e){}};
  const fine=()=>{if(fatto)return;fatto=true;b.classList.add("entra");setTimeout(()=>b.classList.add("via"),380);setTimeout(()=>b.remove(),900)};
  b.addEventListener("click",fine);
  const passi=[
   [350,()=>{toc();scrivi(T,t("Toc…","Knock…"))}],[800,()=>{toc();scrivi(T,t("Toc toc!","Knock knock!"))}],
   [1450,()=>scrivi(Sb,t("Fammi entrare nel tuo telefono…","Let me into your phone…"))],[1700,toc],
-  [2500,()=>{scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"")}],[3150,fine]];
+  [2450,()=>{scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"");b.querySelector(".zvVetro img").classList.add("indietro")}],
+  [2950,()=>{b.querySelector(".zvMano").classList.add("su");scrivi(T,t("Ciao!","Hi!"));scrivi(Sb,t("Benvenuto nel porto degli Zodini","Welcome to the Zodini harbour"))}],[4500,fine]];
  passi.forEach(([ms,f])=>setTimeout(()=>{if(!fatto)f()},ms));
 }
 /* ---------- 2. uno Zodino sbuca dal bordo durante il quiz (poche volte) ---------- */
-let giaQui=false;
+let giaQui=0;
 const FRASI_OK=[["Che cervellone!","What a brain!"],["Lo sapevo anch'io… quasi!","I knew that too… almost!"],["Vai così!","Keep going!"],["Ti tifo da qui!","Cheering from here!"],["Questa era tosta!","That was a tough one!"],["Applausi dal porto!","Applause from the harbour!"]];
 const FRASI_NO=[["Capita anche ai migliori!","Happens to the best!"],["La prossima è tua!","The next one is yours!"]];
 function sbuca(giusta){
- if(giaQui||document.hidden)return;if(Math.random()>(giusta?.3:.15))return;
+ if(giaQui>=2||document.hidden)return;if(Math.random()>(giusta?.55:.35))return;
  const vis=[...document.querySelectorAll("#quiz button, #quiz .why, #quiz #qdopo > *")].filter(e=>e.offsetParent);const basso=Math.max(0,...vis.map(e=>e.getBoundingClientRect().bottom));
  if(innerHeight-basso<150)return; // niente spazio: non copre mai le risposte
- giaQui=true;const u=gruppo(1,mio())[0];if(!u)return;const dx=Math.random()<.5,f=(giusta?FRASI_OK:FRASI_NO)[Math.floor(Math.random()*(giusta?FRASI_OK:FRASI_NO).length)];
+ giaQui++;const u=gruppo(1,mio())[0];if(!u)return;const sc=Math.random();if(sc<.3)return rotola(u,giusta);if(sc<.55)return lato(u,giusta);const dx=Math.random()<.5,f=(giusta?FRASI_OK:FRASI_NO)[Math.floor(Math.random()*(giusta?FRASI_OK:FRASI_NO).length)];
  const z=document.createElement("div");z.className="zvSbuca";z.style[dx?"right":"left"]="10px";if(dx)z.style.flexDirection="row-reverse";
  z.innerHTML=`<img alt="" src="${u}"><div class="zvBolla">${t(f[0],f[1])}</div>`;z.style.transform="translateY(120%)";document.body.appendChild(z);
  void z.offsetWidth;setTimeout(()=>z.style.transform="translateY(18px)",30);
  const via=()=>{z.style.transform="translateY(130%)";setTimeout(()=>z.remove(),600)};setTimeout(via,2300);
  const chiudi=()=>{via();removeEventListener("click",chiudi,true)};setTimeout(()=>addEventListener("click",chiudi,true),50);
 }
+const FRASI_ROT=[["Wiiii!","Wheee!"],["Faccio la ruota!","Cartwheel!"],["Permesso, passo io!","Coming through!"]];
+const FRASI_LATO=[["Psst… bravo!","Psst… nice!"],["Cucù!","Peekaboo!"],["Io non c'ero!","I wasn't here!"],["Tutto bene lì?","All good there?"]];
+const caso=a=>a[Math.floor(Math.random()*a.length)];
+function rotola(u){ // scherzetto: attraversa lo schermo rotolando, in basso, senza toccare niente
+ const z=document.createElement("img");z.className="zvRot";z.alt="";z.src=u;document.body.appendChild(z);void z.offsetWidth;z.classList.add("va");
+ const f=caso(FRASI_ROT),bb=document.createElement("div");bb.className="zvSbuca";bb.style.left="50%";bb.style.transform="translate(-50%,120%)";bb.innerHTML=`<div class="zvBolla" style="margin-bottom:96px">${t(f[0],f[1])}</div>`;document.body.appendChild(bb);
+ setTimeout(()=>bb.style.transform="translate(-50%,0)",500);setTimeout(()=>bb.style.transform="translate(-50%,140%)",1900);setTimeout(()=>{z.remove();bb.remove()},2400)}
+function lato(u){ // scherzetto: sbircia dal bordo dello schermo, si nasconde e risbuca
+ const dx=Math.random()<.5,f=caso(FRASI_LATO),z=document.createElement("div");z.className="zvLato";z.style[dx?"right":"left"]="0";z.style.bottom="96px";if(dx)z.style.flexDirection="row-reverse";
+ const fuori=`translateX(${dx?"":"-"}110%)`,mezzo=`translateX(${dx?"":"-"}38%) rotate(${dx?"-":""}14deg)`;
+ z.innerHTML=`<img alt="" src="${u}"><div class="zvBolla" style="margin:0">${t(f[0],f[1])}</div>`;z.style.transform=fuori;document.body.appendChild(z);void z.offsetWidth;
+ setTimeout(()=>z.style.transform=mezzo,30);setTimeout(()=>z.style.transform=fuori,900);setTimeout(()=>z.style.transform="translateX(0)",1350);setTimeout(()=>z.style.transform=fuori,2700);setTimeout(()=>z.remove(),3200)}
 /* ---------- 3. festa degli Zodini dopo una vittoria, e giochi nel porto ---------- */
 function festa(n,dur){
  if(document.querySelector(".zvFesta"))return;const v=document.getElementById(window.VISTA_ORA||"home");if(!v)return;
@@ -792,10 +816,11 @@ function festa(n,dur){
 }
 function vittoria(){const h=document.querySelector("#rev h2");const s=(document.getElementById("rev")||{}).textContent||"";return /Hai vinto|Perfetto|sconfitto|You won|Perfect|defeated/i.test(s)}
 /* agganci alle funzioni del gioco, senza cambiarle */
-const _qs=window.quizStart;if(_qs)window.quizStart=function(){giaQui=false;return _qs.apply(this,arguments)};
+const _qs=window.quizStart;if(_qs)window.quizStart=function(){giaQui=0;return _qs.apply(this,arguments)};
 const _qr=window.qRisp;if(_qr)window.qRisp=function(j){const x=Q&&Q.lista&&Q.lista[Q.i],prima=x&&x.r;const r=_qr.apply(this,arguments);try{if(x&&prima===undefined&&x.r!==undefined)setTimeout(()=>sbuca(!!x.giusta),650)}catch(e){}return r};
 ["esito","bossFine","coppieFine"].forEach(n=>{const o=window[n];if(o)window[n]=function(){const r=o.apply(this,arguments);try{if(vittoria())setTimeout(()=>festa(5,3200),900)}catch(e){}return r}});
-const _sh=window.show;let visite=0;if(_sh)window.show=function(id){const r=_sh.apply(this,arguments);try{if(id==="home"&&++visite%3===0)setTimeout(()=>festa(3,2600),700)}catch(e){}return r};
+const _sh=window.show;let visite=0;if(_sh)window.show=function(id){const r=_sh.apply(this,arguments);try{if(id==="home"){if(++visite%3===0)setTimeout(()=>festa(3,2600),700);else if(Math.random()<.4)setTimeout(()=>{const v=document.getElementById("home"),kids=v?[...v.children].filter(e=>e.offsetParent):[],basso=Math.max(0,...kids.map(e=>e.getBoundingClientRect().bottom));if(innerHeight-basso>=180&&!document.getElementById("zvB")){const u=gruppo(1,mio())[0];u&&lato(u)}},1200)}}catch(e){}return r};
+let nascosto=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)nascosto=Date.now();else if(nascosto&&Date.now()-nascosto>6e5&&!altra())bussa()});
 // se c'è già una finestra (es. "Quanti anni hai?") si bussa subito dopo
 const altra=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>e.id!=="zvB"&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden");
 (function aspetta(n,c){if(altra()&&n<240)return setTimeout(()=>aspetta(n+1,1),250);c?setTimeout(()=>{if(!altra())bussa()},800):bussa()})(0,0);
