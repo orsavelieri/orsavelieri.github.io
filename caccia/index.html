@@ -217,7 +217,7 @@ const OFI=COL.length-1;const ONDATA=1;
 (function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
 const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
 /* 20/12: aggiornamento automatico del porto: se c'è una versione nuova la pagina si ricarica da sola */
-const BUILD="1797863437";
+const BUILD="1797864048";
 function controllaVersione(){fetch("/caccia/versione.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD&&!["quiz","game","apri"].includes(window.VISTA_ORA||"")){const q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString()+location.hash)}}).catch(()=>{})}
 controllaVersione();document.addEventListener("visibilitychange",()=>{if(!document.hidden)controllaVersione()});setInterval(controllaVersione,120000);
 const CAP_ENC={"s":"EwtMF4RPPRiyAqyhWrFHeg","i":"VwaCVL_b0EBYoh4g","c":"sa_m2uq5ucJ4D7HxKXKwsX6bmfw07n-bvpZtKLdfBocq_qml0JUZ6eUZtKfwZtAjGbwTqXG16bZjkZKqDtvO3xSnzBjrd2XzC3Z3IxAbGQiI6sr6tKFWK8HMdPfXmydB8YVoNjkvV1yexg1Ir-fL6tcZl8HcxOtT_7_RwJbvxFTfGyHjCYaVDbDDR-SREUsiMabZMjPLjYvUpwy4N5N3isIGU3s56Xgr0E1Yp6uQPSJSiTj4es7IR6dK5PVagEsDpL2fXdx8SDg","n":150000,"h":"ccf8adee30fc4dcf6da6070554da48b166473d65f0103ae4d10456945ce97759"};
@@ -523,7 +523,7 @@ function bossFine(){zst("z_mostro",{vinto:Q.hp<=0?1:0});const M=mostro(),vinto=Q
 /* ---------- LA CONCHIGLIA SI APRE ---------- */
 function apri(){if(S.co<CAP()||S.pn>=3)return;S.co=0;setTimeout(()=>{prendiBonus();if(S.bonusMsg){avvisoBonus();upd()}},50);S.pn++;S.pityN=(S.pityN||0)+1;const r=Math.random(),f=.12+.01*P("Fortuna");
  let k=ONDATA===1?(r<f?1:0):ONDATA===2?(r<.02?2:r<f?1:0):(r<.002?3:r<.02?2:r<f?1:0);if(S.pityN>=15&&k<1)k=1;if(JR)k=0;if(k>=1)S.pityN=0;
- let s=Math.floor(Math.random()*OFI);if(S.primo){k=0;S.primo=false}
+ let s=Math.floor(Math.random()*OFI);while(s===6)s=Math.floor(Math.random()*OFI); /* 6 = Chelina Sole: immagine da rifare, non si pesca */if(S.primo){k=0;s=13;S.primo=false} /* primo regalo: Piuma Luna */
  const key=s+"_"+k,nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(JR){S.nati=S.nati||{};if(!S.nati[key])S.nati[key]=Date.now()}if(!S.cuore)S.cuore=key;
  const si=Math.floor(s/2),altro=s^1;let coppia=false;if(!S.cp[si]&&[0,1,2,3].some(x=>S.col[s+"_"+x])&&[0,1,2,3].some(x=>S.col[altro+"_"+x])){S.cp[si]=1;coppia=true}
  save();zst("z_apri",{k,nuovo:nuovo?1:0,n:S.pn});
@@ -710,9 +710,25 @@ passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setT
 .zvObl{position:relative;width:min(70vw,300px);aspect-ratio:1;border-radius:50%;padding:14px;background:conic-gradient(from 30deg,#f6e2a8,#b98d3c,#f3d98f,#a87b2e,#f6e2a8);box-shadow:0 18px 50px #0009,inset 0 0 0 3px #0003}
 .zvObl:before{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(#0000 0 26deg,#7a5a22 26deg 30deg);-webkit-mask:radial-gradient(circle,#0000 calc(50% - 10px),#000 calc(50% - 9px));mask:radial-gradient(circle,#0000 calc(50% - 10px),#000 calc(50% - 9px));opacity:.55}
 .zvVetro{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff}
-.zvVetro img{width:100%;height:100%;object-fit:cover;transform-origin:50% 36%;animation:zvZoom 3s cubic-bezier(.3,.1,.3,1) forwards}
+.zvVetro img{width:100%;height:100%;object-fit:cover;transform-origin:50% 36%;animation:zvZoom 4s cubic-bezier(.3,.1,.3,1) forwards}
 .zvVetro:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,#fff0 28%,#ffffff70 36%,#fff0 44%,#fff0 58%,#ffffff40 62%,#fff0 67%);pointer-events:none}
-@keyframes zvZoom{0%{transform:scale(1)}100%{transform:scale(1.85)}}
+@keyframes zvZoom{0%{transform:scale(1)}100%{transform:scale(1.3)}}
+.zvZampa{position:absolute;right:5%;width:44%;bottom:-9%;transform-origin:50% 100%;transform:translateY(110%) rotate(-15deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));pointer-events:none;z-index:2}
+.zvZampa.su{transform:translateY(0) rotate(-15deg)}.zvZampa.giu{transform:translateY(115%) rotate(-15deg)!important;transition-duration:.35s}
+.zvZampa.su.colpo{animation:zvColpo .3s cubic-bezier(.5,0,.3,1)}
+.zvZampa.su.saluta{animation:zvSaluta .2s ease-in-out 6 alternate}
+@keyframes zvSaluta{from{transform:translateY(-4%) rotate(-33deg)}to{transform:translateY(-4%) rotate(3deg)}}
+@keyframes zvColpo{0%{transform:translateY(0) rotate(-15deg) scale(1)}40%{transform:translateY(-14%) rotate(-15deg) scale(1.15)}55%,70%{transform:translateY(-16%) rotate(-15deg) scale(1.2,1.05)}100%{transform:translateY(0) rotate(-15deg) scale(1)}}
+.zvRifl{position:absolute;left:12%;top:10%;width:34%;height:16%;border-radius:50%;background:linear-gradient(90deg,#9fd0ff00,#a8d4ffd0,#ffffff,#a8d4ffd0,#9fd0ff00);opacity:.75;transform:rotate(-30deg);filter:blur(1.5px);pointer-events:none;z-index:3}
+.zvRifl:after{content:"";position:absolute;left:18%;top:170%;width:80%;height:22%;border-radius:50%;background:#a8d4ff;opacity:.7}
+.zvVetro:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(200,230,255,.12),rgba(200,230,255,.05) 70%);z-index:3;pointer-events:none}
+.zvImp{position:absolute;right:26%;bottom:32%;width:2px;height:2px;border-radius:50%;border:3px solid #fff;opacity:.8;z-index:4;pointer-events:none;animation:zvImp .35s ease-out forwards}
+@keyframes zvImp{to{width:120px;height:120px;margin:-60px;opacity:0}}
+.zvTocW{position:absolute;right:12%;bottom:35%;font:italic 800 27px Georgia,serif;color:#D9B36A;-webkit-text-stroke:3px #1B2A4A;paint-order:stroke fill;text-shadow:0 2px 6px #0006;rotate:-8deg;opacity:0;z-index:4;pointer-events:none}
+.zvTocW.va{animation:zvTocW .7s ease-out}
+@keyframes zvTocW{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1;transform:translateY(-4px) scale(1.1)}70%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-16px)}}
+
+
 .zvObl.toc{animation:zvToc .32s ease-out}
 @keyframes zvToc{0%{transform:scale(1)}25%{transform:scale(.955) rotate(-1.5deg)}55%{transform:scale(1.035) rotate(1deg)}100%{transform:scale(1)}}
 .zvOnda{position:absolute;left:50%;top:44%;width:30px;height:30px;margin:-15px;border-radius:50%;border:4px solid #fff;opacity:.9;pointer-events:none;animation:zvOnda .7s ease-out forwards}
@@ -723,7 +739,8 @@ passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setT
 @keyframes zvPop{from{transform:scale(.4);opacity:0}}
 #zvB.entra .zvObl{transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s;transform:scale(3.2);opacity:0}
 #zvB.entra .zvT,#zvB.entra .zvS{transition:opacity .3s;opacity:0}
-.zvSalta{position:fixed;bottom:12px;font:600 13px system-ui,sans-serif;color:#ffffff80}
+.zvSalta{position:fixed;bottom:110px;font:600 17px system-ui,sans-serif;color:#D9B36A;animation:zvPulsa 1.6s ease-in-out infinite alternate}
+@keyframes zvPulsa{from{opacity:.6}to{opacity:1}}
 /* Zodini che sbucano e che fanno festa: mai sopra i tasti, mai cliccabili */
 .zvSbuca{position:fixed;bottom:0;z-index:8;display:flex;align-items:flex-end;gap:8px;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .zvSbuca img,.zvFesta img{width:86px;height:86px;border-radius:22px;object-fit:cover;background:#fff;box-shadow:0 6px 18px #0007;border:3px solid #ffffffd0}
@@ -737,10 +754,10 @@ passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setT
 @keyframes zvCapriola{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-46px) rotate(180deg)}90%,100%{transform:translateY(0) rotate(360deg)}}
 @keyframes zvDondola{from{transform:rotate(-12deg)}to{transform:rotate(12deg) translateY(-8px)}}
 .zvVetro img.indietro{animation:zvIndietro .6s cubic-bezier(.3,1.3,.5,1) forwards}
-@keyframes zvIndietro{from{transform:scale(1.85)}to{transform:scale(1.02)}}
-.zvMano{position:absolute;right:-8%;bottom:4%;width:30%;transform-origin:50% 92%;opacity:0;filter:drop-shadow(0 6px 10px #0007)}
-.zvMano.su{opacity:1;animation:zvCiao .34s ease-in-out 6 alternate}
-@keyframes zvCiao{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes zvIndietro{from{transform:scale(1.3)}to{transform:scale(1.02)}}
+.zvMano{position:absolute;right:-9%;bottom:2%;width:30%;transform-origin:50% 100%;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.zvMano{display:none}.zvMano.su{opacity:1;animation:zvCiao .2s ease-in-out 6 alternate}
+@keyframes zvCiao{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
 .zvRot{position:fixed;bottom:16px;z-index:8;pointer-events:none;width:70px;height:70px;border-radius:19px;object-fit:cover;background:#fff;border:3px solid #ffffffd0;box-shadow:0 6px 18px #0007}
 .zvRot.va{animation:zvRotola 2.2s cubic-bezier(.45,.05,.55,.95) forwards}
 @keyframes zvRotola{from{transform:translateX(-90px) rotate(0)}to{transform:translateX(calc(100vw + 20px)) rotate(720deg)}}
@@ -756,27 +773,37 @@ const RIDOTTO=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const VIETATI=["04_Cancro","09_Sagittario_sole","13_Ofiuco"]; // immagini da non mostrare (difetti / segreto)
 const ok=c=>c&&c.img&&!VIETATI.some(v=>(c.img||"").includes(v));
 function imgDi(key){try{const[s,k]=key.split("_").map(Number),c=COL[s];if(!c)return"";const u=(c.imgs&&c.imgs[k])||c.img;return VIETATI.some(v=>u.includes(v))?"":u}catch(e){return""}}
-function mio(){const d=document.querySelector("#homeComp .comp img, .comp img");const u=d&&d.getAttribute("src");if(u&&!VIETATI.some(v=>u.includes(v)))return u;try{const k=cuoreKey();const u2=k&&imgDi(k);if(u2)return u2}catch(e){}return"img/07_Bilancia_luna_r0.jpg"} // Piuma Luna: la più tenera
+function mio(){const d=document.querySelector("#homeComp .comp img, .comp img");const u=d&&d.getAttribute("src");if(u&&!VIETATI.some(v=>u.includes(v)))return u;try{const k=cuoreKey();const u2=k&&imgDi(k);if(u2)return u2}catch(e){}return"img/11_Acquario_sole_r0.jpg"} // Zampillo Sole, l'azzurrino
 function gruppo(n,senza){const out=[],vist=new Set(senza?[senza]:[]);try{Object.keys(S.col||{}).forEach(k=>{const u=imgDi(k);if(u&&!vist.has(u)){vist.add(u);out.push(u)}})}catch(e){}
  const tutti=(typeof COL!=="undefined"?COL:[]).filter(ok).map(c=>c.img).sort(()=>Math.random()-.5);for(const u of tutti){if(out.length>=n*2)break;if(!vist.has(u)){vist.add(u);out.push(u)}}
  return out.sort(()=>Math.random()-.5).slice(0,n)}
-const MANO=`<svg class="zvMano" viewBox="0 0 100 120" aria-hidden="true"><g fill="#fff4dc" stroke="#7a5a22" stroke-width="4" stroke-linejoin="round"><rect x="20" y="14" width="15" height="50" rx="7.5"/><rect x="36" y="4" width="15" height="58" rx="7.5"/><rect x="52" y="8" width="15" height="56" rx="7.5"/><rect x="68" y="20" width="14" height="46" rx="7"/><path d="M8 60c-6-10 6-20 14-10l10 12V50h54v26c0 24-16 40-38 40S10 100 10 84z"/></g><path d="M34 88q16 10 32 0" fill="none" stroke="#c9a24f" stroke-width="4" stroke-linecap="round"/></svg>`;
+const ZAMPA=`<svg class="zvZampa" viewBox="0 0 120 124" aria-hidden="true"><g stroke="#2E6F7A" stroke-width="3.5" stroke-linejoin="round"><path class="pelo" fill="#7fd3cf" d="M22 124V72c0-26 16-42 38-42s38 16 38 42v52z"/><circle class="pelo" fill="#7fd3cf" cx="34" cy="42" r="15"/><circle class="pelo" fill="#7fd3cf" cx="60" cy="32" r="16"/><circle class="pelo" fill="#7fd3cf" cx="86" cy="42" r="15"/></g><g fill="#E9D6F0" stroke="#2E6F7A" stroke-width="2"><ellipse cx="60" cy="82" rx="21" ry="17"/><circle cx="35" cy="46" r="7"/><circle cx="60" cy="37" r="7.5"/><circle cx="85" cy="46" r="7"/></g></svg><div class="zvRifl"></div><div class="zvTocW">toc</div>`;
+const MANO=`<svg class="zvMano" viewBox="0 0 120 124" aria-hidden="true"><g stroke="#2E6F7A" stroke-width="3.5" stroke-linejoin="round"><path class="pelo" fill="#7fd3cf" d="M22 124V72c0-26 16-42 38-42s38 16 38 42v52z"/><circle class="pelo" fill="#7fd3cf" cx="34" cy="42" r="15"/><circle class="pelo" fill="#7fd3cf" cx="60" cy="32" r="16"/><circle class="pelo" fill="#7fd3cf" cx="86" cy="42" r="15"/></g><g fill="#E9D6F0" stroke="#2E6F7A" stroke-width="2"><ellipse cx="60" cy="82" rx="21" ry="17"/><circle cx="35" cy="46" r="7"/><circle cx="60" cy="37" r="7.5"/><circle cx="85" cy="46" r="7"/></g></svg>`;
 /* ---------- 1. lo Zodino bussa dall'interno dello schermo ---------- */
+function colMedio(img){try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d");x.drawImage(img,img.naturalWidth*.15,img.naturalHeight*.15,img.naturalWidth*.7,img.naturalHeight*.7,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(mx-mn<45||mx<90)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n)return null;return[r/n,g/n,b/n].map(v=>Math.round(v))}catch(e){return null}}
+function suonoToc(forte){try{if(typeof musVoluta==="function"&&!musVoluta())return;const c=musCtx&&musCtx();if(!c||c.state!=="running")return;const t0=c.currentTime,g=c.createGain();g.connect(c.destination);
+ const o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(190,t0);o.frequency.exponentialRampToValueAtTime(90,t0+.09);const og=c.createGain();og.gain.setValueAtTime(forte?.55:.4,t0);og.gain.exponentialRampToValueAtTime(.001,t0+.12);o.connect(og).connect(g);o.start(t0);o.stop(t0+.14);
+ const len=Math.floor(c.sampleRate*.05),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const nz=c.createBufferSource();nz.buffer=buf;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=2.5;const ng=c.createGain();ng.gain.value=forte?.5:.35;nz.connect(bp).connect(ng).connect(g);nz.start(t0);
+ const v=c.createOscillator();v.type="sine";v.frequency.value=3150;const vg=c.createGain();vg.gain.setValueAtTime(.05,t0);vg.gain.exponentialRampToValueAtTime(.0005,t0+.35);v.connect(vg).connect(g);v.start(t0);v.stop(t0+.36)}catch(e){}}
+function sbloccaAudio(){try{if(typeof musVoluta==="function"&&!musVoluta())return;const c=musCtx&&musCtx();if(c&&c.state==="suspended")c.resume()}catch(e){}}
 function bussa(){
- let fatto=false;if(document.getElementById("zvB"))return;
+ let fatto=false,fase=0;if(document.getElementById("zvB"))return;
  const b=document.createElement("div");b.id="zvB";b.setAttribute("role","dialog");b.setAttribute("aria-label",t("Uno Zodino bussa","A Zodino is knocking"));
- b.innerHTML=`<div class="zvObl"><div class="zvVetro"><img alt="" src="${mio()}"></div>${MANO}</div><div class="zvT"></div><div class="zvS"></div><div class="zvSalta">${t("tocca per entrare","tap to come in")}</div>`;
- document.body.appendChild(b);const obl=b.querySelector(".zvObl"),T=b.querySelector(".zvT"),Sb=b.querySelector(".zvS");
+ b.innerHTML=`<div class="zvObl"><div class="zvVetro"><img alt="" src="${mio()}">${ZAMPA}</div>${MANO}</div><div class="zvT"></div><div class="zvS"></div><div class="zvSalta">${t("tocca il vetro","tap the glass")}</div>`;
+ document.body.appendChild(b);const obl=b.querySelector(".zvObl"),T=b.querySelector(".zvT"),Sb=b.querySelector(".zvS"),za=b.querySelector(".zvZampa"),im=b.querySelector(".zvVetro img");
+ const tinta=()=>{const c=colMedio(im);if(c){b.querySelectorAll(".zvZampa .pelo").forEach(e=>e.setAttribute("fill",`rgb(${c})`));b.querySelectorAll(".zvMano .pelo").forEach(e=>e.setAttribute("fill",`rgb(${c})`))}};
+ im.complete?tinta():im.addEventListener("load",tinta);
  const scrivi=(el,s)=>{el.textContent=s;el.classList.remove("zvPop");void el.offsetWidth;el.classList.add("zvPop")};
- const toc=()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");const o=document.createElement("div");o.className="zvOnda";obl.appendChild(o);setTimeout(()=>o.remove(),800);try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(18)}catch(e){}};
+ const toc=(forte)=>{za.classList.remove("colpo");void za.offsetWidth;za.classList.add("colpo");setTimeout(()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");suonoToc(forte);const v=b.querySelector(".zvVetro"),o=document.createElement("div");o.className="zvImp";v.appendChild(o);setTimeout(()=>o.remove(),400);const tw=b.querySelector(".zvTocW");tw.classList.remove("va");void tw.offsetWidth;tw.classList.add("va");try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(18)}catch(e){}},110)};
  const fine=()=>{if(fatto)return;fatto=true;b.classList.add("entra");setTimeout(()=>b.classList.add("via"),380);setTimeout(()=>b.remove(),900)};
- b.addEventListener("click",fine);
- const passi=[
-  [350,()=>{toc();scrivi(T,t("Toc…","Knock…"))}],[800,()=>{toc();scrivi(T,t("Toc toc!","Knock knock!"))}],
-  [1450,()=>scrivi(Sb,t("Fammi entrare nel tuo telefono…","Let me into your phone…"))],[1700,toc],
-  [2450,()=>{scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"");b.querySelector(".zvVetro img").classList.add("indietro")}],
-  [2950,()=>{b.querySelector(".zvMano").classList.add("su");scrivi(T,t("Ciao!","Hi!"));scrivi(Sb,t("Benvenuto nel porto degli Zodini","Welcome to the Zodini harbour"))}],[4500,fine]];
- passi.forEach(([ms,f])=>setTimeout(()=>{if(!fatto)f()},ms));
+ const ciao=()=>{if(fase>=2||fatto)return;fase=2;scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"");im.classList.add("indietro");
+  setTimeout(()=>{if(fatto)return;za.classList.remove("colpo");void za.offsetWidth;za.classList.add("saluta");scrivi(T,t("Ciao!","Hi!"));scrivi(Sb,t("Benvenuto nel porto degli Zodini","Welcome to the Zodini harbour"));b.querySelector(".zvSalta").textContent=t("tocca per entrare","tap to come in")},500);setTimeout(fine,2300)};
+ b.addEventListener("click",()=>{if(fase<2){sbloccaAudio();fase=1;setTimeout(()=>toc(1),30);setTimeout(()=>toc(1),330);setTimeout(ciao,800)}else fine()});
+ za.classList.add("su");
+ const passi=[[420,()=>{toc();scrivi(T,t("Toc…","Knock…"))}],[760,()=>{toc();scrivi(T,t("Toc toc!","Knock knock!"))}],
+  [1300,()=>scrivi(Sb,t("Fammi entrare nel tuo telefono…","Let me into your phone…"))],[1750,()=>toc()],[2050,()=>toc()],
+  [3300,()=>{toc();scrivi(Sb,t("Tocca il vetro per aprirmi!","Tap the glass to let me in!"))}],[3600,()=>toc()],[5200,ciao]];
+ passi.forEach(([ms,f])=>setTimeout(()=>{if(!fatto&&fase===0)f()},ms));
 }
 /* ---------- 2. uno Zodino sbuca dal bordo durante il quiz (poche volte) ---------- */
 let giaQui=0;
