@@ -217,7 +217,7 @@ const OFI=COL.length-1;const ONDATA=1;
 (function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
 const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
 /* 20/12: aggiornamento automatico del porto: se c'è una versione nuova la pagina si ricarica da sola */
-const BUILD="1797864048";
+const BUILD="1797864390";
 function controllaVersione(){fetch("/caccia/versione.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD&&!["quiz","game","apri"].includes(window.VISTA_ORA||"")){const q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString()+location.hash)}}).catch(()=>{})}
 controllaVersione();document.addEventListener("visibilitychange",()=>{if(!document.hidden)controllaVersione()});setInterval(controllaVersione,120000);
 const CAP_ENC={"s":"EwtMF4RPPRiyAqyhWrFHeg","i":"VwaCVL_b0EBYoh4g","c":"sa_m2uq5ucJ4D7HxKXKwsX6bmfw07n-bvpZtKLdfBocq_qml0JUZ6eUZtKfwZtAjGbwTqXG16bZjkZKqDtvO3xSnzBjrd2XzC3Z3IxAbGQiI6sr6tKFWK8HMdPfXmydB8YVoNjkvV1yexg1Ir-fL6tcZl8HcxOtT_7_RwJbvxFTfGyHjCYaVDbDDR-SREUsiMabZMjPLjYvUpwy4N5N3isIGU3s56Xgr0E1Yp6uQPSJSiTj4es7IR6dK5PVagEsDpL2fXdx8SDg","n":150000,"h":"ccf8adee30fc4dcf6da6070554da48b166473d65f0103ae4d10456945ce97759"};
@@ -719,12 +719,21 @@ passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setT
 .zvZampa.su.saluta{animation:zvSaluta .2s ease-in-out 6 alternate}
 @keyframes zvSaluta{from{transform:translateY(-4%) rotate(-33deg)}to{transform:translateY(-4%) rotate(3deg)}}
 @keyframes zvColpo{0%{transform:translateY(0) rotate(-15deg) scale(1)}40%{transform:translateY(-14%) rotate(-15deg) scale(1.15)}55%,70%{transform:translateY(-16%) rotate(-15deg) scale(1.2,1.05)}100%{transform:translateY(0) rotate(-15deg) scale(1)}}
+.zvNebbia{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(240,246,252,.5),rgba(235,242,250,.55) 55%,rgba(200,215,232,.7));transition:opacity .7s;z-index:1;pointer-events:none}
+.zvVetro:not(.nebbia) .zvNebbia{opacity:0;transition:opacity .7s .2s}
+.zvGoc{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 25%,#ffffffa0 45%,#ffffff40 70%);opacity:.6}
+.zvVetro.nebbia img{filter:blur(6px);animation:none}
+.zvVetro img{filter:blur(0)}
+.zvVetro img{transition:filter .7s,transform .7s}
+.zvInvito{color:#D9B36A!important;font-size:19px!important;font-weight:800!important;animation:zvPulsa 1.1s ease-in-out infinite alternate}
+.zvZampa.su.saluta{animation:zvSaluta .26s ease-in-out 10 alternate!important}
+@keyframes zvSaluta{from{transform:translateY(-6%) rotate(-40deg)}to{transform:translateY(-6%) rotate(10deg)}}
 .zvRifl{position:absolute;left:12%;top:10%;width:34%;height:16%;border-radius:50%;background:linear-gradient(90deg,#9fd0ff00,#a8d4ffd0,#ffffff,#a8d4ffd0,#9fd0ff00);opacity:.75;transform:rotate(-30deg);filter:blur(1.5px);pointer-events:none;z-index:3}
 .zvRifl:after{content:"";position:absolute;left:18%;top:170%;width:80%;height:22%;border-radius:50%;background:#a8d4ff;opacity:.7}
 .zvVetro:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(200,230,255,.12),rgba(200,230,255,.05) 70%);z-index:3;pointer-events:none}
 .zvImp{position:absolute;right:26%;bottom:32%;width:2px;height:2px;border-radius:50%;border:3px solid #fff;opacity:.8;z-index:4;pointer-events:none;animation:zvImp .35s ease-out forwards}
 @keyframes zvImp{to{width:120px;height:120px;margin:-60px;opacity:0}}
-.zvTocW{position:absolute;right:12%;bottom:35%;font:italic 800 27px Georgia,serif;color:#D9B36A;-webkit-text-stroke:3px #1B2A4A;paint-order:stroke fill;text-shadow:0 2px 6px #0006;rotate:-8deg;opacity:0;z-index:4;pointer-events:none}
+.zvTocW{position:absolute;right:12%;bottom:35%;font:italic 800 27px Georgia,serif;color:#E8C77A;-webkit-text-stroke:3px #1B2A4A;paint-order:stroke fill;text-shadow:0 2px 6px #0006;rotate:-8deg;opacity:0;z-index:4;pointer-events:none}
 .zvTocW.va{animation:zvTocW .7s ease-out}
 @keyframes zvTocW{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1;transform:translateY(-4px) scale(1.1)}70%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-16px)}}
 
@@ -777,33 +786,38 @@ function mio(){const d=document.querySelector("#homeComp .comp img, .comp img");
 function gruppo(n,senza){const out=[],vist=new Set(senza?[senza]:[]);try{Object.keys(S.col||{}).forEach(k=>{const u=imgDi(k);if(u&&!vist.has(u)){vist.add(u);out.push(u)}})}catch(e){}
  const tutti=(typeof COL!=="undefined"?COL:[]).filter(ok).map(c=>c.img).sort(()=>Math.random()-.5);for(const u of tutti){if(out.length>=n*2)break;if(!vist.has(u)){vist.add(u);out.push(u)}}
  return out.sort(()=>Math.random()-.5).slice(0,n)}
+const GOCCE=[[18,30,5],[26,62,3],[34,22,4],[70,26,5],[78,48,3],[64,70,4],[22,80,3],[48,14,2.5],[84,66,4],[40,84,3],[56,40,2],[12,50,3.5]].map(([x,y,r])=>`<i class="zvGoc" style="left:${x}%;top:${y}%;width:${r*2}px;height:${r*2}px"></i>`).join("");
 const ZAMPA=`<svg class="zvZampa" viewBox="0 0 120 124" aria-hidden="true"><g stroke="#2E6F7A" stroke-width="3.5" stroke-linejoin="round"><path class="pelo" fill="#7fd3cf" d="M22 124V72c0-26 16-42 38-42s38 16 38 42v52z"/><circle class="pelo" fill="#7fd3cf" cx="34" cy="42" r="15"/><circle class="pelo" fill="#7fd3cf" cx="60" cy="32" r="16"/><circle class="pelo" fill="#7fd3cf" cx="86" cy="42" r="15"/></g><g fill="#E9D6F0" stroke="#2E6F7A" stroke-width="2"><ellipse cx="60" cy="82" rx="21" ry="17"/><circle cx="35" cy="46" r="7"/><circle cx="60" cy="37" r="7.5"/><circle cx="85" cy="46" r="7"/></g></svg><div class="zvRifl"></div><div class="zvTocW">toc</div>`;
 const MANO=`<svg class="zvMano" viewBox="0 0 120 124" aria-hidden="true"><g stroke="#2E6F7A" stroke-width="3.5" stroke-linejoin="round"><path class="pelo" fill="#7fd3cf" d="M22 124V72c0-26 16-42 38-42s38 16 38 42v52z"/><circle class="pelo" fill="#7fd3cf" cx="34" cy="42" r="15"/><circle class="pelo" fill="#7fd3cf" cx="60" cy="32" r="16"/><circle class="pelo" fill="#7fd3cf" cx="86" cy="42" r="15"/></g><g fill="#E9D6F0" stroke="#2E6F7A" stroke-width="2"><ellipse cx="60" cy="82" rx="21" ry="17"/><circle cx="35" cy="46" r="7"/><circle cx="60" cy="37" r="7.5"/><circle cx="85" cy="46" r="7"/></g></svg>`;
 /* ---------- 1. lo Zodino bussa dall'interno dello schermo ---------- */
 function colMedio(img){try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d");x.drawImage(img,img.naturalWidth*.15,img.naturalHeight*.15,img.naturalWidth*.7,img.naturalHeight*.7,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(mx-mn<45||mx<90)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n)return null;return[r/n,g/n,b/n].map(v=>Math.round(v))}catch(e){return null}}
-function suonoToc(forte){try{if(typeof musVoluta==="function"&&!musVoluta())return;const c=musCtx&&musCtx();if(!c||c.state!=="running")return;const t0=c.currentTime,g=c.createGain();g.connect(c.destination);
- const o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(190,t0);o.frequency.exponentialRampToValueAtTime(90,t0+.09);const og=c.createGain();og.gain.setValueAtTime(forte?.55:.4,t0);og.gain.exponentialRampToValueAtTime(.001,t0+.12);o.connect(og).connect(g);o.start(t0);o.stop(t0+.14);
- const len=Math.floor(c.sampleRate*.05),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const nz=c.createBufferSource();nz.buffer=buf;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=2.5;const ng=c.createGain();ng.gain.value=forte?.5:.35;nz.connect(bp).connect(ng).connect(g);nz.start(t0);
- const v=c.createOscillator();v.type="sine";v.frequency.value=3150;const vg=c.createGain();vg.gain.setValueAtTime(.05,t0);vg.gain.exponentialRampToValueAtTime(.0005,t0+.35);v.connect(vg).connect(g);v.start(t0);v.stop(t0+.36)}catch(e){}}
-function sbloccaAudio(){try{if(typeof musVoluta==="function"&&!musVoluta())return;const c=musCtx&&musCtx();if(c&&c.state==="suspended")c.resume()}catch(e){}}
+let ZVC=null;
+function zvCtx(){if(!ZVC){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ZVC=new AC()}return ZVC}
+function sbloccaAudio(){ // va chiamata DENTRO il tocco: su iPhone il suono parte solo cosi'
+ try{if(typeof musVoluta==="function"&&!musVoluta())return null;try{if(navigator.audioSession)navigator.audioSession.type="transient"}catch(e){}
+  const c=zvCtx();if(!c)return null;if(c.state!=="running")c.resume();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);
+  setTimeout(()=>{try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}},2500);return c}catch(e){return null}}
+function suonoToc(forte){try{if(typeof musVoluta==="function"&&!musVoluta())return;const c=ZVC;if(!c||c.state!=="running")return;const t0=c.currentTime+.005,g=c.createGain();g.gain.value=1.4;g.connect(c.destination);
+ const o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(210,t0);o.frequency.exponentialRampToValueAtTime(95,t0+.09);const og=c.createGain();og.gain.setValueAtTime(.7,t0);og.gain.exponentialRampToValueAtTime(.001,t0+.13);o.connect(og).connect(g);o.start(t0);o.stop(t0+.15);
+ const len=Math.floor(c.sampleRate*.05),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const nz=c.createBufferSource();nz.buffer=buf;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=2;const ng=c.createGain();ng.gain.value=.8;nz.connect(bp).connect(ng).connect(g);nz.start(t0);
+ const v=c.createOscillator();v.type="sine";v.frequency.value=3150;const vg=c.createGain();vg.gain.setValueAtTime(.06,t0);vg.gain.exponentialRampToValueAtTime(.0005,t0+.35);v.connect(vg).connect(g);v.start(t0);v.stop(t0+.36)}catch(e){}}
 function bussa(){
  let fatto=false,fase=0;if(document.getElementById("zvB"))return;
- const b=document.createElement("div");b.id="zvB";b.setAttribute("role","dialog");b.setAttribute("aria-label",t("Uno Zodino bussa","A Zodino is knocking"));
- b.innerHTML=`<div class="zvObl"><div class="zvVetro"><img alt="" src="${mio()}">${ZAMPA}</div>${MANO}</div><div class="zvT"></div><div class="zvS"></div><div class="zvSalta">${t("tocca il vetro","tap the glass")}</div>`;
- document.body.appendChild(b);const obl=b.querySelector(".zvObl"),T=b.querySelector(".zvT"),Sb=b.querySelector(".zvS"),za=b.querySelector(".zvZampa"),im=b.querySelector(".zvVetro img");
- const tinta=()=>{const c=colMedio(im);if(c){b.querySelectorAll(".zvZampa .pelo").forEach(e=>e.setAttribute("fill",`rgb(${c})`));b.querySelectorAll(".zvMano .pelo").forEach(e=>e.setAttribute("fill",`rgb(${c})`))}};
+ const b=document.createElement("div");b.id="zvB";b.setAttribute("role","dialog");b.setAttribute("aria-label",t("Chi bussa? Tocca l'oblò","Who's knocking? Tap the porthole"));
+ b.innerHTML=`<div class="zvObl"><div class="zvVetro nebbia"><img alt="" src="${mio()}"><div class="zvNebbia">${GOCCE}</div>${ZAMPA}</div></div><div class="zvT"></div><div class="zvS zvInvito"></div>`;
+ document.body.appendChild(b);const obl=b.querySelector(".zvObl"),T=b.querySelector(".zvT"),Sb=b.querySelector(".zvS"),za=b.querySelector(".zvZampa"),im=b.querySelector(".zvVetro img"),ve=b.querySelector(".zvVetro");
+ const tinta=()=>{const c=colMedio(im);if(c)b.querySelectorAll(".zvZampa .pelo").forEach(e=>e.setAttribute("fill",`rgb(${c})`))};
  im.complete?tinta():im.addEventListener("load",tinta);
  const scrivi=(el,s)=>{el.textContent=s;el.classList.remove("zvPop");void el.offsetWidth;el.classList.add("zvPop")};
- const toc=(forte)=>{za.classList.remove("colpo");void za.offsetWidth;za.classList.add("colpo");setTimeout(()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");suonoToc(forte);const v=b.querySelector(".zvVetro"),o=document.createElement("div");o.className="zvImp";v.appendChild(o);setTimeout(()=>o.remove(),400);const tw=b.querySelector(".zvTocW");tw.classList.remove("va");void tw.offsetWidth;tw.classList.add("va");try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(18)}catch(e){}},110)};
+ const toc=(forte)=>{za.classList.remove("colpo");void za.offsetWidth;za.classList.add("colpo");setTimeout(()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");suonoToc(forte);const o=document.createElement("div");o.className="zvImp";ve.appendChild(o);setTimeout(()=>o.remove(),400);const tw=b.querySelector(".zvTocW");tw.classList.remove("va");void tw.offsetWidth;tw.classList.add("va");try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(22)}catch(e){}},110)};
  const fine=()=>{if(fatto)return;fatto=true;b.classList.add("entra");setTimeout(()=>b.classList.add("via"),380);setTimeout(()=>b.remove(),900)};
- const ciao=()=>{if(fase>=2||fatto)return;fase=2;scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"");im.classList.add("indietro");
-  setTimeout(()=>{if(fatto)return;za.classList.remove("colpo");void za.offsetWidth;za.classList.add("saluta");scrivi(T,t("Ciao!","Hi!"));scrivi(Sb,t("Benvenuto nel porto degli Zodini","Welcome to the Zodini harbour"));b.querySelector(".zvSalta").textContent=t("tocca per entrare","tap to come in")},500);setTimeout(fine,2300)};
- b.addEventListener("click",()=>{if(fase<2){sbloccaAudio();fase=1;setTimeout(()=>toc(1),30);setTimeout(()=>toc(1),330);setTimeout(ciao,800)}else fine()});
- za.classList.add("su");
- const passi=[[420,()=>{toc();scrivi(T,t("Toc…","Knock…"))}],[760,()=>{toc();scrivi(T,t("Toc toc!","Knock knock!"))}],
-  [1300,()=>scrivi(Sb,t("Fammi entrare nel tuo telefono…","Let me into your phone…"))],[1750,()=>toc()],[2050,()=>toc()],
-  [3300,()=>{toc();scrivi(Sb,t("Tocca il vetro per aprirmi!","Tap the glass to let me in!"))}],[3600,()=>toc()],[5200,ciao]];
- passi.forEach(([ms,f])=>setTimeout(()=>{if(!fatto&&fase===0)f()},ms));
+ const apriti=()=>{if(fase>=2||fatto)return;fase=2;ve.classList.remove("nebbia");Sb.classList.remove("zvInvito");scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"");
+  setTimeout(()=>{if(fatto)return;za.classList.remove("colpo");void za.offsetWidth;za.classList.add("saluta");scrivi(T,t("Ciao!","Hi!"));scrivi(Sb,t("Benvenuto nel porto degli Zodini","Welcome to the Zodini harbour"))},650);setTimeout(fine,3600)};
+ b.addEventListener("click",()=>{if(fase===0){fase=1;sbloccaAudio();toc(1);setTimeout(()=>toc(1),300);setTimeout(apriti,900);if(/zvdebug/.test(location.search))setTimeout(()=>{scrivi(Sb,"audio: "+(ZVC?ZVC.state:"nessuno")+" · "+(navigator.audioSession?navigator.audioSession.type:"-"))},400)}else if(fase===2)fine()});
+ scrivi(T,t("Chi bussa?","Who's knocking?"));Sb.textContent=t("Tocca l'oblò","Tap the porthole");
+ setTimeout(()=>za.classList.add("su"),150);
+ const giro=n=>{if(fatto||fase)return;toc();setTimeout(()=>{if(!fatto&&!fase)toc()},300);if(n<4)setTimeout(()=>giro(n+1),2100)};setTimeout(()=>giro(1),600);
+ setTimeout(()=>{if(!fase&&!fatto){fase=1;apriti()}},10000); // nessun tocco: si apre da solo, senza suono
 }
 /* ---------- 2. uno Zodino sbuca dal bordo durante il quiz (poche volte) ---------- */
 let giaQui=0;
