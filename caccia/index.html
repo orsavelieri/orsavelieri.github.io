@@ -217,7 +217,7 @@ const OFI=COL.length-1;const ONDATA=1;
 (function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
 const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
 /* 20/12: aggiornamento automatico del porto: se c'è una versione nuova la pagina si ricarica da sola */
-const BUILD="1797862504";
+const BUILD="1797862679";
 function controllaVersione(){fetch("/caccia/versione.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD&&!["quiz","game","apri"].includes(window.VISTA_ORA||"")){const q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString()+location.hash)}}).catch(()=>{})}
 controllaVersione();document.addEventListener("visibilitychange",()=>{if(!document.hidden)controllaVersione()});setInterval(controllaVersione,120000);
 const CAP_ENC={"s":"EwtMF4RPPRiyAqyhWrFHeg","i":"VwaCVL_b0EBYoh4g","c":"sa_m2uq5ucJ4D7HxKXKwsX6bmfw07n-bvpZtKLdfBocq_qml0JUZ6eUZtKfwZtAjGbwTqXG16bZjkZKqDtvO3xSnzBjrd2XzC3Z3IxAbGQiI6sr6tKFWK8HMdPfXmydB8YVoNjkvV1yexg1Ir-fL6tcZl8HcxOtT_7_RwJbvxFTfGyHjCYaVDbDDR-SREUsiMabZMjPLjYvUpwy4N5N3isIGU3s56Xgr0E1Yp6uQPSJSiTj4es7IR6dK5PVagEsDpL2fXdx8SDg","n":150000,"h":"ccf8adee30fc4dcf6da6070554da48b166473d65f0103ae4d10456945ce97759"};
@@ -703,4 +703,104 @@ passaGrandi();if(S.grandiMsg){const n=S.grandiMsg;delete S.grandiMsg;save();setT
 </script>
 
 <script data-nt>/* 21/12 domanda neutra sull'età: due tasti uguali, la risposta resta solo sul telefono */(function(){if(window.SF_ETA)return;function vai(v){try{localStorage.setItem("sf_eta",v)}catch(x){}if(v==="u14"&&!/^\/caccia\//.test(location.pathname)&&!/privacy/.test(location.pathname)){location.replace("/caccia/");return}location.reload()}function mostra(){if(document.getElementById("sfEta"))return;var d=document.createElement("div");d.id="sfEta";d.setAttribute("data-nt","");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML='<div class="bx"><h2>Benvenuto su Sfidora!</h2><span class="en">Welcome to Sfidora!</span><div class="q">Quanti anni hai?</div><span class="en">How old are you?</span>'+'<button type="button" data-v="u14">Meno di 14 anni<span class="en">Under 14</span></button><button type="button" data-v="o14">14 anni o più<span class="en">14 or older</span></button>'+'<div class="nota">La risposta resta sul tuo telefono e non ci viene mandata.<span class="en">Your answer stays on your phone and is never sent to us.</span></div></div>';d.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("button[data-v]");if(b)vai(b.getAttribute("data-v"))});document.body.appendChild(d)}if(document.body)mostra();else document.addEventListener("DOMContentLoaded",mostra)})();(function(){if(!window.SF_U14||!window.SF_ETA)return;var f=document.getElementById("foot");if(f)f.insertAdjacentHTML("beforeend",'<br><a data-nt href="/privacy.html" style="color:#F3EDE0;font-size:13px">🛡️ Modalità ragazzi protetta · privacy <span style="opacity:.7">(Protected kids\u2019 mode)</span></a>')})();</script><script data-nt>/* 21/12 controllo genitori (legali): moltiplicazione di due numeri a due cifre scritti in lettere, risposta da scrivere, conferma tenendo premuto 3 secondi; errore = domanda nuova, nessun aiuto */window.SF_adulto=function(cb){var IT=["","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove"],DI=["","","venti","trenta","quaranta"],EN=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],DE=["","","twenty","thirty","forty"];function it(n){if(n<20)return IT[n];var d=DI[Math.floor(n/10)],u=n%10;if(u===1||u===8)d=d.slice(0,-1);return d+(u?(u===3?"tré":IT[u]):"")}function en(n){return n<20?EN[n]:DE[Math.floor(n/10)]+(n%10?"-"+EN[n%10]:"")}function rnd(){var x;do{x=12+Math.floor(Math.random()*18)}while(x===20||x===25);return x}var a=rnd(),b=rnd(),d=document.createElement("div");d.id="sfEta";d.setAttribute("data-nt","");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML='<div class="bx"><h2>Chiedi a un adulto</h2><span class="en">Ask a grown-up</span><div class="q">Quanto fa '+it(a)+' per '+it(b)+'?</div><span class="en">What is '+en(a)+' times '+en(b)+'?</span>'+'<input id="sfAdN" type="text" inputmode="numeric" autocomplete="off" aria-label="Risultato" style="margin-top:14px;width:130px;font:700 24px system-ui,sans-serif;text-align:center;padding:8px;border-radius:12px;border:2px solid #ffd34d;background:#0D0D0E;color:#F3EDE0">'+'<button type="button" id="sfAdOk" style="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">Tieni premuto 3 secondi<span class="en">Hold for 3 seconds</span></button><button type="button" id="sfAdNo" style="border-color:rgba(243,237,224,.35)">Annulla<span class="en">Cancel</span></button></div>';document.body.appendChild(d);var n=d.querySelector("#sfAdN"),ok=d.querySelector("#sfAdOk"),t=null;setTimeout(function(){try{n.focus()}catch(x){}},50);d.querySelector("#sfAdNo").onclick=function(){clearTimeout(t);d.remove()};function giu(e){e.preventDefault();clearTimeout(t);ok.style.background="rgba(255,211,77,.25)";t=setTimeout(function(){var g=parseInt(n.value,10)===a*b;d.remove();if(g)cb();else SF_adulto(cb)},3000)}function su(){clearTimeout(t);ok.style.background="transparent"}ok.addEventListener("pointerdown",giu);["pointerup","pointerleave","pointercancel"].forEach(function(v){ok.addEventListener(v,su)});ok.addEventListener("contextmenu",function(e){e.preventDefault()})};window.SF_mandaGioco=function(){if(window.SF_SCUOLA)return;SF_adulto(function(){var u="https://orsavelieri.it/";try{if(navigator.share){navigator.share({url:u}).catch(function(){});return}}catch(x){}var w=document.createElement("div");w.id="sfEta";w.setAttribute("data-nt","");w.innerHTML='<div class="bx"><div class="q">orsavelieri.it</div><div class="nota">Questo è l’indirizzo del gioco.<span class="en">This is the game’s address.</span></div><button type="button">Ok</button></div>';w.querySelector("button").onclick=function(){w.remove()};document.body.appendChild(w)})};(function(){if(!window.SF_U14||!window.SF_ETA||window.SF_SCUOLA)return;var f=document.getElementById("foot");if(f)f.insertAdjacentHTML("beforeend",'<br><button type="button" data-nt onclick="SF_mandaGioco()" style="margin-top:10px;padding:8px 14px;border-radius:12px;border:1px solid rgba(243,237,224,.4);background:transparent;color:#F3EDE0;font:600 14px system-ui,sans-serif;cursor:pointer">📲 Manda il gioco <span style="opacity:.7;font-weight:400">(Share the game)</span></button>')})();</script>
+<!--ZODINI-VIVI 21/12/2026: lo Zodino che bussa all'apertura, Zodini che sbucano nel quiz, festa dopo la vittoria. Blocco a sé: se si rifà modello.html va rimesso prima di </body>.-->
+<style>
+#zvB{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 42%,#26488f 0,#13254d 48%,#0a1430 100%);transition:opacity .45s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#zvB.via{opacity:0;pointer-events:none}
+.zvObl{position:relative;width:min(70vw,300px);aspect-ratio:1;border-radius:50%;padding:14px;background:conic-gradient(from 30deg,#f6e2a8,#b98d3c,#f3d98f,#a87b2e,#f6e2a8);box-shadow:0 18px 50px #0009,inset 0 0 0 3px #0003}
+.zvObl:before{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(#0000 0 26deg,#7a5a22 26deg 30deg);-webkit-mask:radial-gradient(circle,#0000 calc(50% - 10px),#000 calc(50% - 9px));mask:radial-gradient(circle,#0000 calc(50% - 10px),#000 calc(50% - 9px));opacity:.55}
+.zvVetro{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff}
+.zvVetro img{width:100%;height:100%;object-fit:cover;transform-origin:50% 36%;animation:zvZoom 3s cubic-bezier(.3,.1,.3,1) forwards}
+.zvVetro:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,#fff0 28%,#ffffff70 36%,#fff0 44%,#fff0 58%,#ffffff40 62%,#fff0 67%);pointer-events:none}
+@keyframes zvZoom{0%{transform:scale(1)}100%{transform:scale(1.85)}}
+.zvObl.toc{animation:zvToc .32s ease-out}
+@keyframes zvToc{0%{transform:scale(1)}25%{transform:scale(.955) rotate(-1.5deg)}55%{transform:scale(1.035) rotate(1deg)}100%{transform:scale(1)}}
+.zvOnda{position:absolute;left:50%;top:44%;width:30px;height:30px;margin:-15px;border-radius:50%;border:4px solid #fff;opacity:.9;pointer-events:none;animation:zvOnda .7s ease-out forwards}
+@keyframes zvOnda{to{transform:scale(9);opacity:0}}
+.zvT{font:900 clamp(34px,10vw,46px)/1.1 system-ui,-apple-system,sans-serif;color:#fff;text-align:center;text-shadow:0 3px 14px #0008;min-height:1.1em}
+.zvS{font:600 17px/1.3 system-ui,-apple-system,sans-serif;color:#ffffffb8;text-align:center;margin-top:-12px;min-height:1.3em}
+.zvPop{animation:zvPop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zvPop{from{transform:scale(.4);opacity:0}}
+#zvB.entra .zvObl{transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s;transform:scale(3.2);opacity:0}
+#zvB.entra .zvT,#zvB.entra .zvS{transition:opacity .3s;opacity:0}
+.zvSalta{position:fixed;bottom:12px;font:600 13px system-ui,sans-serif;color:#ffffff80}
+/* Zodini che sbucano e che fanno festa: mai sopra i tasti, mai cliccabili */
+.zvSbuca{position:fixed;bottom:0;z-index:8;display:flex;align-items:flex-end;gap:8px;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.zvSbuca img,.zvFesta img{width:86px;height:86px;border-radius:22px;object-fit:cover;background:#fff;box-shadow:0 6px 18px #0007;border:3px solid #ffffffd0}
+.zvBolla{background:#fff;color:#13243f;font:800 15px/1.25 system-ui,-apple-system,sans-serif;padding:9px 13px;border-radius:16px;margin-bottom:58px;max-width:52vw;box-shadow:0 6px 16px #0006}
+.zvFesta{position:fixed;left:0;right:0;bottom:14px;z-index:8;display:flex;justify-content:center;gap:10px;pointer-events:none;transition:opacity .4s}
+.zvFesta img{width:62px;height:62px;border-radius:17px}
+.zvF0{animation:zvSalto .62s ease-in-out infinite alternate}
+.zvF1{animation:zvCapriola 1.1s cubic-bezier(.4,0,.3,1) infinite}
+.zvF2{animation:zvDondola .5s ease-in-out infinite alternate}
+@keyframes zvSalto{from{transform:translateY(0)}to{transform:translateY(-34px)}}
+@keyframes zvCapriola{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-46px) rotate(180deg)}90%,100%{transform:translateY(0) rotate(360deg)}}
+@keyframes zvDondola{from{transform:rotate(-12deg)}to{transform:rotate(12deg) translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.zvF1{animation-name:zvSalto}.zvOnda{display:none}}
+</style>
+<script>
+(function(){
+const EN=()=>/^en/i.test(document.documentElement.lang||"");
+const t=(it,en)=>EN()?en:it;
+const RIDOTTO=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const VIETATI=["04_Cancro","09_Sagittario_sole","13_Ofiuco"]; // immagini da non mostrare (difetti / segreto)
+const ok=c=>c&&c.img&&!VIETATI.some(v=>(c.img||"").includes(v));
+function imgDi(key){try{const[s,k]=key.split("_").map(Number),c=COL[s];if(!c)return"";const u=(c.imgs&&c.imgs[k])||c.img;return VIETATI.some(v=>u.includes(v))?"":u}catch(e){return""}}
+function mio(){const d=document.querySelector("#homeComp .comp img, .comp img");const u=d&&d.getAttribute("src");if(u&&!VIETATI.some(v=>u.includes(v)))return u;try{const k=cuoreKey();const u2=k&&imgDi(k);if(u2)return u2}catch(e){}return"img/07_Bilancia_luna_r0.jpg"} // Piuma Luna: la più tenera
+function gruppo(n,senza){const out=[],vist=new Set(senza?[senza]:[]);try{Object.keys(S.col||{}).forEach(k=>{const u=imgDi(k);if(u&&!vist.has(u)){vist.add(u);out.push(u)}})}catch(e){}
+ const tutti=(typeof COL!=="undefined"?COL:[]).filter(ok).map(c=>c.img).sort(()=>Math.random()-.5);for(const u of tutti){if(out.length>=n*2)break;if(!vist.has(u)){vist.add(u);out.push(u)}}
+ return out.sort(()=>Math.random()-.5).slice(0,n)}
+/* ---------- 1. lo Zodino bussa dall'interno dello schermo ---------- */
+function bussa(){
+ let fatto=false;try{if(sessionStorage.getItem("zvB"))return;sessionStorage.setItem("zvB","1")}catch(e){}
+ const b=document.createElement("div");b.id="zvB";b.setAttribute("role","dialog");b.setAttribute("aria-label",t("Uno Zodino bussa","A Zodino is knocking"));
+ b.innerHTML=`<div class="zvObl"><div class="zvVetro"><img alt="" src="${mio()}"></div></div><div class="zvT"></div><div class="zvS"></div><div class="zvSalta">${t("tocca per entrare","tap to come in")}</div>`;
+ document.body.appendChild(b);const obl=b.querySelector(".zvObl"),T=b.querySelector(".zvT"),Sb=b.querySelector(".zvS");
+ const scrivi=(el,s)=>{el.textContent=s;el.classList.remove("zvPop");void el.offsetWidth;el.classList.add("zvPop")};
+ const toc=()=>{obl.classList.remove("toc");void obl.offsetWidth;obl.classList.add("toc");const o=document.createElement("div");o.className="zvOnda";obl.appendChild(o);setTimeout(()=>o.remove(),800);try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}};
+ const fine=()=>{if(fatto)return;fatto=true;b.classList.add("entra");setTimeout(()=>b.classList.add("via"),380);setTimeout(()=>b.remove(),900)};
+ b.addEventListener("click",fine);
+ const passi=[
+  [350,()=>{toc();scrivi(T,t("Toc…","Knock…"))}],[800,()=>{toc();scrivi(T,t("Toc toc!","Knock knock!"))}],
+  [1450,()=>scrivi(Sb,t("Fammi entrare nel tuo telefono…","Let me into your phone…"))],[1700,toc],
+  [2500,()=>{scrivi(T,t("Eccomi!","Here I am!"));scrivi(Sb,"")}],[3150,fine]];
+ passi.forEach(([ms,f])=>setTimeout(()=>{if(!fatto)f()},ms));
+}
+/* ---------- 2. uno Zodino sbuca dal bordo durante il quiz (poche volte) ---------- */
+let giaQui=false;
+const FRASI_OK=[["Che cervellone!","What a brain!"],["Lo sapevo anch'io… quasi!","I knew that too… almost!"],["Vai così!","Keep going!"],["Ti tifo da qui!","Cheering from here!"],["Questa era tosta!","That was a tough one!"],["Applausi dal porto!","Applause from the harbour!"]];
+const FRASI_NO=[["Capita anche ai migliori!","Happens to the best!"],["La prossima è tua!","The next one is yours!"]];
+function sbuca(giusta){
+ if(giaQui||document.hidden)return;if(Math.random()>(giusta?.3:.15))return;
+ const vis=[...document.querySelectorAll("#quiz button, #quiz .why, #quiz #qdopo > *")].filter(e=>e.offsetParent);const basso=Math.max(0,...vis.map(e=>e.getBoundingClientRect().bottom));
+ if(innerHeight-basso<150)return; // niente spazio: non copre mai le risposte
+ giaQui=true;const u=gruppo(1,mio())[0];if(!u)return;const dx=Math.random()<.5,f=(giusta?FRASI_OK:FRASI_NO)[Math.floor(Math.random()*(giusta?FRASI_OK:FRASI_NO).length)];
+ const z=document.createElement("div");z.className="zvSbuca";z.style[dx?"right":"left"]="10px";if(dx)z.style.flexDirection="row-reverse";
+ z.innerHTML=`<img alt="" src="${u}"><div class="zvBolla">${t(f[0],f[1])}</div>`;z.style.transform="translateY(120%)";document.body.appendChild(z);
+ void z.offsetWidth;setTimeout(()=>z.style.transform="translateY(18px)",30);
+ const via=()=>{z.style.transform="translateY(130%)";setTimeout(()=>z.remove(),600)};setTimeout(via,2300);
+ const chiudi=()=>{via();removeEventListener("click",chiudi,true)};setTimeout(()=>addEventListener("click",chiudi,true),50);
+}
+/* ---------- 3. festa degli Zodini dopo una vittoria, e giochi nel porto ---------- */
+function festa(n,dur){
+ if(document.querySelector(".zvFesta"))return;const v=document.getElementById(window.VISTA_ORA||"home");if(!v)return;
+ const kids=[...v.children].filter(e=>e.offsetParent);const basso=Math.max(0,...kids.map(e=>e.getBoundingClientRect().bottom));
+ if(innerHeight-basso<110)return;
+ const imgs=gruppo(n);if(!imgs.length)return;const f=document.createElement("div");f.className="zvFesta";
+ f.innerHTML=imgs.map((u,i)=>`<img alt="" class="zvF${(i+Math.floor(Math.random()*3))%3}" style="animation-delay:${(i*.11).toFixed(2)}s" src="${u}">`).join("");
+ document.body.appendChild(f);setTimeout(()=>{f.style.opacity=0;setTimeout(()=>f.remove(),450)},dur);
+}
+function vittoria(){const h=document.querySelector("#rev h2");const s=(document.getElementById("rev")||{}).textContent||"";return /Hai vinto|Perfetto|sconfitto|You won|Perfect|defeated/i.test(s)}
+/* agganci alle funzioni del gioco, senza cambiarle */
+const _qs=window.quizStart;if(_qs)window.quizStart=function(){giaQui=false;return _qs.apply(this,arguments)};
+const _qr=window.qRisp;if(_qr)window.qRisp=function(j){const x=Q&&Q.lista&&Q.lista[Q.i],prima=x&&x.r;const r=_qr.apply(this,arguments);try{if(x&&prima===undefined&&x.r!==undefined)setTimeout(()=>sbuca(!!x.giusta),650)}catch(e){}return r};
+["esito","bossFine","coppieFine"].forEach(n=>{const o=window[n];if(o)window[n]=function(){const r=o.apply(this,arguments);try{if(vittoria())setTimeout(()=>festa(5,3200),900)}catch(e){}return r}});
+const _sh=window.show;let visite=0;if(_sh)window.show=function(id){const r=_sh.apply(this,arguments);try{if(id==="home"&&++visite%3===0)setTimeout(()=>festa(3,2600),700)}catch(e){}return r};
+// se c'è già una finestra (es. "Quanti anni hai?") si bussa subito dopo
+const altra=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>e.id!=="zvB"&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden");
+(function aspetta(n,c){if(altra()&&n<240)return setTimeout(()=>aspetta(n+1,1),250);c?setTimeout(()=>{if(!altra())bussa()},800):bussa()})(0,0);
+})();
+</script>
+<!--/ZODINI-VIVI-->
+
 </body></html>
