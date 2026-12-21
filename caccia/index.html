@@ -848,7 +848,7 @@ function bussa(){
  scrivi(T,t("Chi bussa?","Who's knocking?"));Sb.textContent=t("Tocca l'oblò","Tap the porthole");
  setTimeout(()=>za.classList.add("su"),150);
  const giro=n=>{if(fatto||fase)return;toc();setTimeout(()=>{if(!fatto&&!fase)toc()},300);if(n<4)setTimeout(()=>giro(n+1),2100)};setTimeout(()=>giro(1),600);
- setTimeout(()=>{if(!fase&&!fatto){fase=1;apriti()}},10000); // nessun tocco: si apre da solo, senza suono
+ setTimeout(()=>{if(!fase&&!fatto){fase=1;apriti()}},3000); // nessun tocco: si apre da solo, senza suono
 }
 /* ---------- 2. uno Zodino sbuca dal bordo durante il quiz (poche volte) ---------- */
 let giaQui=0;
