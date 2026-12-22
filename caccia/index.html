@@ -466,7 +466,7 @@ let Q=null,ULT="quizStart";
 function pescaDomande(livelli){S.vq=S.vq||[];const viste=new Set(S.vq);
  const scegli=l=>{let pool=QS.filter(x=>x.l===l&&!viste.has(x.q));if(!pool.length)pool=QS.filter(x=>!viste.has(x.q));if(!pool.length){S.vq=[];viste.clear();pool=QS}const x=pool[Math.floor(Math.random()*pool.length)];viste.add(x.q);return Object.assign({},x)};
  const Lq=livelli.map(scegli);S.vq=S.vq.concat(Lq.map(x=>x.q)).slice(-300);return Lq}
-function tocca(){return (S.turno||0)%3===1?"domande":"coppie"} /* 22/12: si parte dalle coppie (niente da leggere), poi 2 coppie ogni domanda */
+function tocca(){return (S.turno||0)%4===3?"domande":"coppie"} /* 22/12: si parte dalle coppie (niente da leggere), poi 2 coppie ogni domanda */
 function gioca(){const t=tocca();S.turno=(S.turno||0)+1;if(t==="coppie")coppieStart();else quizStart()}
 let CP=null;
 function coppieStart(){ULT="gioca";serie();const tutti=[];for(let s=0;s<OFI;s++)tutti.push(s);
