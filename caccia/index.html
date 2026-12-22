@@ -524,7 +524,7 @@ function bossFine(){zst("z_mostro",{vinto:Q.hp<=0?1:0});const M=mostro(),vinto=Q
  <h2>${vinto?M.n+" è sconfitto!":M.n+" ha vinto stavolta"}</h2><div style="font-size:26px;margin:8px">${dato?"🐚 +"+dato:""}</div>${barra()}${dopoBottoni()}<button class="btn sec" onclick="show('home')">Porto</button>`;show("rev");if(vinto&&cp)setTimeout(()=>verso(cp[0],cp[1]),350)}
 /* ---------- LA CONCHIGLIA SI APRE ---------- */
 function apri(){if(S.co<CAP()||S.pn>=3)return;S.co=0;setTimeout(()=>{prendiBonus();if(S.bonusMsg){avvisoBonus();upd()}},50);S.pn++;S.pityN=(S.pityN||0)+1;const r=Math.random(),f=.12+.01*P("Fortuna");
- let k=ONDATA===1?(r<f?1:0):ONDATA===2?(r<.02?2:r<f?1:0):(r<.002?3:r<.02?2:r<f?1:0);if(S.pityN>=15&&k<1)k=1;if(JR)k=0;if(k>=1)S.pityN=0;
+ let k=ONDATA===1?(r<f?1:0):ONDATA===2?(r<.02?2:r<f?1:0):(r<.002?3:r<.02?2:r<f?1:0);k=0; /* 22/12 FAMIGLIE: niente rarità, solo mamma e papà */if(k>=1)S.pityN=0;
  let s=Math.floor(Math.random()*OFI);while(s===6)s=Math.floor(Math.random()*OFI); /* 6 = Chelina Sole: immagine da rifare, non si pesca */if(S.primo){k=0;s=13;S.primo=false} /* primo regalo: Piuma Luna */
  const key=s+"_"+k,nuovo=!S.col[key];S.col[key]=(S.col[key]||0)+1;if(JR){S.nati=S.nati||{};if(!S.nati[key])S.nati[key]=Date.now()}if(!S.cuore)S.cuore=key;
  const si=Math.floor(s/2),altro=s^1;let coppia=false;if(!S.cp[si]&&[0,1,2,3].some(x=>S.col[s+"_"+x])&&[0,1,2,3].some(x=>S.col[altro+"_"+x])){S.cp[si]=1;coppia=true}
