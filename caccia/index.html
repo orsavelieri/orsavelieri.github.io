@@ -219,7 +219,7 @@ const OFI=COL.length-1;const ONDATA=1;
 (function(){const m=location.hash.match(/#capitano=([A-Za-z0-9_-]{100,})/);if(m){localStorage.setItem("zod_cap",m[1]);localStorage.removeItem("zod_capvista");history.replaceState(null,"",location.pathname)}})();
 const CAP_PUB={"kty":"EC","crv":"P-256","x":"3stbMYTXimC5ctIo6Sn9LrokXqtTlroq9z8v4OE67Mw","y":"3IXPHTFh9Jvmvl-n6iRB0ZAN7T8qYS-iJ_x50-XkVNk"};
 /* 20/12: aggiornamento automatico del porto: se c'è una versione nuova la pagina si ricarica da sola */
-const BUILD="1797999502";
+const BUILD="1797999566";
 function controllaVersione(){fetch("/caccia/versione.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD&&!["quiz","game","apri"].includes(window.VISTA_ORA||"")){const q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString()+location.hash)}}).catch(()=>{})}
 controllaVersione();document.addEventListener("visibilitychange",()=>{if(!document.hidden)controllaVersione()});setInterval(controllaVersione,120000);
 const CAP_ENC={"s":"EwtMF4RPPRiyAqyhWrFHeg","i":"VwaCVL_b0EBYoh4g","c":"sa_m2uq5ucJ4D7HxKXKwsX6bmfw07n-bvpZtKLdfBocq_qml0JUZ6eUZtKfwZtAjGbwTqXG16bZjkZKqDtvO3xSnzBjrd2XzC3Z3IxAbGQiI6sr6tKFWK8HMdPfXmydB8YVoNjkvV1yexg1Ir-fL6tcZl8HcxOtT_7_RwJbvxFTfGyHjCYaVDbDDR-SREUsiMabZMjPLjYvUpwy4N5N3isIGU3s56Xgr0E1Yp6uQPSJSiTj4es7IR6dK5PVagEsDpL2fXdx8SDg","n":150000,"h":"ccf8adee30fc4dcf6da6070554da48b166473d65f0103ae4d10456945ce97759"};
@@ -498,7 +498,7 @@ let Q=null,ULT="quizStart";
 function pescaDomande(livelli){S.vq=S.vq||[];const viste=new Set(S.vq);
  const scegli=l=>{let pool=QS.filter(x=>x.l===l&&!viste.has(x.q));if(!pool.length)pool=QS.filter(x=>!viste.has(x.q));if(!pool.length){S.vq=[];viste.clear();pool=QS}const x=pool[Math.floor(Math.random()*pool.length)];viste.add(x.q);return Object.assign({},x)};
  const Lq=livelli.map(scegli);S.vq=S.vq.concat(Lq.map(x=>x.q)).slice(-300);return Lq}
-function tocca(){const r=(S.turno||0)%6;return ["coppie","labirinto","intruso","cibo","coppie","domande"][r]} /* 22/12: coppie, labirinto, intruso, cibo, coppie, domande */ /* 22/12: si parte dalle coppie (niente da leggere), poi 2 coppie ogni domanda */
+function tocca(){const g=["labirinto","intruso","cibo","coppie","labirinto","cibo","domande"];return g[(S.turno||0)%g.length]} /* 22/12: coppie, labirinto, intruso, cibo, coppie, domande */ /* 22/12: si parte dalle coppie (niente da leggere), poi 2 coppie ogni domanda */
 function gioca(){S._pp0=puntiPorto();S._zl0=zLiv(S._pp0);const t=tocca();S.turno=(S.turno||0)+1;if(t==="coppie")coppieStart();else if(t==="labirinto")labStart();else if(t==="intruso")intrStart();else if(t==="cibo")ciboStart();else quizStart()}
 let CP=null;
 function coppieStart(){ULT="gioca";serie();const tutti=[];for(let s=0;s<OFI;s++)tutti.push(s);
